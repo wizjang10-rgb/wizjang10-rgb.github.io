@@ -947,6 +947,7 @@ const SNAPSHOTS = [
       { name: "엔/달러", val: "159.51", sub: "+0.19%", cls: "up" },
       { name: "WTI 유가", val: "$83.08", sub: "-0.72%", cls: "down" },
       { name: "금 (Gold)", val: "$3,668.5", sub: "+3.75% (15개월 최저서 반등)", cls: "up" },
+      { name: "은 (Silver)", val: "$43.70", sub: "+9.11% (11/25 $40.05서 급반등)", cls: "up" },
       { name: "구리 (Copper)", val: "$5.600", sub: "+5.03%", cls: "up" },
       { name: "비트코인 (BTC)", val: "$59,611", sub: "-1.46% (위험선호 회복 지연)", cls: "down" }
     ],
@@ -1046,6 +1047,7 @@ const SNAPSHOTS = [
       "<strong class='warn'>11/27(금) 블랙프라이데이 조기폐장:</strong> 13:00 ET 마감(=한국 11/28 03:00). 거래량 109.7억 주로 얇았고, 지수는 3.25:1 상승 우위의 전면 반등",
       "<strong>반등의 성격:</strong> 과매도 되돌림 + 저가매수. 11월 급락에서 가장 많이 맞은 MU·MRVL·QCOM·INTC·AMD가 +4~8% 튀고, NVDA는 +0.8%로 뒤처짐(10월 고점 대비 -37%)",
       "<strong>금리·연준:</strong> 10월 PCE 3.8%·근원 3.3%, 3Q GDP 4.3%로 상향 → 12/9 FOMC 25bp <strong>인상</strong> 확률 약 96%. 10년물 4.94%로 상승",
+      "<strong>원자재(금·은·구리):</strong> 금 +3.75%($3,668.5) · <strong>은 +9.11%($43.70, 11/25 $40.05)</strong> · 구리 +5.03%($5.600). 달러 강세·금리 상승에도 실물자산이 동반 강세 — 금은비 83.9로 은 쪽 탄력이 더 큼",
       "<strong>남은 것:</strong> 11월 마지막 거래일 11/30(월). S&P 500 월간 -3.7%, 나스닥 -5.1%로 2008년 이후 최악 11월 경로",
       "<strong>신용:</strong> 하이일드 OAS 3.77%로 아직 높음. 주가 반등과 신용 안정은 별개"
     ],
@@ -1685,18 +1687,22 @@ function openItemDetail(cat, i) {
   }
   if (cat === "macro") {
     const x = d.macro[i];
+    // 이름 기준 매칭 — 스냅샷마다 항목 수·순서가 달라도 설명이 어긋나지 않게 한다.
     const guides = [
-      { desc: "<strong>장기 금리 기준:</strong> 10년물이 4.8% 이상으로 오르면 나스닥·반도체 밸류에이션(PER) 부담이 커지고, 하락하면 기술주 반등 여력이 생깁니다.", url: "https://finance.yahoo.com/quote/%5ETNX/" },
-      { desc: "<strong>연준 정책 금리 반영:</strong> 향후 FOMC 금리 인하/인상 기대를 가장 예민하게 반영합니다. 10Y-2Y 금리차가 플러스(+)면 정상화 흐름입니다.", url: "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield" },
-      { desc: "<strong>채권 공포지수(MOVE):</strong> 주식의 VIX처럼 채권시장 변동성을 뜻합니다. 100 아래로 내려오면 금리발 충격이 진정되는 신호입니다.", url: "https://finance.yahoo.com/quote/%5EMOVE/" },
-      { desc: "<strong>달러 강세/약세:</strong> 달러인덱스가 104 이상으로 치솟으면 글로벌 유동성이 위축되어 위험자산(반도체·코인)에 불리합니다.", url: "https://finance.yahoo.com/quote/DX-Y.NYB/" },
-      { desc: "<strong>원/달러 환율:</strong> 원화 약세(환율 상승) 시 국내 투자자의 미국 주식 원화 환산 평가액은 방어되지만, 외국인 수급 불안 신호로도 봅니다.", url: "https://finance.yahoo.com/quote/KRW=X/" },
-      { desc: "<strong>유가(WTI):</strong> 유가 급등은 인플레이션 재점화(금리 인하 지연) 우려를 자극할 수 있어 물가 지표와 함께 봅니다.", url: "https://finance.yahoo.com/quote/CL=F/" },
-      { desc: "<strong>금(Gold):</strong> 지정학·부채 리스크 헤지 및 약달러 수혜 자산. 증시 불안 시 안전자산 선호 강도를 보여줍니다.", url: "https://finance.yahoo.com/quote/GC=F/" },
-      { desc: "<strong>구리(닥터 코퍼):</strong> 글로벌 경기·데이터센터 전력망 수요의 선행지표입니다.", url: "https://finance.yahoo.com/quote/HG=F/" },
-      { desc: "<strong>비트코인(유동성 선행):</strong> 레버리지 자금과 단기 달러 유동성에 가장 민감하게 반응해 나스닥 위험선호의 선행 신호로 봅니다.", url: "https://finance.yahoo.com/quote/BTC-USD/" }
-    ][i] || { desc: "주요 매크로 지표입니다.", url: "https://finance.yahoo.com/" };
-    return openDetail(d.label, x.name, [{ l: "현재 수치", v: x.val }, { l: "변화 / 참고", v: x.sub }], `<p>${guides.desc}</p>`, guides.url, "실시간 차트·시세 보기 ↗");
+      { key: "국채 10년", desc: "<strong>장기 금리 기준:</strong> 10년물이 4.8% 이상으로 오르면 나스닥·반도체 밸류에이션(PER) 부담이 커지고, 하락하면 기술주 반등 여력이 생깁니다.", url: "https://finance.yahoo.com/quote/%5ETNX/" },
+      { key: "국채 2년", desc: "<strong>연준 정책 금리 반영:</strong> 향후 FOMC 금리 인하/인상 기대를 가장 예민하게 반영합니다. 10Y-2Y 금리차가 플러스(+)면 정상화 흐름입니다.", url: "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield" },
+      { key: "MOVE", desc: "<strong>채권 공포지수(MOVE):</strong> 주식의 VIX처럼 채권시장 변동성을 뜻합니다. 100 아래로 내려오면 금리발 충격이 진정되는 신호입니다.", url: "https://finance.yahoo.com/quote/%5EMOVE/" },
+      { key: "달러인덱스", desc: "<strong>달러 강세/약세:</strong> 달러인덱스가 104 이상으로 치솟으면 글로벌 유동성이 위축되어 위험자산(반도체·코인)에 불리합니다.", url: "https://finance.yahoo.com/quote/DX-Y.NYB/" },
+      { key: "원/달러", desc: "<strong>원/달러 환율:</strong> 원화 약세(환율 상승) 시 국내 투자자의 미국 주식 원화 환산 평가액은 방어되지만, 외국인 수급 불안 신호로도 봅니다.", url: "https://finance.yahoo.com/quote/KRW=X/" },
+      { key: "엔/달러", desc: "<strong>엔/달러:</strong> 엔화 약세(수치 상승)는 일본발 자금 유출과 엔캐리 청산 리스크를 함께 보여줍니다. 160 근처는 일본 당국 개입 경계선으로 봅니다.", url: "https://finance.yahoo.com/quote/JPY=X/" },
+      { key: "WTI", desc: "<strong>유가(WTI):</strong> 유가 급등은 인플레이션 재점화(금리 인하 지연) 우려를 자극할 수 있어 물가 지표와 함께 봅니다.", url: "https://finance.yahoo.com/quote/CL=F/" },
+      { key: "금 (Gold)", desc: "<strong>금(Gold):</strong> 지정학·부채 리스크 헤지 및 약달러 수혜 자산. 증시 불안 시 안전자산 선호 강도를 보여줍니다.", url: "https://finance.yahoo.com/quote/GC=F/" },
+      { key: "은 (Silver)", desc: "<strong>은(Silver):</strong> 금보다 산업 수요(전자·태양광·반도체 접점) 비중이 커서 경기 기대와 위험선호에 민감하게 반응합니다. 금을 은으로 나눈 <strong>금은비</strong>가 100 이상이면 은 저평가, 80 아래면 은 과열로 보는 경우가 많습니다.", url: "https://finance.yahoo.com/quote/SI=F/" },
+      { key: "구리", desc: "<strong>구리(닥터 코퍼):</strong> 글로벌 경기·데이터센터 전력망 수요의 선행지표입니다.", url: "https://finance.yahoo.com/quote/HG=F/" },
+      { key: "비트코인", desc: "<strong>비트코인(유동성 선행):</strong> 레버리지 자금과 단기 달러 유동성에 가장 민감하게 반응해 나스닥 위험선호의 선행 신호로 봅니다.", url: "https://finance.yahoo.com/quote/BTC-USD/" }
+    ];
+    const guide = guides.find(g => x.name.indexOf(g.key) >= 0) || { desc: "주요 매크로 지표입니다.", url: "https://finance.yahoo.com/" };
+    return openDetail(d.label, x.name, [{ l: "현재 수치", v: x.val }, { l: "변화 / 참고", v: x.sub }], `<p>${guide.desc}</p>`, guide.url, "실시간 차트·시세 보기 ↗");
   }
   if (cat === "sector") {
     const x = d.sectors[i];
