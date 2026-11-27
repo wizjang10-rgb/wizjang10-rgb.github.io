@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>통합 현황판 · 미국주식 + 할인정보</title>
+<style>
+/* ===================== 공통 베이스 (통합 셸) ===================== */
+:root {
+  --ui-bg: #0b0f17;
+  --ui-card: #131a26;
+  --ui-card-2: #192232;
+  --ui-border: #243045;
+  --ui-text: #eef2f8;
+  --ui-muted: #8b9bb4;
+  --ui-accent: #7c5cff;
+  --ui-violet: #a78bfa;
+}
+* { box-sizing: border-box; }
+html { background: var(--ui-bg); }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: rgba(11, 15, 23, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ui-border);
+}
+.app-topbar-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 8px 14px 7px;
+}
+.mode-switch {
+  display: flex;
+  gap: 4px;
+  background: var(--ui-card);
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  padding: 3px;
+}
+.mode-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--ui-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  padding: 8px 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mode-btn.active {
+  background: linear-gradient(135deg, #7c5cff 0%, #a78bfa 100%);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(124, 92, 255, 0.35);
+}
+.mode-hint {
+  text-align: center;
+  font-size: 9.5px;
+  letter-spacing: 0.2px;
+  color: #5f6f88;
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#appBody {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 12px 14px 54px;
+}
+.view { display: block; }
+.view[hidden] { display: none !important; }
+@keyframes view-in-from-right { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes view-in-from-left  { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+.view.anim-next { animation: view-in-from-right .22s ease-out; }
+.view.anim-prev { animation: view-in-from-left .22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .view.anim-next, .view.anim-prev { animation: none; }
+}
+
+/* ===================== 📈 미국주식현황판 (전용 스코프) ===================== */
+.view--market {
+    --bg: #0b0f17;
+    --card: #131a26;
+    --card-2: #192232;
+    --border: #243045;
+    --text: #eef2f8;
+    --muted: #8b9bb4;
+    --up: #ff5b5b;
+    --down: #4d94ff;
+    --flat: #9aa7bd;
+    --warn: #ffb020;
+    --accent: #7c5cff;
+  }
+.view--market {font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); line-height: 1.45;}
+.view--market header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+.view--market .brand { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+.view--market .brand span { color: #a78bfa; }
+.view--market .date-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 6px;
+  }
+.view--market .date-btn {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 7px;
+    cursor: pointer;
+    border-radius: 999px;
+  }
+.view--market .date-btn:disabled { color: #475569; cursor: default; }
+.view--market .date-select {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+  }
+.view--market .date-select option { background: var(--card); color: var(--text); }
+.view--market .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+.view--market .tab {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+.view--market .tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+.view--market .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+.view--market .card-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+.view--market .card-title > span:first-child {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+.view--market .card-title > span:last-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+.view--market .hero {
+    background: linear-gradient(135deg, #171e2e 0%, #1d1836 100%);
+    border-color: #352c63;
+  }
+.view--market .hero-top { display: flex; justify-content: space-between; align-items: baseline; }
+.view--market .ticker { font-size: 22px; font-weight: 800; }
+.view--market .price { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+.view--market .chg { font-size: 15px; font-weight: 700; margin-top: 2px; }
+.view--market .up { color: var(--up); }
+.view--market .down { color: var(--down); }
+.view--market .flat { color: var(--flat); }
+.view--market .warn { color: var(--warn); }
+.view--market .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px;
+  }
+.view--market .meta-label { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--market .meta-val { font-weight: 700; margin-top: 2px; white-space: nowrap; font-size: 11.5px; }
+.view--market .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.view--market .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (max-width: 480px) {
+.view--market .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+.view--market .mini-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    min-width: 0;
+  }
+.view--market .mini-name { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--market .mini-val { font-size: 15px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--market .mini-sub { font-size: 11px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--market .gauge-wrap { margin-top: 6px; }
+.view--market .gauge-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff4d4f 0%, #ff9f43 25%, #ffd32a 50%, #7bed9f 75%, #2ed573 100%);
+    position: relative;
+  }
+.view--market .gauge-pin {
+    position: absolute;
+    top: -4px;
+    width: 6px;
+    height: 18px;
+    background: #fff;
+    border-radius: 3px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.8);
+    transform: translateX(-50%);
+  }
+.view--market .gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+.view--market table { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: auto; }
+.view--market th, .view--market td { padding: 7px 3px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.view--market td:first-child { max-width: 148px; overflow: hidden; text-overflow: ellipsis; }
+.view--market th { color: var(--muted); font-weight: 600; font-size: 10.5px; }
+.view--market td.num, .view--market th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.view--market tr:last-child td { border-bottom: none; }
+.view--market .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+.view--market .pill-fear { background: rgba(255, 91, 91, 0.16); color: #ff7b7b; }
+.view--market .pill-warn { background: rgba(255, 176, 32, 0.16); color: #ffc554; }
+.view--market .pill-ok { background: rgba(77, 148, 255, 0.16); color: #7bb4ff; }
+.view--market .note-list { list-style: none; font-size: 12.5px; }
+.view--market .note-list li { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.view--market .note-list li:last-child { border-bottom: none; }
+.view--market .sched-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+.view--market .sched-item:last-child { border-bottom: none; }
+.view--market .sched-left { flex: 1; min-width: 0; }
+.view--market .sched-date { font-size: 11.5px; color: var(--muted); font-weight: 700; letter-spacing: 0.2px; margin-bottom: 2px; }
+.view--market .sched-title { font-size: 13.5px; font-weight: 600; line-height: 1.4; word-break: keep-all; }
+.view--market .sched-pill { white-space: nowrap; flex-shrink: 0; }
+.view--market .journal-form { display: flex; flex-direction: column; gap: 8px; }
+.view--market .journal-row { display: flex; gap: 8px; }
+.view--market .j-input, .view--market .j-select, .view--market .j-textarea {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+.view--market .j-input { flex: 1; min-width: 0; }
+.view--market .j-textarea { width: 100%; min-height: 92px; resize: vertical; line-height: 1.5; }
+.view--market .j-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+.view--market .j-btn-sub {
+    background: var(--card-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+.view--market .j-entry {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+  }
+.view--market .j-entry-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; }
+.view--market .j-entry-body { font-size: 13px; white-space: pre-wrap; line-height: 1.5; }
+.view--market .opt-toggle { display: flex; gap: 6px; margin-bottom: 10px; }
+.view--market .opt-tbtn {
+    flex: 1; padding: 7px 6px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card-2); color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.view--market .opt-tbtn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+.view--market .opt-ladder { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.view--market .opt-row {
+    display: grid; grid-template-columns: 74px 1fr 92px; align-items: center; gap: 8px;
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+  }
+.view--market .opt-row.spot { border-color: var(--warn); background: rgba(251, 191, 36, 0.08); }
+.view--market .opt-row.wall-call { border-color: rgba(248, 113, 113, 0.55); }
+.view--market .opt-row.wall-put { border-color: rgba(96, 165, 250, 0.55); }
+.view--market .opt-strike { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.view--market .opt-role { font-size: 10.5px; margin-top: 2px; font-weight: 700; }
+.view--market .opt-bars { display: flex; flex-direction: column; gap: 4px; }
+.view--market .opt-bar-line { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--muted); }
+.view--market .opt-bar-bg { flex: 1; height: 7px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+.view--market .opt-bar-fill-c { height: 100%; background: var(--up); border-radius: 4px; }
+.view--market .opt-bar-fill-p { height: 100%; background: var(--down); border-radius: 4px; }
+.view--market .opt-nums { text-align: right; font-size: 11px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.view--market .opt-guide-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
+.view--market .opt-guide-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.55; }
+.view--market .hidden { display: none; }
+.view--market .tap-item { cursor: pointer; transition: border-color .15s, background .15s; }
+.view--market .tap-item:hover { border-color: rgba(167, 139, 250, 0.55); }
+.view--market .tap-item:active { opacity: 0.8; }
+.view--market tr.tap-row { cursor: pointer; }
+.view--market tr.tap-row:hover td { background: rgba(124, 92, 255, 0.08); }
+.view--market .tap-hint { font-size: 10.5px; color: #a78bfa; font-weight: 600; }
+.view--market .modal-back {
+    position: fixed; inset: 0; background: rgba(5, 8, 15, 0.78);
+    display: none; align-items: flex-end; justify-content: center; z-index: 999; padding: 12px;
+  }
+.view--market .modal-back.open { display: flex; }
+.view--market .modal-sheet {
+    width: 100%; max-width: 680px; background: var(--card); border: 1px solid #354463;
+    border-radius: 18px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    max-height: 82vh; overflow-y: auto;
+  }
+.view--market .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.view--market .modal-title { font-size: 16px; font-weight: 800; line-height: 1.3; }
+.view--market .modal-close {
+    background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 999px; width: 30px; height: 30px; font-size: 15px; cursor: pointer; flex-shrink: 0;
+  }
+.view--market .modal-body { font-size: 13px; line-height: 1.6; color: #dbe4f3; }
+.view--market .modal-kv {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0;
+  }
+.view--market .modal-kbox { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+.view--market .modal-klabel { font-size: 10.5px; color: var(--muted); }
+.view--market .modal-kval { font-size: 14px; font-weight: 800; margin-top: 2px; }
+.view--market .modal-link {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%;
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+  }
+.view--market footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 16px; }
+
+/* ===================== 🏷️ 할인정보 (전용 스코프) ===================== */
+.view--discount {
+    --bg: #0b0f17;
+    --card: #131a26;
+    --card-2: #192232;
+    --border: #243045;
+    --text: #eef2f8;
+    --muted: #8b9bb4;
+    --accent: #7c5cff;
+    --violet: #a78bfa;
+    --hot: #ff6b5c;
+    --warn: #ffb020;
+    --ok: #4ade80;
+    --cool: #4d94ff;
+  }
+.view--discount {font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; -webkit-text-size-adjust: 100%;}
+.view--discount header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+.view--discount .brand { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
+.view--discount .brand span { color: var(--violet); }
+.view--discount .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.view--discount .mycarrier {
+    flex-shrink: 0;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #d9d0ff;
+    background: rgba(124, 92, 255, 0.18);
+    border: 1px solid rgba(124, 92, 255, 0.45);
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+.view--discount .search-wrap { position: relative; margin-bottom: 10px; }
+.view--discount .search {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 34px 10px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+  }
+.view--discount .search::placeholder { color: #5f6f88; }
+.view--discount .search:focus { border-color: var(--accent); }
+.view--discount .search-clear {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    width: 22px; height: 22px; border-radius: 50%; font-size: 12px; line-height: 1;
+    cursor: pointer; display: none;
+  }
+.view--discount .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+.view--discount .tabs::-webkit-scrollbar { display: none; }
+.view--discount .tab {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+.view--discount .tab .cnt { font-size: 10.5px; opacity: 0.75; margin-left: 3px; }
+.view--discount .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.view--discount .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 13px 10px;
+    margin-bottom: 11px;
+  }
+.view--discount .card-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+.view--discount .card-title > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.view--discount .card-title > span:last-child { white-space: nowrap; flex-shrink: 0; font-size: 11px; }
+.view--discount .hero { background: linear-gradient(135deg, #171e2e 0%, #211a3d 100%); border-color: #3a2f6b; }
+.view--discount .hero-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+.view--discount .hero-row:last-child { border-bottom: none; }
+.view--discount .hero-num {
+    flex-shrink: 0; width: 18px; height: 18px; border-radius: 6px;
+    background: rgba(167,139,250,0.2); color: var(--violet);
+    font-size: 10.5px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+  }
+.view--discount .hero-txt { flex: 1; min-width: 0; }
+.view--discount .hero-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--discount .hero-cond { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.view--discount .hero-tag { flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: #ffd9a3; background: rgba(255,176,32,0.16); border-radius: 6px; padding: 3px 6px; white-space: nowrap; }
+.view--discount .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 2px; }
+@media (max-width: 420px) {
+.view--discount .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.view--discount .stat {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 9px; min-width: 0;
+  }
+.view--discount .stat-k { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--discount .stat-v { font-size: 16px; font-weight: 800; margin-top: 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.view--discount .stat-v small { font-size: 10.5px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+.view--discount .deal { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.view--discount .deal:last-child { border-bottom: none; }
+.view--discount .deal-top { display: flex; align-items: baseline; gap: 8px; }
+.view--discount .deal-name {
+    flex: 1; min-width: 0; font-size: 13px; font-weight: 650; line-height: 1.35;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.view--discount .deal-benefit {
+    flex-shrink: 0; font-size: 12px; font-weight: 800; color: var(--ok);
+    white-space: nowrap; max-width: 46%; overflow: hidden; text-overflow: ellipsis;
+  }
+.view--discount .deal-bot { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.view--discount .deal-period { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--discount .dday {
+    flex-shrink: 0; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 4px;
+    background: rgba(139,155,180,0.14); color: var(--muted); white-space: nowrap;
+  }
+.view--discount .dday.now { background: rgba(255,107,92,0.18); color: #ff9c92; }
+.view--discount .dday.soon { background: rgba(255,176,32,0.16); color: #ffc554; }
+.view--discount .dday.perm { background: rgba(77,148,255,0.14); color: #8fc0ff; }
+.view--discount .deal-cond {
+    font-size: 11px; color: #6f8099; margin-top: 1px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.view--discount .brand-chip {
+    flex-shrink: 0; font-size: 10.5px; font-weight: 800; color: #cfc4ff;
+    background: rgba(124,92,255,0.14); border-radius: 5px; padding: 1px 5px;
+  }
+.view--discount .date-head {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 11.5px; font-weight: 800; color: var(--violet);
+    margin: 14px 2px 6px;
+  }
+.view--discount .date-head:first-child { margin-top: 0; }
+.view--discount .date-head .line { flex: 1; height: 1px; background: var(--border); }
+.view--discount .note-list { list-style: none; font-size: 11.5px; color: #a7b4c8; }
+.view--discount .note-list li { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); line-height: 1.5; }
+.view--discount .note-list li:last-child { border-bottom: none; }
+.view--discount .note-list b { color: var(--text); }
+.view--discount .pay-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.view--discount .pay-table th, .view--discount .pay-table td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.view--discount .pay-table th { color: var(--muted); font-weight: 600; font-size: 10.5px; white-space: nowrap; }
+.view--discount .pay-table td:first-child { white-space: nowrap; font-weight: 800; color: #cfc4ff; }
+.view--discount .pay-table tr:last-child td { border-bottom: none; }
+/* ===== 펼침(세부 품목·전단 링크) ===== */
+.view--discount .deal-head { display: block; width: 100%; text-align: left; background: none; border: none; color: inherit; font: inherit; padding: 0; cursor: pointer; }
+.view--discount .deal-head:active { opacity: 0.72; }
+.view--discount .deal.plain .deal-head { cursor: default; }
+.view--discount .deal-more { flex-shrink: 0; font-size: 10px; line-height: 1; color: var(--muted); padding-left: 2px; }
+.view--discount .deal.open .deal-more { color: var(--violet); }
+.view--discount .deal.open .deal-name { white-space: normal; }
+.view--discount .deal-body { display: none; margin-top: 8px; padding: 9px 10px 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; }
+.view--discount .deal.open .deal-body { display: block; }
+.view--discount .item-list { list-style: none; }
+.view--discount .item-list li { display: flex; gap: 6px; font-size: 11.5px; color: #c9d4e4; line-height: 1.5; padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+.view--discount .item-list li:last-child { border-bottom: none; }
+.view--discount .item-list li::before { content: "·"; color: var(--violet); font-weight: 900; flex-shrink: 0; }
+.view--discount .src-note { font-size: 10.5px; color: #7c8ca6; margin-top: 7px; line-height: 1.55; }
+.view--discount .src-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; margin-top: 9px; min-height: 36px; padding: 9px 13px; border-radius: 9px; background: rgba(124,92,255,0.16); border: 1px solid rgba(124,92,255,0.5); color: #d9d0ff; font-size: 11.5px; font-weight: 800; text-decoration: none; }
+.view--discount .src-btn:active { background: rgba(124,92,255,0.3); }
+.view--discount .empty { text-align: center; color: var(--muted); font-size: 12px; padding: 22px 0; }
+.view--discount footer { text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 14px; line-height: 1.7; }
+.view--discount .hidden { display: none !important; }
+</style>
+<!-- pwa:head:start -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="현황판">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- pwa:head:end -->
+</head>
+<body>
+<header class="app-topbar">
+  <div class="app-topbar-inner">
+    <div class="mode-switch" role="tablist" aria-label="대시보드 전환">
+      <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="market" id="modeBtnMarket">📈 미국주식현황판</button>
+      <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="discount" id="modeBtnDiscount">🏷️ 할인정보</button>
+    </div>
+    <div class="mode-hint">← 본문을 좌우로 밀면 화면이 바뀝니다 →</div>
+  </div>
+</header>
+<main id="appBody">
+  <div class="view view--market" id="viewMarket" data-view="market">
+
+<header>
+  <div>
+    <div class="brand">📈 <span>미국주식현황판</span></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:2px;">항목 탭 시 세부 해설·실시간 링크 열림</div>
+  </div>
+  <div class="date-nav">
+    <button class="date-btn" id="prevBtn" onclick="stepDate(1)">◀</button>
+    <select class="date-select" id="dateSelect" onchange="selectDate(this.value)"></select>
+    <button class="date-btn" id="nextBtn" onclick="stepDate(-1)">▶</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('all', this)">전체</button>
+  <button class="tab" onclick="showTab('semi', this)">반도체·SOXL</button>
+  <button class="tab" onclick="showTab('macro', this)">매크로·섹터</button>
+  <button class="tab" onclick="showTab('liquidity', this)">유동성·신용</button>
+  <button class="tab" onclick="showTab('options', this)">옵션 상세</button>
+  <button class="tab" onclick="showTab('sentiment', this)">심리</button>
+  <button class="tab" onclick="showTab('schedule', this)">일정(SAVE)</button>
+  <button class="tab" onclick="showTab('journal', this)">투자일기</button>
+  <button class="tab" onclick="showTab('history', this)">일별 누적</button>
+</div>
+
+<section data-sec="all semi">
+  <div class="card hero tap-item" onclick="openHeroDetail()">
+    <div class="card-title">
+      <span>🎯 핵심 보유 · SOXL (반도체 3X)</span>
+      <span class="pill pill-warn" id="soxlTag"></span>
+    </div>
+    <div class="hero-top">
+      <div>
+        <div class="ticker">SOXL</div>
+        <div class="chg" id="soxlChg"></div>
+      </div>
+      <div style="text-align:right">
+        <div class="price" id="soxlPrice"></div>
+        <div style="font-size:12px;color:var(--muted);" id="soxlAfter"></div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div>
+        <div class="meta-label">장중 저가 / 고가</div>
+        <div class="meta-val" id="soxlRange"></div>
+      </div>
+      <div>
+        <div class="meta-label">거래량</div>
+        <div class="meta-val" id="soxlVol"></div>
+      </div>
+      <div>
+        <div class="meta-label">SOXX (1배 기준)</div>
+        <div class="meta-val" id="soxxVal"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-sec="all semi">
+  <div class="card">
+    <div class="card-title"><span>📊 미국 4대 지수 · 러셀2000</span><span id="idxDate"></span></div>
+    <div class="grid-2" id="indexGrid"></div>
+  </div>
+</section>
+
+<section data-sec="all macro">
+  <div class="card">
+    <div class="card-title"><span>🏦 금리 · 채권변동성(MOVE) · 환율 · 원자재 · 코인</span><span id="macroDate"></span></div>
+    <div class="grid-3" id="macroGrid"></div>
+  </div>
+</section>
+
+<section data-sec="all macro">
+  <div class="card">
+    <div class="card-title"><span>🔄 주요 섹터·테마 ETF 순환매</span><span>1일 등락 / 1개월 추이</span></div>
+    <table>
+      <thead>
+        <tr><th>섹터 / 테마 (티커)</th><th class="num">종가($)</th><th class="num">등락</th><th class="num">1개월</th></tr>
+      </thead>
+      <tbody id="sectorBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section data-sec="all liquidity">
+  <div class="card">
+    <div class="card-title"><span>💧 유동성 · 신용위험 · 프로 핵심 지표</span><span class="pill pill-warn" id="liqBadge">하이일드 99.6% 경계</span></div>
+    <div class="grid-2" id="liqGrid"></div>
+    <div class="mini-box" style="margin-top:8px;" id="aiCdsBox"></div>
+    <div class="mini-box" style="margin-top:8px;">
+      <div class="mini-name" style="margin-bottom:6px;font-weight:700;color:var(--text);">📘 프로 투자자 핵심 지표 쉬운 설명 &amp; 기준선</div>
+      <ul class="note-list" style="font-size:12px;">
+        <li><strong>미국 M2 통화량 (돈의 총량):</strong> 시중에 풀린 돈의 크기. <strong>전년비(YoY) +4~6% 증가</strong>는 유동성 공급(주식 우호적), 마이너스 전환은 유동성 수축 신호입니다.</li>
+        <li><strong>연준 순유동성 (총자산 − RRP − TGA):</strong> 실제로 시장에 흘러나온 달러 유동성. 현재 역레포(RRP)가 3억 달러로 거의 바닥나 완충 여력이 줄어든 상태입니다.</li>
+        <li><strong class="up">하이일드 스프레드 (부도 위험 프리미엄):</strong> 정크본드 금리 − 국채 금리 차이. <strong>3.0% 이하</strong>면 안심, <strong>3.5~4.0% 이상 확대</strong>되면 자금 경색 경계 구간으로 봅니다.</li>
+        <li><strong>CDS 프리미엄 (부도 보험료):</strong> 수치가 오를수록 해당 국가·기업의 신용 위험이 커진다는 뜻입니다. (한국 20~30bp대는 안정권)</li>
+        <li><strong>10년 실질금리 (TIPS):</strong> 명목금리에서 기대인플레를 뺀 진짜 금리 부담. <strong>2.0% 이상 고착</strong> 시 나스닥·반도체 밸류에이션(PER)에 하방 압력을 줍니다.</li>
+        <li><strong>시장 폭 (S&amp;P500 동일가중 RSP):</strong> 소수 빅테크만 오르는지, 시장 전체 종목이 고르게 오르는지 확인하는 지표입니다.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-sec="all semi">
+  <div class="card">
+    <div class="card-title"><span>📐 SOXX 이평선 · 매물대 · 지지/저항 (차트 기준)</span><span class="pill pill-fear" id="techBadge"></span></div>
+    <div class="grid-2" id="techTop"></div>
+    <table style="margin-top:10px;">
+      <thead><tr><th>구간 (SOXX)</th><th class="num">SOXL 환산</th><th class="num">기술적 의미</th></tr></thead>
+      <tbody id="techLevels"></tbody>
+    </table>
+  </div>
+</section>
+
+<section data-sec="all semi">
+  <div class="card">
+    <div class="card-title"><span>💾 반도체 주요 종목</span><span id="semiSub"></span></div>
+    <table>
+      <thead>
+        <tr><th>종목</th><th class="num">종가 ($)</th><th class="num">등락률</th></tr>
+      </thead>
+      <tbody id="semiBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section data-sec="all sentiment">
+  <div class="card">
+    <div class="card-title"><span>🧭 시장 심리 · 변동성 (VIX · 공탐지수)</span><span class="pill pill-fear" id="fgBadge"></span></div>
+    <div class="grid-2" id="sentGrid"></div>
+    <div class="mini-box" style="margin-top:8px;" id="fgBox"></div>
+  </div>
+</section>
+
+<section data-sec="all options">
+  <div class="card">
+    <div class="card-title"><span>🎯 옵션 상세 (맥스페인 · 콜월 · 풋월 · 감마)</span><span id="optDate" style="font-size:11px;color:var(--muted);"></span></div>
+    <div class="grid-2" id="optSummaryGrid"></div>
+
+    <div class="opt-toggle" style="margin-top:12px;">
+      <button class="opt-tbtn active" id="optBtnSoxl" onclick="setOptTicker('soxl')">SOXL 행사가별 벽 ($32.02)</button>
+      <button class="opt-tbtn" id="optBtnSoxx" onclick="setOptTicker('soxx')">SOXX 행사가별 벽 ($127.98)</button>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:4px;" id="optLadderDesc"></div>
+    <div class="opt-ladder" id="optLadder"></div>
+
+    <div style="margin-top:14px;">
+      <div class="mini-name" style="font-weight:700;color:var(--text);margin-bottom:6px;">📅 SOXL 만기일별 맥스페인 · 미결제약정(OI) 비교</div>
+      <table>
+        <thead>
+          <tr><th>만기일</th><th class="num">맥스페인</th><th class="num">콜 / 풋 OI</th><th class="num">P/C</th></tr>
+        </thead>
+        <tbody id="optExpBody"></tbody>
+      </table>
+    </div>
+
+    <div class="opt-guide-grid">
+      <div class="opt-guide-item">
+        <strong class="down">🛡️ 풋월 (Put Wall · 단기 바닥 참고):</strong> 풋옵션 미결제약정(OI)이 가장 두껍게 쌓인 가격대예요. 주가가 내려오면 풋을 판 딜러가 헤지 차원에서 주식을 사들여 <strong>지지·반등</strong>이 나오기 쉽습니다. 단, <strong>숏감마 구간</strong>에서는 풋월 아래로 강하게 밀릴 때 하락 속도가 빨라질 수 있어 분할 매수 기준선으로만 보세요.
+      </div>
+      <div class="opt-guide-item">
+        <strong class="up">🧱 콜월 (Call Wall · 단기 천장 참고):</strong> 콜옵션 OI가 가장 몰린 가격대예요. 주가가 올라갈수록 차익 실현과 딜러의 매도 헤지가 겹쳐 <strong>단기 저항선(분할 익절 참고)</strong> 역할을 합니다.
+      </div>
+      <div class="opt-guide-item">
+        <strong class="warn">🧲 맥스페인 (Max Pain) &amp; 감마플립 (Gamma Flip):</strong> 맥스페인은 만기일에 옵션 매수자들이 가장 손해를 보는(매도자인 기관·딜러가 가장 유리한) 가격대로, 만기(금요일)가 가까워질수록 가격이 그쪽으로 끌리는 경향이 있어요. <strong>감마플립</strong> 위에서는 변동성이 눌리고(장중 급락 후 회복), 아래로 내려가면 등락폭이 커집니다.
+      </div>
+      <div class="opt-guide-item">
+        <strong>📊 거래량(Volume) vs 미결제약정(OI) 보는 법:</strong> <strong>거래량</strong>은 오늘 하루 새로 사고판 단타·당일 세력이고, <strong>미결제약정(OI)</strong>은 장 마감까지 청산되지 않고 남아 있는 진짜 포지션(세력의 진지)이에요. 가격 벽은 <strong>OI</strong>로 보고, 당일 방향 전환 신호는 <strong>거래량 급증 행사가</strong>로 봅니다.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-sec="all macro sentiment">
+  <div class="card">
+    <div class="card-title"><span>⚡ 당일 시황 핵심 포인트</span><span id="noteDate"></span></div>
+    <ul class="note-list" id="noteList"></ul>
+  </div>
+</section>
+
+<section data-sec="all schedule">
+  <div class="card">
+    <div class="card-title"><span>📅 주요 일정 · FOMC · 거시지표 · 반도체 어닝 (KST)</span><span>SAVE 스타일</span></div>
+    <div id="schedBody"></div>
+  </div>
+</section>
+
+<section data-sec="all journal">
+  <div class="card">
+    <div class="card-title">
+      <span>📓 매일 투자일기 (비밀번호 보호)</span>
+      <span id="jCount">잠금</span>
+    </div>
+    <div id="jLockBox">
+      <div id="jSetupBox" class="journal-form hidden">
+        <div style="font-size:12.5px;color:var(--muted);">처음 한 번만 투자일기 비밀번호를 설정해 주세요.</div>
+        <input type="password" id="jNewPw1" class="j-input" placeholder="새 비밀번호 입력">
+        <input type="password" id="jNewPw2" class="j-input" placeholder="비밀번호 다시 입력">
+        <button class="j-btn" onclick="setupJournalPw()">비밀번호 설정하고 일기 열기</button>
+      </div>
+      <div id="jUnlockBox" class="journal-form hidden">
+        <div style="font-size:12.5px;color:var(--muted);">🔒 비밀번호를 입력해야 일기를 보고 쓸 수 있어요.</div>
+        <input type="password" id="jUnlockPw" class="j-input" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter')unlockJournal()">
+        <button class="j-btn" onclick="unlockJournal()">잠금 해제</button>
+      </div>
+    </div>
+    <div id="jContentBox" class="hidden">
+      <div class="journal-row" style="margin-bottom:8px;">
+        <button class="j-btn-sub" style="flex:1;" onclick="lockJournal()">🔒 일기 잠그기</button>
+        <button class="j-btn-sub" onclick="changeJournalPw()">비밀번호 변경</button>
+      </div>
+      <div class="journal-form">
+        <div class="journal-row">
+          <input type="date" id="jDate" class="j-input">
+          <select id="jTag" class="j-select">
+            <option value="홀딩·관망">홀딩·관망</option>
+            <option value="분할 매수">분할 매수</option>
+            <option value="분할 매도">분할 매도</option>
+            <option value="복기·메모">복기·메모</option>
+          </select>
+        </div>
+        <input type="text" id="jSnap" class="j-input" placeholder="당일 SOXL / SOXX 메모 (자동 입력됨)">
+        <textarea id="jText" class="j-textarea" placeholder="오늘 시장 느낌, 매수·매도 이유, 멘탈 관리 메모를 적어 두세요."></textarea>
+        <div class="journal-row">
+          <button class="j-btn" id="jSaveBtn" style="flex:1;" onclick="saveJournal()">일기 저장하기</button>
+          <button class="j-btn-sub hidden" id="jCancelBtn" onclick="cancelEdit()">수정 취소</button>
+          <button class="j-btn-sub" onclick="copyJournals()">전체 복사</button>
+        </div>
+      </div>
+      <div id="journalList"></div>
+    </div>
+  </div>
+</section>
+
+<section data-sec="all history">
+  <div class="card">
+    <div class="card-title"><span>📅 일별 누적 통계 (행 클릭 시 해당 날짜로 이동)</span><span>매일 아침 누적</span></div>
+    <table>
+      <thead>
+        <tr><th>날짜</th><th class="num">SOXL</th><th class="num">SOXX</th><th class="num">VIX</th><th class="num">10Y금리</th><th class="num">공탐</th></tr>
+      </thead>
+      <tbody id="histBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>확인 기준: 2026-11-26 10:25 KST (Yahoo Finance · 미 재무부 · Cboe · CNN · NYSE)</footer>
+
+<div class="modal-back" id="detailModal" onclick="if(event.target===this)closeDetail()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div id="mBadge" class="pill pill-ok" style="margin-bottom:4px;">상세 정보</div>
+        <div class="modal-title" id="mTitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeDetail()">✕</button>
+    </div>
+    <div id="mKv" class="modal-kv"></div>
+    <div class="modal-body" id="mBody"></div>
+    <a id="mLink" class="modal-link" href="#" target="_blank" rel="noopener">실시간 차트·원문 보기 ↗</a>
+  </div>
+</div>
+  </div>
+
+  <div class="view view--discount" id="viewDiscount" data-view="discount" hidden>
+<header>
+  <div>
+    <div class="brand">🏷️ <span>할인정보</span></div>
+    <div class="sub" id="subline">2026-11-26 확인 · 베이커리·커피·편의점·마트·통신사</div>
+  </div>
+  <div class="mycarrier">LG U+ 기준</div>
+</header>
+
+<div class="search-wrap">
+  <input class="search" id="q" type="text" inputmode="search" placeholder="브랜드·품목·혜택 검색 (예: 감귤, 1+1, 파리바게뜨)" oninput="onSearch()">
+  <button class="search-clear" id="qClear" onclick="clearSearch()">✕</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+
+<div id="view"></div>
+
+<footer>
+  기준일 2026-11-26 확인 · 점포/재고별 조기 종료 가능<br>
+  금액·조건은 결제 전 공식 앱·매장 안내에서 재확인<br>
+  항목을 탭하면 <b>세부 할인 품목</b>과 <b>전단·행사 페이지 링크</b>가 펼쳐집니다<br>
+  <span style="opacity:0.75">출처: 각 브랜드 공식 홈페이지·이벤트 페이지, 코스트코 코리아, 농협하나로마트 공식채널, 탑마트 11월4주 전단(마트맵 게시본), LG U+ 혜택 모아보기, T world, KT 멤버십</span>
+</footer>
+  </div>
+</main>
+
+<!-- ===== 미국주식현황판 스크립트 (원본 그대로) ===== -->
+<script>
+const SNAPSHOTS = [
+  {
+    id: "2026-11-25",
+    label: "11/25(수) 마감",
+    soxl: { price: "$32.02", chg: "-0.58 (-1.78%)", cls: "down", tag: "장중 -24.5% → 막판 회복", after: "시간외 $33.37 (+4.21%)", range: "$24.60 / $32.12", vol: "5.3억 주 (평균 4배)", soxx: "$127.98 (-0.50%)" },
+    indices: [
+      { name: "필라델피아 반도체(SOX)", val: "8,774.86", chg: "-0.65% (장중 -8.0%)", cls: "down" },
+      { name: "나스닥 종합", val: "23,585.80", chg: "-0.62% (장중 -4.6%)", cls: "down" },
+      { name: "S&P 500", val: "7,182.78", chg: "-0.25% (장중 -3.2%)", cls: "down" },
+      { name: "러셀 2000 (^RUT)", val: "2,704.06", chg: "+0.71% (3일 연속↑)", cls: "up" }
+    ],
+    macro: [
+      { name: "미 국채 10년", val: "4.85%", sub: "-6bp", cls: "down" },
+      { name: "미 국채 2년", val: "4.61%", sub: "-2bp (10Y-2Y +0.24%p)", cls: "down" },
+      { name: "MOVE (채권변동)", val: "97.54", sub: "-1.32% (3일 하락)", cls: "down" },
+      { name: "달러인덱스 DXY", val: "103.70", sub: "-0.13%", cls: "down" },
+      { name: "원/달러 환율", val: "1,344.05", sub: "+0.20% (11/26 1,342.8)", cls: "up" },
+      { name: "WTI 유가", val: "$84.14", sub: "+3.37%", cls: "up" },
+      { name: "금 (Gold)", val: "$3,598.1", sub: "+1.37%", cls: "up" },
+      { name: "구리 (Copper)", val: "$5.485", sub: "-0.02%", cls: "flat" },
+      { name: "비트코인 (BTC)", val: "$60,149", sub: "+0.87% (11/26 $60.7K)", cls: "up" }
+    ],
+    sectors: [
+      { name: "매그니피센트7 (MAGS)", val: "65.06", chg: "-1.05%", cls: "down", m1: "-8.0%", m1cls: "down" },
+      { name: "나스닥100 (QQQ)", val: "633.93", chg: "-0.65%", cls: "down", m1: "-11.0%", m1cls: "down" },
+      { name: "S&P500 (SPY)", val: "716.70", chg: "-0.29%", cls: "down", m1: "-6.4%", m1cls: "down" },
+      { name: "러셀2000 (IWM)", val: "268.87", chg: "+0.65%", cls: "up", m1: "-2.9%", m1cls: "down" },
+      { name: "S&P500 동일가중 (RSP)", val: "215.74", chg: "+0.83%", cls: "up", m1: "-0.7%", m1cls: "down" },
+      { name: "AI소프트웨어 (IGV)", val: "95.02", chg: "-0.35%", cls: "down", m1: "-14.7%", m1cls: "down" },
+      { name: "원전/우라늄 (URA)", val: "27.71", chg: "+0.40%", cls: "up", m1: "-19.4%", m1cls: "down" },
+      { name: "유틸리티/전력 (XLU)", val: "43.61", chg: "+0.48%", cls: "up", m1: "+2.5%", m1cls: "up" },
+      { name: "금융 (XLF)", val: "56.51", chg: "+0.71%", cls: "up", m1: "+0.9%", m1cls: "up" },
+      { name: "바이오 (XBI)", val: "156.60", chg: "-0.14%", cls: "down", m1: "+4.1%", m1cls: "up" },
+      { name: "방산 (ITA)", val: "68.77", chg: "+0.95%", cls: "up", m1: "-0.4%", m1cls: "down" },
+      { name: "혁신성장 (ARKK)", val: "67.36", chg: "-0.15%", cls: "down", m1: "-17.7%", m1cls: "down" }
+    ],
+    liqBadge: "하이일드 99.6% 경계 · M2 가속",
+    liq: [
+      { name: "미국 M2 통화량 (10월)", val: "$23.53조", sub: "전년비 +5.89% (가속 ↑)", cls: "up" },
+      { name: "연준 순유동성 (WALCL-RRP-TGA)", val: "$5.825조", sub: "전년비 +3.56% (RRP $3억 소진)", cls: "up" },
+      { name: "미국 하이일드 스프레드 (11/24)", val: "3.72%", sub: "3개월 +102bp · 1년 상위 99.6%", cls: "up" },
+      { name: "한국 / 미국 5년 CDS", val: "22.55 / 35.28bp", sub: "한국 11/24 (-12.7% 안정) · 미 11/23", cls: "down" },
+      { name: "10년 실질금리 (TIPS, 11/24)", val: "2.79%", sub: "1년 전 +102bp (성장주 부담)", cls: "up" },
+      { name: "10년 기대인플레 / RSP(동일가중)", val: "2.12% / +0.83%", sub: "기대인플레 -22bp · RSP 1개월 SPY +5.7%p↑", cls: "down" }
+    ],
+    aiCds: "<strong>🚨 11/25 AI 인프라 신용 경계 (로이터·S&amp;P):</strong> 코어위브 5년 CDS <strong>1,314bp</strong>(사상 최고) · 오라클 <strong>356bp</strong>(사상 최고) · 소프트뱅크 <strong>501bp</strong>. AI 설비투자 자금 조달 부담이 하이일드 스프레드 확대(3.72%)와 나스닥 변동성의 배경으로 지목됨.",
+    techBadge: "역배열 · RSI 상승다이버전스",
+    techTop: [
+      { title: "단기·중기 이평선 (이격)", body: "5일선 <strong>$131.63</strong> <span class='down'>(-2.8%)</span><br>20일선 <strong>$144.45</strong> <span class='down'>(-11.4%)</span><br>50일선 <strong>$166.06</strong> <span class='down'>(-22.9%)</span><br>200일선 <strong>$161.20</strong> <span class='down'>(-20.6%)</span>" },
+      { title: "보조지표 · 매물대", body: "RSI(14) <strong>37.1</strong> <span class='up'>(상승 다이버전스)</span><br>볼린저 하단 <strong>$121.61</strong><br>최대 매물대 <strong>$164~$178 (33.2%)</strong><br>하단 공백 <strong>$118~$134 (9.9%)</strong>" }
+    ],
+    techLevels: [
+      { zone: "지지 1차 $118.2~$121.6", cls: "down", soxl: "$24.7~$27", desc: "11/25 저점 · 볼린저 하단" },
+      { zone: "지지 2차 $115.0", cls: "down", soxl: "$22.3~$22.9", desc: "78.6% 되돌림 · 100주선" },
+      { zone: "지지 3차 $107~$113.9", cls: "down", soxl: "$16.3~$21", desc: "12개월 최대 매물대(POC)" },
+      { zone: "저항 1차 $131.6~$136.6", cls: "up", soxl: "$35~$38", desc: "5일선 · 11/24 미충족 갭" },
+      { zone: "저항 2차 $137.2~$144.5", cls: "up", soxl: "$39~$44", desc: "61.8% 되돌림 · 20일선" },
+      { zone: "저항 3차 $151.7~$161.2", cls: "up", soxl: "$49~$57", desc: "50주선 · 200일선" }
+    ],
+    semiSub: "AI 대형주 약세 · 아날로그 강세",
+    semis: [
+      { name: "NVDA (엔비디아)", val: "149.30", chg: "-3.91%", cls: "down" },
+      { name: "MU (마이크론)", val: "601.25", chg: "-4.53%", cls: "down" },
+      { name: "ASML", val: "1,303.08", chg: "-2.47%", cls: "down" },
+      { name: "TSM (TSMC)", val: "342.34", chg: "-1.96%", cls: "down" },
+      { name: "AMD", val: "406.03", chg: "-1.75%", cls: "down" },
+      { name: "AVGO (브로드컴)", val: "300.86", chg: "-0.07%", cls: "down" },
+      { name: "ADI (아날로그디바이스)", val: "-", chg: "+6.44%", cls: "up" },
+      { name: "TXN (텍사스인스트루먼트)", val: "-", chg: "+4.55%", cls: "up" },
+      { name: "QCOM (퀄컴)", val: "-", chg: "+2.24%", cls: "up" }
+    ],
+    vix: "28.29", vixSub: "+1.93 (+7.32%) · 고점 34.95", vixCls: "up",
+    pc: "0.95", pcSub: "11/24 Total (Equity 0.57 · Index 1.12)",
+    fg: 15.2, fgText: "15.2 · Extreme Fear", fgSub: "전일 17.4 → 오늘 15.2 (1주 전 29.9 · 1달 전 16.7)",
+    optDetail: {
+      summary: [
+        { name: "SOXL 11/27 맥스페인", val: "$36.00", sub: "현재가 대비 +12.4% (Sidechair $34)", cls: "up" },
+        { name: "SOXL 풋월 · 콜월", val: "$30 / $35~$37", sub: "예상 변동폭 ±$4.17 ($27.49~$35.82)", cls: "flat" },
+        { name: "SOXL 딜러 감마(GEX)", val: "+$377K (Long)", sub: "감마플립 $30.73 위 · ATM IV 222.7%", cls: "up" },
+        { name: "SOXX 풋월 · 콜월", val: "$125 / $145", sub: "순감마 -$45.7M (Short) · IV 79.8%", cls: "down" }
+      ],
+      soxlDesc: "11/25 마감 기준 · 45일 감마 기준 콜월 $37 / 11/27 단기 콜월 $35 · 풋월 $30",
+      soxlLadder: [
+        { strike: "$37.00", role: "45일 감마 콜월", kind: "wall-call", call: 18500, put: 1200 },
+        { strike: "$35.00", role: "11/27 콜월(1차 천장)", kind: "wall-call", call: 14200, put: 2100 },
+        { strike: "$34.00", role: "Sidechair 맥스페인", kind: "", call: 4472, put: 5462 },
+        { strike: "$33.00", role: "단기 저항 매물", kind: "", call: 8629, put: 7859 },
+        { strike: "$32.02", role: "★ 현재 SOXL 종가", kind: "spot", call: 6354, put: 6205 },
+        { strike: "$31.00", role: "감마플립 $30.73 부근", kind: "", call: 2803, put: 3516 },
+        { strike: "$30.00", role: "🛡️ 풋월 (1차 바닥)", kind: "wall-put", call: 4170, put: 29356 }
+      ],
+      soxxDesc: "11/27 만기 OI(Tradytics) + FlowMonkey 감마 기준 · 12/18 월간 $125 풋월 3.4만 계약",
+      soxxLadder: [
+        { strike: "$160.00", role: "장기 저항대", kind: "", call: 6806, put: 8 },
+        { strike: "$145.00", role: "🧱 단기 콜월 (천장)", kind: "wall-call", call: 16789, put: 1557 },
+        { strike: "$135.00", role: "반등 1차 매물", kind: "", call: 2482, put: 1358 },
+        { strike: "$130.00", role: "직전 라운드피겨", kind: "", call: 4034, put: 2792 },
+        { strike: "$127.98", role: "★ 현재 SOXX 종가", kind: "spot", call: 186, put: 996 },
+        { strike: "$125.00", role: "🛡️ 단기·월간 풋월", kind: "wall-put", call: 127, put: 1206 },
+        { strike: "$120.00", role: "하단 방어선", kind: "", call: 5, put: 1450 },
+        { strike: "$100.00", role: "극단적 헤지", kind: "", call: 20, put: 2711 }
+      ],
+      exps: [
+        { exp: "11/27(금·조기)", mp: "$36.00 (+12.4%)", oi: "241,374 / 146,227", pc: "0.61" },
+        { exp: "12/04(금)", mp: "$43.00 (+34.3%)", oi: "107,736 / 42,950", pc: "0.40" },
+        { exp: "12/11(금)", mp: "$47.00 (+46.8%)", oi: "40,654 / 32,661", pc: "0.80" },
+        { exp: "12/18(월간·본진)", mp: "$52.00 (+62.4%)", oi: "227,383 / 179,534", pc: "0.79" },
+        { exp: "전체 만기 합산", mp: "SOXX $160", oi: "134.4만 / 114.9만", pc: "0.85" }
+      ]
+    },
+    notes: [
+      "<strong class='warn'>오늘(11/26 목) 추수감사절 휴장:</strong> NYSE·나스닥·채권시장 전면 휴장",
+      "<strong>내일(11/27 금) 블랙프라이데이 조기 폐장:</strong> 한국시간 23:30 개장 → 토 03:00 마감",
+      "<strong>물가·금리·관세:</strong> 10월 PCE 예상 상회 + 14개국 301조 추가 관세 제안 → 장중 SOX -8% 급락 후 저가 매수로 대부분 만회",
+      "<strong>순환매 특징:</strong> 당일 러셀2000·금융·방산·유틸리티 강세 vs 빅테크(MAGS)·반도체 약세. 10년물 금리(-6bp)와 MOVE(-1.3%)는 소폭 진정"
+    ],
+    hist: { date: "11/25(수)", soxl: "32.02 (-1.78%)", soxx: "127.98 (-0.50%)", vix: "28.29", y10: "4.85%", fg: "15.2" }
+  },
+  {
+    id: "2026-11-24",
+    label: "11/24(화) 마감",
+    soxl: { price: "$32.60", chg: "전일 기준", cls: "flat", tag: "추수감사절 주간 변동성", after: "-", range: "-", vol: "-", soxx: "$128.62" },
+    indices: [
+      { name: "필라델피아 반도체(SOX)", val: "8,832.50", chg: "전일 마감", cls: "flat" },
+      { name: "나스닥 100 (QQQ)", val: "638.10", chg: "-", cls: "flat" },
+      { name: "S&P 500 (SPY)", val: "718.78", chg: "-", cls: "flat" },
+      { name: "러셀 2000 (^RUT)", val: "2,684.94", chg: "-", cls: "flat" }
+    ],
+    macro: [
+      { name: "미 국채 10년", val: "4.91%", sub: "재무부 공식", cls: "flat" },
+      { name: "미 국채 2년", val: "4.63%", sub: "10Y-2Y +0.28%p", cls: "flat" },
+      { name: "MOVE (채권변동)", val: "98.84", sub: "11/20 고점(106.3) 후 하락", cls: "down" },
+      { name: "달러인덱스 DXY", val: "103.83", sub: "-", cls: "flat" },
+      { name: "원/달러 환율", val: "1,341.31", sub: "-", cls: "flat" },
+      { name: "WTI 유가", val: "$81.40", sub: "-", cls: "flat" },
+      { name: "금 (Gold)", val: "$3,549.6", sub: "-", cls: "flat" },
+      { name: "구리 (Copper)", val: "$5.486", sub: "-", cls: "flat" },
+      { name: "비트코인 (BTC)", val: "$59,630", sub: "-", cls: "flat" }
+    ],
+    sectors: [
+      { name: "매그니피센트7 (MAGS)", val: "65.75", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "나스닥100 (QQQ)", val: "638.10", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "S&P500 (SPY)", val: "718.78", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "러셀2000 (IWM)", val: "267.14", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "AI소프트웨어 (IGV)", val: "95.35", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "원전/우라늄 (URA)", val: "27.60", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "유틸리티/전력 (XLU)", val: "43.40", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "금융 (XLF)", val: "56.11", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "바이오 (XBI)", val: "156.82", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "방산 (ITA)", val: "68.12", chg: "-", cls: "flat", m1: "-", m1cls: "flat" },
+      { name: "혁신성장 (ARKK)", val: "67.46", chg: "-", cls: "flat", m1: "-", m1cls: "flat" }
+    ],
+    liqBadge: "11/24 기준 (T+1 지표 포함)",
+    liq: [
+      { name: "미국 M2 통화량 (10월)", val: "$23.53조", sub: "전년비 +5.89%", cls: "up" },
+      { name: "미국 하이일드 스프레드", val: "3.72%", sub: "전일 3.63% → +9bp 상승", cls: "up" },
+      { name: "한국 5년 CDS 프리미엄", val: "22.55bp", sub: "1개월 -12.7% 안정", cls: "down" },
+      { name: "10년 실질금리 (TIPS)", val: "2.79%", sub: "명목 4.91% = 실질 2.79% + 기대 2.12%", cls: "up" }
+    ],
+    aiCds: "11/24 기준 한국 CDS 22.55bp 안정세이나, 미국 하이일드 스프레드는 3.72%로 확대 추세.",
+    techBadge: "미충족 갭 구간 $134.39~$136.64",
+    techTop: [
+      { title: "이평선 참고", body: "SOXX $128.62 마감<br>11/24 갭 구간 $134.39~$136.64" },
+      { title: "심리·금리", body: "10년물 4.91% (고점 부담)<br>MOVE 98.84 · VIX 26.36" }
+    ],
+    techLevels: [
+      { zone: "지지 1차 $122.2", cls: "down", soxl: "-", desc: "11/20 저점" },
+      { zone: "저항 1차 $134.4~$136.6", cls: "up", soxl: "-", desc: "하락 갭 상단" }
+    ],
+    semiSub: "전일 대비 비교용 기준일",
+    semis: [
+      { name: "SOXX (반도체 ETF)", val: "128.62", chg: "-", cls: "flat" },
+      { name: "SOXL (반도체 3X)", val: "32.60", chg: "-", cls: "flat" }
+    ],
+    vix: "26.36", vixSub: "11/25 급등 직전", vixCls: "flat",
+    pc: "0.95", pcSub: "Total 0.95 · Equity 0.57 · Index 1.12",
+    fg: 17.4, fgText: "17.4 · Extreme Fear", fgSub: "다음 날 15.2로 추가 하락",
+    optDetail: {
+      summary: [
+        { name: "SOXX 11/24 콜월/풋월", val: "$145 / $125", sub: "순감마 -$51.5M (Short) · IV 75.4%", cls: "down" },
+        { name: "SOXX 전체 P/C (OI)", val: "1.22 (풋 우세)", sub: "콜 87.1만 / 풋 106.6만 계약", cls: "flat" },
+        { name: "CBOE Total P/C", val: "0.95", sub: "Index 1.12 · Equity 0.57", cls: "flat" },
+        { name: "SOXX 30일 예상변동", val: "±$16.60 (±12.9%)", sub: "OptiView 11/24 마감 기준", cls: "flat" }
+      ],
+      soxlDesc: "11/24 기준 SOXL 개별 사다리는 11/25 마감 데이터에서 확인해 주세요.",
+      soxlLadder: [
+        { strike: "$32.60", role: "11/24 SOXL 마감", kind: "spot", call: 0, put: 0 }
+      ],
+      soxxDesc: "11/24 마감 기준 SOXX 감마 벽 (FlowMonkey)",
+      soxxLadder: [
+        { strike: "$145.00", role: "🧱 콜월 (천장)", kind: "wall-call", call: 15000, put: 1500 },
+        { strike: "$128.62", role: "★ 11/24 SOXX 마감", kind: "spot", call: 500, put: 800 },
+        { strike: "$125.00", role: "🛡️ 풋월 (바닥)", kind: "wall-put", call: 200, put: 3000 }
+      ],
+      exps: [
+        { exp: "SOXX 전체 만기", mp: "$160.00", oi: "871,219 / 1,066,010", pc: "1.22" }
+      ]
+    },
+    notes: [
+      "<strong>11/24(화) 기준:</strong> 10년물 금리 4.91%, MOVE 98.84, VIX 26.36으로 변동성 경계 구간이었음",
+      "다음 날(11/25) PCE 지표 발표를 앞두고 SOXX $134.39~$136.64 갭 구간을 남김"
+    ],
+    hist: { date: "11/24(화)", soxl: "32.60", soxx: "128.62", vix: "26.36", y10: "4.91%", fg: "17.4" }
+  }
+];
+
+const SCHEDULE = [
+  { date: "11/26(목)", title: "미국 추수감사절 전면 휴장", tag: "휴장", status: "확정", hot: true },
+  { date: "11/27(금) 23:30", title: "블랙프라이데이 (토 03:00 조기폐장)", tag: "조기폐장", status: "확정", hot: false },
+  { date: "12/02(수) 06:30", title: "마벨(MRVL) FY27 Q3 실적발표", tag: "어닝", status: "확정", hot: false },
+  { date: "12/04(금) 22:30", title: "미국 11월 비농업 고용보고서(NFP)", tag: "고용", status: "확정", hot: true },
+  { date: "12/10(목) 04:00", title: "FOMC 금리결정 + 점도표(SEP)", tag: "FOMC", status: "확정", hot: true },
+  { date: "12/10(목) 06:00", title: "브로드컴(AVGO) FY26 Q4 실적발표", tag: "어닝", status: "확정", hot: true },
+  { date: "12/10(목) 22:30", title: "미국 11월 CPI (소비자물가)", tag: "물가", status: "확정", hot: true },
+  { date: "12/18(금) 06:30", title: "마이크론(MU) FY27 Q1 실적발표", tag: "어닝", status: "확정", hot: true },
+  { date: "12/23(수) 22:30", title: "미국 11월 PCE 물가 · 3Q GDP 확정", tag: "물가", status: "확정", hot: true },
+  { date: "12/25(금)", title: "크리스마스 휴장 (전일 03:00 조기폐장)", tag: "휴장", status: "확정", hot: false },
+  { date: "01/01(금)", title: "신정 휴장", tag: "휴장", status: "확정", hot: false },
+  { date: "01/08(금) 22:30", title: "미국 12월 비농업 고용보고서(NFP)", tag: "고용", status: "확정", hot: false },
+  { date: "01/13(수) 22:30", title: "미국 12월 CPI (소비자물가)", tag: "물가", status: "확정", hot: true },
+  { date: "01/14(목)", title: "TSMC(TSM) 4Q26 실적발표 (예상)", tag: "어닝", status: "예상", hot: false },
+  { date: "01/27(수)", title: "ASML 2026 Q4·연간 실적발표", tag: "어닝", status: "확정", hot: false },
+  { date: "01/28(목) 04:00", title: "1월 FOMC 금리결정", tag: "FOMC", status: "잠정", hot: true },
+  { date: "02/02(화)", title: "AMD 4Q26 실적발표 (예상)", tag: "어닝", status: "예상", hot: false },
+  { date: "02/24(수)", title: "엔비디아(NVDA) FY27 Q4 실적발표 (예상)", tag: "어닝", status: "예상", hot: true }
+];
+
+let curIdx = 0;
+
+function initNav() {
+  const sel = document.getElementById("dateSelect");
+  sel.innerHTML = SNAPSHOTS.map((s, idx) => `<option value="${idx}">${s.label}</option>`).join("");
+  document.getElementById("schedBody").innerHTML = SCHEDULE.map((s, i) => `
+    <div class="sched-item tap-item" onclick="openItemDetail('sched', ${i})">
+      <div class="sched-left">
+        <div class="sched-date" style="${s.hot ? 'color:#ffc554;' : ''}">${s.date}</div>
+        <div class="sched-title" style="${s.hot ? 'font-weight:700;' : ''}">${s.title}</div>
+      </div>
+      <span class="pill sched-pill ${s.status === '확정' ? 'pill-ok' : 'pill-warn'}">${s.tag} · ${s.status}</span>
+    </div>
+  `).join("");
+  document.getElementById("histBody").innerHTML = SNAPSHOTS.map((s, idx) => `
+    <tr style="cursor:pointer;" onclick="selectDate(${idx})">
+      <td style="font-weight:700;color:#a78bfa;">${s.hist.date}</td>
+      <td class="num">${s.hist.soxl}</td>
+      <td class="num">${s.hist.soxx}</td>
+      <td class="num">${s.hist.vix}</td>
+      <td class="num">${s.hist.y10}</td>
+      <td class="num up">${s.hist.fg}</td>
+    </tr>
+  `).join("");
+  render(0);
+}
+
+let optTicker = "soxl";
+function setOptTicker(t) {
+  optTicker = t;
+  document.getElementById("optBtnSoxl").classList.toggle("active", t === "soxl");
+  document.getElementById("optBtnSoxx").classList.toggle("active", t === "soxx");
+  renderOptLadder(SNAPSHOTS[curIdx]);
+}
+function renderOptLadder(d) {
+  const o = d.optDetail;
+  const list = optTicker === "soxl" ? o.soxlLadder : o.soxxLadder;
+  document.getElementById("optLadderDesc").textContent = optTicker === "soxl" ? o.soxlDesc : o.soxxDesc;
+  const maxVal = Math.max(1, ...list.flatMap(x => [x.call, x.put]));
+  document.getElementById("optLadder").innerHTML = list.map((x, i) => {
+    const cw = Math.round((x.call / maxVal) * 100);
+    const pw = Math.round((x.put / maxVal) * 100);
+    const roleCls = x.kind === "wall-call" ? "up" : x.kind === "wall-put" ? "down" : x.kind === "spot" ? "warn" : "";
+    return `
+      <div class="opt-row ${x.kind} tap-item" onclick="openItemDetail('optLadder', ${i})">
+        <div>
+          <div class="opt-strike ${roleCls}">${x.strike}</div>
+          <div class="opt-role ${roleCls}">${x.role}</div>
+        </div>
+        <div class="opt-bars">
+          <div class="opt-bar-line"><span style="width:14px;">콜</span><div class="opt-bar-bg"><div class="opt-bar-fill-c" style="width:${cw}%"></div></div></div>
+          <div class="opt-bar-line"><span style="width:14px;">풋</span><div class="opt-bar-bg"><div class="opt-bar-fill-p" style="width:${pw}%"></div></div></div>
+        </div>
+        <div class="opt-nums">
+          <div class="up">콜 ${x.call.toLocaleString()}</div>
+          <div class="down">풋 ${x.put.toLocaleString()}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function stepDate(delta) {
+  const next = curIdx + delta;
+  if (next >= 0 && next < SNAPSHOTS.length) render(next);
+}
+
+function selectDate(idx) {
+  render(Number(idx));
+}
+
+function render(idx) {
+  curIdx = idx;
+  const d = SNAPSHOTS[idx];
+  document.getElementById("dateSelect").value = idx;
+  document.getElementById("prevBtn").disabled = idx >= SNAPSHOTS.length - 1;
+  document.getElementById("nextBtn").disabled = idx <= 0;
+
+  document.getElementById("soxlTag").textContent = d.soxl.tag;
+  document.getElementById("soxlPrice").textContent = d.soxl.price;
+  document.getElementById("soxlChg").className = "chg " + d.soxl.cls;
+  document.getElementById("soxlChg").textContent = d.soxl.chg;
+  document.getElementById("soxlAfter").textContent = d.soxl.after;
+  document.getElementById("soxlRange").textContent = d.soxl.range;
+  document.getElementById("soxlVol").textContent = d.soxl.vol;
+  document.getElementById("soxxVal").textContent = d.soxl.soxx;
+
+  document.getElementById("idxDate").textContent = d.label;
+  document.getElementById("macroDate").textContent = d.label;
+  document.getElementById("noteDate").textContent = d.label;
+  document.getElementById("semiSub").textContent = d.semiSub;
+
+  document.getElementById("indexGrid").innerHTML = d.indices.map((i, idx2) => `
+    <div class="mini-box tap-item" onclick="openItemDetail('index', ${idx2})">
+      <div class="mini-name">${i.name}</div>
+      <div class="mini-val">${i.val}</div>
+      <div class="mini-sub ${i.cls}">${i.chg}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("macroGrid").innerHTML = d.macro.map((m, idx2) => `
+    <div class="mini-box tap-item" onclick="openItemDetail('macro', ${idx2})">
+      <div class="mini-name">${m.name}</div>
+      <div class="mini-val">${m.val}</div>
+      <div class="mini-sub ${m.cls}">${m.sub}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("sectorBody").innerHTML = d.sectors.map((s, idx2) => `
+    <tr class="tap-row" onclick="openItemDetail('sector', ${idx2})">
+      <td>${s.name}</td>
+      <td class="num">${s.val}</td>
+      <td class="num ${s.cls}" style="font-weight:700">${s.chg}</td>
+      <td class="num ${s.m1cls}">${s.m1}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("liqBadge").textContent = d.liqBadge;
+  document.getElementById("liqGrid").innerHTML = d.liq.map((l, idx2) => `
+    <div class="mini-box tap-item" onclick="openItemDetail('liq', ${idx2})">
+      <div class="mini-name">${l.name}</div>
+      <div class="mini-val">${l.val}</div>
+      <div class="mini-sub ${l.cls}">${l.sub}</div>
+    </div>
+  `).join("");
+  document.getElementById("aiCdsBox").innerHTML = `<div style="font-size:12px;line-height:1.5;">${d.aiCds}</div>`;
+
+  document.getElementById("techBadge").textContent = d.techBadge;
+  document.getElementById("techTop").innerHTML = d.techTop.map(t => `
+    <div class="mini-box">
+      <div class="mini-name">${t.title}</div>
+      <div style="font-size:12px;margin-top:4px;line-height:1.6;">${t.body}</div>
+    </div>
+  `).join("");
+  document.getElementById("techLevels").innerHTML = d.techLevels.map((l, idx2) => `
+    <tr class="tap-row" onclick="openItemDetail('tech', ${idx2})">
+      <td class="${l.cls}" style="font-weight:700;">${l.zone}</td>
+      <td class="num">${l.soxl}</td>
+      <td class="num">${l.desc}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("semiBody").innerHTML = d.semis.map((s, idx2) => `
+    <tr class="tap-row" onclick="openItemDetail('semi', ${idx2})">
+      <td>${s.name}</td>
+      <td class="num">${s.val}</td>
+      <td class="num ${s.cls}" style="font-weight:700">${s.chg}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("fgBadge").textContent = d.fg <= 25 ? "극단적 공포" : d.fg <= 45 ? "공포" : "중립/탐욕";
+  document.getElementById("sentGrid").innerHTML = `
+    <div class="mini-box tap-item" onclick="openItemDetail('sent', 0)">
+      <div class="mini-name">VIX (공포지수)</div>
+      <div class="mini-val ${d.vixCls}">${d.vix}</div>
+      <div class="mini-sub ${d.vixCls}">${d.vixSub}</div>
+    </div>
+    <div class="mini-box tap-item" onclick="openItemDetail('sent', 1)">
+      <div class="mini-name">CBOE Put/Call Ratio</div>
+      <div class="mini-val">${d.pc}</div>
+      <div class="mini-sub flat">${d.pcSub}</div>
+    </div>
+  `;
+  document.getElementById("fgBox").className = "mini-box tap-item";
+  document.getElementById("fgBox").onclick = () => openItemDetail("sent", 2);
+  document.getElementById("fgBox").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <span class="mini-name">CNN Fear &amp; Greed Index</span>
+      <span class="up" style="font-weight:800;font-size:15px;">${d.fgText}</span>
+    </div>
+    <div class="gauge-wrap">
+      <div class="gauge-bar"><div class="gauge-pin" style="left:${d.fg}%;"></div></div>
+      <div class="gauge-labels"><span>0 극단적 공포</span><span>25 공포</span><span>50 중립</span><span>75 탐욕</span><span>100</span></div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:6px;">${d.fgSub}</div>
+  `;
+  document.getElementById("optDate").textContent = d.label;
+  document.getElementById("optSummaryGrid").innerHTML = d.optDetail.summary.map((o, idx2) => `
+    <div class="mini-box tap-item" onclick="openItemDetail('optSum', ${idx2})">
+      <div class="mini-name">${o.name}</div>
+      <div class="mini-val ${o.cls}">${o.val}</div>
+      <div class="mini-sub">${o.sub}</div>
+    </div>
+  `).join("");
+  document.getElementById("optBtnSoxl").textContent = `SOXL 행사가별 벽 (${d.soxl.price})`;
+  document.getElementById("optBtnSoxx").textContent = `SOXX 행사가별 벽 (${d.soxl.soxx.split(" ")[0]})`;
+  renderOptLadder(d);
+  document.getElementById("optExpBody").innerHTML = d.optDetail.exps.map((e, idx2) => `
+    <tr class="tap-row" onclick="openItemDetail('optExp', ${idx2})">
+      <td style="font-weight:700;">${e.exp}</td>
+      <td class="num up" style="font-weight:700;">${e.mp}</td>
+      <td class="num">${e.oi}</td>
+      <td class="num">${e.pc}</td>
+    </tr>
+  `).join("");
+  document.getElementById("noteList").innerHTML = d.notes.map(n => `<li>${n}</li>`).join("");
+  const jd = document.getElementById("jDate");
+  if (!jd.value) jd.value = d.id;
+  document.getElementById("jSnap").value = `SOXL ${d.soxl.price} (${d.soxl.chg}) · SOXX ${d.soxl.soxx} · VIX ${d.vix}`;
+}
+
+const J_KEY = "soxl_journal_v1";
+const J_PW_KEY = "soxl_journal_pw_v1";
+let editIdx = null;
+let jUnlocked = false;
+
+function hashPw(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+function refreshLockUI() {
+  const savedPw = localStorage.getItem(J_PW_KEY);
+  document.getElementById("jLockBox").classList.toggle("hidden", jUnlocked);
+  document.getElementById("jContentBox").classList.toggle("hidden", !jUnlocked);
+  if (!jUnlocked) {
+    document.getElementById("jSetupBox").classList.toggle("hidden", !!savedPw);
+    document.getElementById("jUnlockBox").classList.toggle("hidden", !savedPw);
+    document.getElementById("jCount").textContent = savedPw ? "🔒 잠금" : "비번 설정 필요";
+  } else {
+    renderJournals();
+  }
+}
+function setupJournalPw() {
+  const p1 = document.getElementById("jNewPw1").value;
+  const p2 = document.getElementById("jNewPw2").value;
+  if (!p1 || p1.length < 2) return alert("비밀번호를 2자 이상 입력해 주세요.");
+  if (p1 !== p2) return alert("비밀번호가 서로 달라요.");
+  localStorage.setItem(J_PW_KEY, hashPw(p1));
+  document.getElementById("jNewPw1").value = "";
+  document.getElementById("jNewPw2").value = "";
+  jUnlocked = true;
+  refreshLockUI();
+}
+function unlockJournal() {
+  const p = document.getElementById("jUnlockPw").value;
+  if (hashPw(p) !== localStorage.getItem(J_PW_KEY)) return alert("비밀번호가 틀렸어요.");
+  document.getElementById("jUnlockPw").value = "";
+  jUnlocked = true;
+  refreshLockUI();
+}
+function lockJournal() {
+  jUnlocked = false;
+  cancelEdit();
+  refreshLockUI();
+}
+function changeJournalPw() {
+  const np = prompt("새 비밀번호를 입력해 주세요 (2자 이상):");
+  if (!np || np.length < 2) return;
+  localStorage.setItem(J_PW_KEY, hashPw(np));
+  alert("비밀번호를 변경했어요.");
+}
+function getJournals() {
+  try { return JSON.parse(localStorage.getItem(J_KEY) || "[]"); } catch { return []; }
+}
+function renderJournals() {
+  const list = getJournals();
+  document.getElementById("jCount").textContent = `${list.length}건`;
+  const el = document.getElementById("journalList");
+  if (!list.length) {
+    el.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">아직 저장된 일기가 없어요.</div>`;
+    return;
+  }
+  el.innerHTML = list.map((j, i) => `
+    <div class="j-entry">
+      <div class="j-entry-head">
+        <div><strong>${j.date}</strong> <span class="pill pill-ok" style="margin-left:4px;">${j.tag}</span></div>
+        <div style="display:flex;gap:4px;">
+          <button class="j-btn-sub" style="padding:2px 8px;font-size:11px;" onclick="editJournal(${i})">수정</button>
+          <button class="j-btn-sub" style="padding:2px 8px;font-size:11px;" onclick="delJournal(${i})">삭제</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${j.snap || ""}</div>
+      <div class="j-entry-body">${j.text.replace(/</g,"&lt;")}</div>
+    </div>
+  `).join("");
+}
+function editJournal(idx) {
+  const j = getJournals()[idx];
+  if (!j) return;
+  editIdx = idx;
+  document.getElementById("jDate").value = j.date;
+  document.getElementById("jTag").value = j.tag;
+  document.getElementById("jSnap").value = j.snap || "";
+  document.getElementById("jText").value = j.text;
+  document.getElementById("jSaveBtn").textContent = "수정 저장";
+  document.getElementById("jCancelBtn").classList.remove("hidden");
+  document.getElementById("jText").focus();
+}
+function cancelEdit() {
+  editIdx = null;
+  document.getElementById("jText").value = "";
+  document.getElementById("jSaveBtn").textContent = "일기 저장하기";
+  document.getElementById("jCancelBtn").classList.add("hidden");
+}
+function saveJournal() {
+  const date = document.getElementById("jDate").value || new Date().toISOString().slice(0,10);
+  const tag = document.getElementById("jTag").value;
+  const snap = document.getElementById("jSnap").value.trim();
+  const text = document.getElementById("jText").value.trim();
+  if (!text) return alert("일기 내용을 입력해 주세요.");
+  const list = getJournals();
+  if (editIdx !== null && list[editIdx]) {
+    list[editIdx] = { date, tag, snap, text };
+  } else {
+    list.unshift({ date, tag, snap, text });
+  }
+  localStorage.setItem(J_KEY, JSON.stringify(list));
+  cancelEdit();
+  renderJournals();
+}
+function delJournal(idx) {
+  if (editIdx === idx) cancelEdit();
+  const list = getJournals();
+  list.splice(idx, 1);
+  localStorage.setItem(J_KEY, JSON.stringify(list));
+  renderJournals();
+}
+function copyJournals() {
+  const list = getJournals();
+  if (!list.length) return alert("복사할 일기가 없어요.");
+  const txt = list.map(j => `[${j.date} | ${j.tag}] ${j.snap}\n${j.text}`).join("\n\n");
+  navigator.clipboard?.writeText(txt).then(() => alert("전체 일기를 복사했어요!"));
+}
+refreshLockUI();
+
+function showTab(tab, btn) {
+  document.querySelectorAll("#viewMarket .tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll("#viewMarket section").forEach(sec => {
+    const tags = sec.dataset.sec.split(" ");
+    sec.classList.toggle("hidden", !tags.includes(tab));
+  });
+}
+
+function openDetail(badge, title, kvs, bodyHtml, linkUrl, linkLabel) {
+  document.getElementById("mBadge").textContent = badge;
+  document.getElementById("mTitle").textContent = title;
+  document.getElementById("mKv").innerHTML = (kvs || []).map(k => `
+    <div class="modal-kbox">
+      <div class="modal-klabel">${k.l}</div>
+      <div class="modal-kval">${k.v}</div>
+    </div>
+  `).join("");
+  document.getElementById("mBody").innerHTML = bodyHtml;
+  const a = document.getElementById("mLink");
+  if (linkUrl) {
+    a.href = linkUrl;
+    a.textContent = linkLabel || "실시간 차트·원문 보기 ↗";
+    a.style.display = "inline-flex";
+  } else {
+    a.style.display = "none";
+  }
+  document.getElementById("detailModal").classList.add("open");
+}
+function closeDetail() {
+  document.getElementById("detailModal").classList.remove("open");
+}
+function openHeroDetail() {
+  const d = SNAPSHOTS[curIdx];
+  openDetail(
+    d.label,
+    "SOXL · Direxion Daily Semiconductor Bull 3X",
+    [
+      { l: "정규장 종가", v: d.soxl.price + " (" + d.soxl.chg + ")" },
+      { l: "시간외 / 애프터", v: d.soxl.after || "-" },
+      { l: "장중 저가 / 고가", v: d.soxl.range || "-" },
+      { l: "거래량 · SOXX", v: (d.soxl.vol || "-") + " · " + d.soxl.soxx }
+    ],
+    "<p><strong>SOXL</strong>은 필라델피아 반도체 지수(SOXX 기반) 일일 등락률의 <strong>3배</strong>를 추종합니다. 장중 저가 $24.60까지 투매가 나왔으나 거래량 5.3억 주(평균 4배)를 동반하며 $32.02까지 말아 올려 단기 바닥 손바뀜 신호가 나왔습니다.</p><p style='margin-top:8px;color:#8b9bb4;'>※ 3배 레버리지 특성상 횡보장에서는 음의 복리(변동성 끌림)가 발생하므로, 반드시 기초자산 <strong>SOXX</strong> 차트와 옵션 벽을 함께 보며 대응하세요.</p>",
+    "https://finance.yahoo.com/quote/SOXL/",
+    "Yahoo Finance에서 SOXL 실시간 시세 보기 ↗"
+  );
+}
+function openItemDetail(cat, i) {
+  const d = SNAPSHOTS[curIdx];
+  if (cat === "index") {
+    const x = d.indices[i];
+    const map = [
+      { desc: "미국 상장 대표 반도체 30개 기업 지수. SOXX·SOXL의 직접적인 기초 방향을 결정합니다.", url: "https://finance.yahoo.com/quote/%5ESOX/" },
+      { desc: "미국 기술주 중심 지수. 빅테크·AI 투자심리와 금리 민감도를 가장 먼저 반영합니다.", url: "https://finance.yahoo.com/quote/%5EIXIC/" },
+      { desc: "미국 대형주 500개 종합 지수. 기관 자금 유입과 시장 전반 체력을 보여줍니다.", url: "https://finance.yahoo.com/quote/%5EGSPC/" },
+      { desc: "미국 중소형주 2,000개 지수. 러셀2000 강세는 빅테크 쏠림 완화 및 순환매 신호입니다.", url: "https://finance.yahoo.com/quote/%5ERUT/" }
+    ][i] || { desc: "주요 미국 증시 지수입니다.", url: "https://finance.yahoo.com/" };
+    return openDetail(d.label, x.name, [{ l: "지수", v: x.val }, { l: "등락", v: x.chg }], `<p>${map.desc}</p>`, map.url, "Yahoo Finance 실시간 지수 보기 ↗");
+  }
+  if (cat === "macro") {
+    const x = d.macro[i];
+    const guides = [
+      { desc: "<strong>장기 금리 기준:</strong> 10년물이 4.8% 이상으로 오르면 나스닥·반도체 밸류에이션(PER) 부담이 커지고, 하락하면 기술주 반등 여력이 생깁니다.", url: "https://finance.yahoo.com/quote/%5ETNX/" },
+      { desc: "<strong>연준 정책 금리 반영:</strong> 향후 FOMC 금리 인하/인상 기대를 가장 예민하게 반영합니다. 10Y-2Y 금리차가 플러스(+)면 정상화 흐름입니다.", url: "https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield" },
+      { desc: "<strong>채권 공포지수(MOVE):</strong> 주식의 VIX처럼 채권시장 변동성을 뜻합니다. 100 아래로 내려오면 금리발 충격이 진정되는 신호입니다.", url: "https://finance.yahoo.com/quote/%5EMOVE/" },
+      { desc: "<strong>달러 강세/약세:</strong> 달러인덱스가 104 이상으로 치솟으면 글로벌 유동성이 위축되어 위험자산(반도체·코인)에 불리합니다.", url: "https://finance.yahoo.com/quote/DX-Y.NYB/" },
+      { desc: "<strong>원/달러 환율:</strong> 원화 약세(환율 상승) 시 국내 투자자의 미국 주식 원화 환산 평가액은 방어되지만, 외국인 수급 불안 신호로도 봅니다.", url: "https://finance.yahoo.com/quote/KRW=X/" },
+      { desc: "<strong>유가(WTI):</strong> 유가 급등은 인플레이션 재점화(금리 인하 지연) 우려를 자극할 수 있어 물가 지표와 함께 봅니다.", url: "https://finance.yahoo.com/quote/CL=F/" },
+      { desc: "<strong>금(Gold):</strong> 지정학·부채 리스크 헤지 및 약달러 수혜 자산. 증시 불안 시 안전자산 선호 강도를 보여줍니다.", url: "https://finance.yahoo.com/quote/GC=F/" },
+      { desc: "<strong>구리(닥터 코퍼):</strong> 글로벌 경기·데이터센터 전력망 수요의 선행지표입니다.", url: "https://finance.yahoo.com/quote/HG=F/" },
+      { desc: "<strong>비트코인(유동성 선행):</strong> 레버리지 자금과 단기 달러 유동성에 가장 민감하게 반응해 나스닥 위험선호의 선행 신호로 봅니다.", url: "https://finance.yahoo.com/quote/BTC-USD/" }
+    ][i] || { desc: "주요 매크로 지표입니다.", url: "https://finance.yahoo.com/" };
+    return openDetail(d.label, x.name, [{ l: "현재 수치", v: x.val }, { l: "변화 / 참고", v: x.sub }], `<p>${guides.desc}</p>`, guides.url, "실시간 차트·시세 보기 ↗");
+  }
+  if (cat === "sector") {
+    const x = d.sectors[i];
+    const m = x.name.match(/\(([A-Z0-9]+)\)/);
+    const t = m ? m[1] : "SPY";
+    return openDetail("섹터·테마 ETF", x.name, [{ l: "종가($)", v: x.val }, { l: "당일 / 1개월", v: x.chg + " / " + x.m1 }], `<p>당일 등락률과 1개월 누적 흐름을 비교하면 자금이 성장주(QQQ·MAGS·IGV)에 머무는지, 방어·가치·중소형주(RSP·IWM·XLF·XLU·ITA)로 순환매되는지 확인할 수 있습니다.</p>`, `https://finance.yahoo.com/quote/${t}/`, `Yahoo Finance에서 ${t} 상세 보기 ↗`);
+  }
+  if (cat === "liq") {
+    const x = d.liq[i];
+    const guides = [
+      { desc: "시중에 풀린 총 통화량입니다. 전년 대비 +4~6% 확장은 장기적으로 주식시장 유동성에 우호적입니다.", url: "https://fred.stlouisfed.org/series/M2SL" },
+      { desc: "연준 총자산에서 역레포(RRP)와 재무부 계좌(TGA)를 뺀 실제 시장 유동성입니다. RRP가 $3억 수준으로 바닥나 향후 유동성 완충 여력이 줄어든 상태입니다.", url: "https://fred.stlouisfed.org/series/WALCL" },
+      { desc: "<strong>핵심 경계 지표:</strong> 투기등급 회사채와 국채의 금리 차이입니다. 3.0% 이하 안심, 3.5~4.0% 이상은 신용 경색 경계 구간(현재 3.72%)입니다.", url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2" },
+      { desc: "국가 부도 위험 보험료입니다. 한국 20~30bp대는 매우 안정적인 수준입니다.", url: "https://www.investing.com/rates-bonds/south-korea-cds-5-years-usd" },
+      { desc: "명목금리(4.91%)에서 기대인플레(2.12%)를 뺀 실질 금리 부담(2.79%)입니다. 2.0% 이상 고착 시 기술주 밸류에이션 압박 요인입니다.", url: "https://fred.stlouisfed.org/series/DFII10" },
+      { desc: "기대인플레(T10YIE)는 안정적이나, 동일가중 지수(RSP)가 시총가중(SPY)보다 강해 소수 빅테크 외 종목으로 온기가 퍼지는 중입니다.", url: "https://fred.stlouisfed.org/series/T10YIE" }
+    ][i] || { desc: "유동성·신용 지표입니다.", url: "https://fred.stlouisfed.org/" };
+    return openDetail("유동성 · 신용", x.name, [{ l: "수치", v: x.val }, { l: "변동 · 상태", v: x.sub }], `<p>${guides.desc}</p>`, guides.url, "FRED / Investing 공식 데이터 보기 ↗");
+  }
+  if (cat === "tech") {
+    const x = d.techLevels[i];
+    return openDetail("SOXX 차트 지지·저항", x.zone, [{ l: "SOXL 환산 참고", v: x.soxl }, { l: "핵심 근거", v: x.desc }], `<p>SOXL은 SOXX(1배)의 일일 3배 레버리지이므로 지지·저항선은 반드시 <strong>SOXX 가격 기준</strong>으로 판단해야 정확합니다. SOXL 환산 가격은 11/25 종가 기준 대략적인 참고 범위입니다.</p>`, "https://www.tradingview.com/symbols/NASDAQ-SOXX/", "TradingView에서 SOXX 차트 보기 ↗");
+  }
+  if (cat === "semi") {
+    const x = d.semis[i];
+    const t = x.name.split(" ")[0];
+    return openDetail("반도체 핵심 종목", x.name, [{ l: "종가($)", v: x.val }, { l: "당일 등락", v: x.chg }], `<p>AI·메모리·장비 대형주(NVDA·MU·ASML·TSM)와 아날로그/전력 반도체(ADI·TXN·QCOM)의 강약 차이를 확인하세요.</p>`, `https://finance.yahoo.com/quote/${t}/`, `Yahoo Finance에서 ${t} 시세 보기 ↗`);
+  }
+  if (cat === "sent") {
+    const items = [
+      { t: "VIX (S&P 500 공포지수)", v: d.vix, s: d.vixSub, b: "20 이하 안정, 25 이상 경계, 30 이상은 단기 과매도·패닉 구간으로 봅니다. 장중 34.95까지 치솟았다가 28.29로 내려왔습니다.", url: "https://finance.yahoo.com/quote/%5EVIX/" },
+      { t: "CBOE Put/Call Ratio", v: d.pc, s: d.pcSub, b: "풋옵션(하락 베팅) ÷ 콜옵션(상승 베팅) 비율입니다. 1.0을 넘나드는 극단적 비관은 역발상 단기 바닥 신호로 자주 활용됩니다.", url: "https://www.cboe.com/us/options/market_statistics/daily/" },
+      { t: "CNN Fear & Greed Index", v: d.fgText, s: d.fgSub, b: "모멘텀·주가강도·VIX·풋콜비율 등 7개 지표를 합산한 점수입니다. <strong>25 이하(Extreme Fear)</strong> 구간은 공포가 극심한 영역입니다.", url: "https://edition.cnn.com/markets/fear-and-greed" }
+    ][i];
+    return openDetail("시장 심리", items.t, [{ l: "수치", v: items.v }, { l: "세부", v: items.s }], `<p>${items.b}</p>`, items.url, "공식 지표 페이지 열기 ↗");
+  }
+  if (cat === "optSum") {
+    const x = d.optDetail.summary[i];
+    const url = i <= 2 ? "https://chartexchange.com/symbol/amex-soxl/optionchain/summary/" : "https://www.barchart.com/etfs-funds/quotes/SOXX/options";
+    return openDetail("옵션 핵심 요약", x.name, [{ l: "핵심 수치", v: x.val }, { l: "세부 내용", v: x.sub }], `<p>옵션 벽(콜월·풋월)과 맥스페인, 딜러 감마 포지션은 단기 만기일 전후의 지지·저항과 변동성 크기를 가늠하는 데 활용됩니다.</p>`, url, "실시간 옵션 데이터 보기 ↗");
+  }
+  if (cat === "optLadder") {
+    const list = optTicker === "soxl" ? d.optDetail.soxlLadder : d.optDetail.soxxLadder;
+    const x = list[i];
+    const tot = x.call + x.put;
+    const pc = x.call > 0 ? (x.put / x.call).toFixed(2) : "-";
+    const url = optTicker === "soxl" ? "https://chartexchange.com/symbol/amex-soxl/optionchain/summary/" : "https://www.barchart.com/etfs-funds/quotes/SOXX/options";
+    return openDetail(optTicker.toUpperCase() + " 행사가 상세", `${x.strike} (${x.role || "일반 행사가"})`, [{ l: "콜 미결제약정", v: x.call.toLocaleString() + " 계약" }, { l: "풋 미결제약정", v: x.put.toLocaleString() + " 계약 (P/C " + pc + ")" }], `<p>총 미결제약정 <strong>${tot.toLocaleString()}계약</strong>이 쌓여 있는 구간입니다. 풋OI가 압도적이면 단기 지지(풋월), 콜OI가 압도적이면 단기 저항(콜월) 역할을 할 가능성이 높습니다.</p>`, url, "행사가별 전체 옵션 체인 보기 ↗");
+  }
+  if (cat === "optExp") {
+    const x = d.optDetail.exps[i];
+    return openDetail("만기일별 포지션", x.exp, [{ l: "맥스페인", v: x.mp }, { l: "콜/풋 OI · P/C", v: x.oi + " (P/C " + x.pc + ")" }], `<p>만기가 가까워질수록 주가가 <strong>맥스페인(Max Pain)</strong> 부근으로 수렴하려는 경향이 생깁니다. 특히 12/18(셋째 주 금요일)은 월간 본진 만기라 가장 큰 물량이 걸려 있습니다.</p>`, "https://chartexchange.com/symbol/amex-soxl/optionchain/summary/", "SOXL 만기별 맥스페인 보기 ↗");
+  }
+  if (cat === "sched") {
+    const s = SCHEDULE[i];
+    return openDetail(`${s.tag} · ${s.status}`, s.title, [{ l: "일정 (한국시간)", v: s.date }, { l: "중요도", v: s.hot ? "★ 핵심 변동성 이벤트" : "일반 일정" }], `<p>중요 거시지표(NFP·CPI·PCE·FOMC)나 대형 반도체(AVGO·MU·TSM) 실적 발표 전후에는 SOXL 일일 변동폭이 크게 확대되므로, 사전에 옵션 벽과 현금 비중을 점검해 두는 것이 좋습니다.</p>`, "https://www.investing.com/economic-calendar/", "Investing 경제 캘린더 보기 ↗");
+  }
+}
+
+initNav();
+</script>
+
+<!-- ===== 할인정보 스크립트 (원본 그대로 + IIFE 격리) ===== -->
+<script>
+/* ===== 할인정보: IIFE로 격리. 인라인 핸들러가 쓰는 5개 이름만 전역에 노출 ===== */
+(function () {
+/* ===== 데이터: 2026-11-26 기준 확인된 진행 중 혜택만 ===== */
+const DEALS = [
+  /* ---------- 베이커리·디저트 ---------- */
+  {b:"파리바게뜨", c:"bakery", n:"11월 파바 특별 혜택", v:"제휴 할인 모음", p:"11/13~11/30", e:"2026-11-30", d:"LG U+ 멤버십·해피포인트·요기요·땡겨요 채널별 상이", hot:1},
+  {b:"파리바게뜨", c:"bakery", n:"벌꿀 카스테라 사면 호두파운드케익 증정", v:"케익 1개 증정", p:"11/22~11/30", e:"2026-11-30", d:"오프라인 매장 전용 · 딜리버리·픽업 불가", hot:1},
+  {b:"파리바게뜨", c:"bakery", n:"초코 제품 구매 응모 이벤트", v:"응모", p:"11/3~11/30", e:"2026-11-30", d:"공식 홈페이지 이벤트 페이지"},
+  {b:"파리바게뜨", c:"bakery", n:"2026 홀리데이 케이크 사전예약", v:"최대 30%", p:"11/11~12/19", e:"2026-12-19", d:"온라인 사전예약 대상 9종 · 채널별 진행 여부 확인"},
+  {b:"파리바게뜨", c:"bakery", n:"케이크 3종 사전예약", v:"최대 30%", p:"11/9~2027/1/31", e:"2027-01-31", d:"파바앱 이벤트 페이지"},
+  {b:"파리바게뜨", c:"bakery", n:"변온 매직 머그컵", v:"4,900원", p:"11/24~12/1", e:"2026-12-01", d:"공식 홈페이지 안내"},
+  {b:"파리바게뜨", c:"bakery", n:"네이버페이 현장결제 더블혜택", v:"5% 할인+5% 적립", p:"11/11~2027/12/31", e:"2027-12-31", d:"네이버플러스 멤버십 · 1일 1회 각 5천원 · 통신사·해피포인트와 중복 불가"},
+  {b:"파리바게뜨", c:"bakery", n:"LG U+ 멤버십 상시 할인", v:"1,000원당 100원", p:"상시", e:null, d:"VIP 이상(우수 50원) · 1일 1회 · 월 10만원 한도"},
+
+  {b:"뚜레쥬르", c:"bakery", n:"홀리데이 제품 35종 사전예약", v:"최대 30%", p:"11/11~12/22", e:"2026-12-22", d:"뚜레쥬르 앱 · 픽업 12/18~25"},
+  {b:"뚜레쥬르", c:"bakery", n:"스트로베리 퀸 클리커", v:"2,800원", p:"~12/12", e:"2026-12-12", d:"케이크 사전예약 고객 · 한정수량 소진 시 종료"},
+  {b:"뚜레쥬르", c:"bakery", n:"얼리버드 추첨 증정", v:"추첨", p:"~12/17", e:"2026-12-17", d:"스초생·블랙 퀸 예약 고객 (폴라로이드·머그 등)"},
+  {b:"뚜레쥬르", c:"bakery", n:"단체 구매 추가 할인", v:"5% 추가", p:"사전예약 기간", e:"2026-12-22", d:"30만원 이상 단체 주문"},
+  {b:"뚜레쥬르", c:"bakery", n:"LG U+ 멤버십 상시 할인", v:"1,000원당 150원", p:"상시", e:null, d:"VVIP 150원 · VIP 100원 · 우수 50원 · 1회 2만원/월 10만원"},
+  {b:"뚜레쥬르", c:"bakery", n:"배달의민족 주문 할인", v:"4,000원", p:"~11/30", e:"2026-11-30", d:"최소주문 18,000원", hot:1},
+  {b:"뚜레쥬르", c:"bakery", n:"쿠팡이츠 주문 할인", v:"6,000원", p:"~11/29", e:"2026-11-29", d:"최소주문 18,000원 · 10시 선착순", hot:1},
+
+  {b:"던킨", c:"bakery", n:"네이버페이 QR 전 품목 50% (2차)", v:"최대 10,000원", p:"11/28 단 하루", e:"2026-11-28", d:"1인 1회 · 삼성페이·제로페이·라인페이 제외 · 1차(11/21) 종료", hot:1},
+  {b:"던킨", c:"bakery", n:"두바이 시리즈 도넛 4종 50%", v:"50%", p:"11/9~11/30", e:"2026-11-30", d:"네이버페이 QR 또는 해피포인트 포인트플러스 · 횟수 제한 없음", hot:1},
+  {b:"던킨", c:"bakery", n:"배민 단독 두바이 도넛팩 + 4,000원 쿠폰", v:"최대 5,000원 할인", p:"~11/29", e:"2026-11-29", d:"배민 단독 · 쿠폰 선착순 · 팩 17,100원"},
+  {b:"던킨", c:"bakery", n:"배달앱 3사 할인", v:"최대 4,500원", p:"~11/30 (요기요 11/29)", e:"2026-11-30", d:"배민·쿠팡이츠 4,500원 / 요기요 3,000원 · 최소주문 앱별 상이", hot:1},
+  {b:"던킨", c:"bakery", n:"DONUT FRYDAY 글레이즈드팩", v:"6개입 9,900원", p:"매주 금요일 ~12/25", e:"2026-12-25", d:"페이머스 글레이즈드팩 6개입 9,900원 · 12개입 17,900원", hot:1},
+
+  {b:"배스킨라빈스", c:"bakery", n:"아이스 모찌 4개 10,000원", v:"4개 10,000원", p:"11/25~11/29", e:"2026-11-29", d:"매장 현장 구매만 · 해당 점포 재고", hot:1},
+  {b:"배스킨라빈스", c:"bakery", n:"쿼터 이상 사전예약 시 호빵맨 랜덤 말랑이", v:"4,900원", p:"11/20~11/26", e:"2026-11-26", d:"오늘 마감 · 점포 재고 부족 시 주문 취소 가능", hot:1},
+  {b:"배스킨라빈스", c:"bakery", n:"쿼터 이상 구매 시 호빵맨 무선 이어폰 케이스", v:"5,900원", p:"11/20~소진 시", e:null, d:"영수증당 1개 · 일부 점포 제외"},
+  {b:"배스킨라빈스", c:"bakery", n:"LG U+ 유플투쁠 패밀리 쿠폰", v:"최대 9,000원 OFF", p:"쿠폰 11/12~11/30", e:"2026-11-30", d:"VVIP 9,000원 · VIP 6,000원 · U+one 선착순 다운로드", hot:1},
+  {b:"배스킨라빈스", c:"bakery", n:"크리스마스 아이스크림 케이크 사전예약", v:"최대 30%", p:"11/19~12/15", e:"2026-12-15", d:"픽업 12/21~25 · 일반 사전예약 기준"},
+  {b:"배스킨라빈스", c:"bakery", n:"40주년 × 무신사머니 행운권", v:"행운권 증정", p:"11/20~12/16", e:"2026-12-16", d:"대상 상품 구매 시 · 금액 할인 아님"},
+  {b:"배스킨라빈스", c:"bakery", n:"T멤버십 싱글레귤러 할인/적립", v:"최대 50%", p:"상시", e:null, d:"SKT 등급·할인형/적립형에 따라 상이"},
+  {b:"배스킨라빈스", c:"bakery", n:"LG U+ 멤버십 쿼터 할인", v:"4,000원", p:"상시 (월 1회)", e:null, d:"키오스크에서 U+ 멤버십 선택 · 다른 쿠폰 중복 불가"},
+  {b:"배스킨라빈스", c:"bakery", n:"KT 생일 축하 케이크 할인", v:"4,000원", p:"생일인 달", e:null, d:"21,000원 이상 구매 · KT 멤버십 생일 배너"},
+
+  /* ---------- 커피 ---------- */
+  {b:"스타벅스", c:"coffee", n:"크리스마스 홀케이크 사전예약 리워드 할인", v:"10%", p:"~11/26", e:"2026-11-26", d:"오늘 마감 · 리워드 회원 · 사이렌오더 예약", hot:1},
+  {b:"스타벅스", c:"coffee", n:"홀케이크 사전예약 + 산타 베어리스타 캔들", v:"캔들 증정", p:"~12/11", e:"2026-12-11", d:"수령 12/19~27 · 한정 수량"},
+  {b:"스타벅스", c:"coffee", n:"행사카드 홀케이크 결제 혜택", v:"10% 청구할인 + 아메리카노 1+1", p:"사전예약 기간", e:"2026-12-11", d:"신한카드·우리카드 등 행사카드 결제 시"},
+  {b:"스타벅스", c:"coffee", n:"헬로키티 2차 크리스마스 프로모션", v:"협업 음료·굿즈", p:"11/19~12/31", e:"2026-12-31", d:"굿즈 22종 (2차 12/2) · 토피 초콜릿·캐모마일 릴렉서"},
+  {b:"스타벅스", c:"coffee", n:"윈터 e-프리퀀시", v:"17잔 → 증정품", p:"~12/31", e:"2026-12-31", d:"미션 음료 3잔 포함 제조음료 17잔 · 렉슨 스피커 등"},
+  {b:"스타벅스", c:"coffee", n:"신한 스타벅스 카드 청구할인", v:"5,000원", p:"11/1~11/30", e:"2026-11-30", d:"5,000원 이상 결제 · 월 4회·최대 20,000원", hot:1},
+  {b:"스타벅스", c:"coffee", n:"개인컵(텀블러) 할인", v:"400원", p:"상시", e:null, d:"400원 할인 또는 에코별 1개 중 택1 · 일부 음료 제외"},
+
+  {b:"투썸플레이스", c:"coffee", n:"2026 홀리데이 케이크 12종 사전예약", v:"10~15%", p:"11/19~12/20", e:"2026-12-20", d:"투썸하트 앱 · 픽업 12/18~31"},
+  {b:"투썸플레이스", c:"coffee", n:"제휴카드 추가 할인", v:"3,000원 (최대 9,000원)", p:"~12/20", e:"2026-12-20", d:"삼성LINK·BC 마이태그·하나PICK 사전 신청 · 3만원 이상 결제"},
+  {b:"투썸플레이스", c:"coffee", n:"기프트카드 페이백", v:"1,500원", p:"~12/20", e:"2026-12-20", d:"3만원 이상 기프트카드 결제 · 제휴카드 할인과 중복 불가"},
+  {b:"투썸플레이스", c:"coffee", n:"크초생 · 스초생 사전예약 가격", v:"42,000→37,800원 / 39,000→35,100원", p:"사전예약 기간", e:"2026-12-20", d:"10% 쿠폰 적용 기준 · 앱에서 최종 가격 확인"},
+
+  {b:"이디야", c:"coffee", n:"삼성카드 앱 주문 결제일할인", v:"2,000원", p:"11/1~11/30", e:"2026-11-30", d:"이디야멤버스 앱 매장주문 · 1만원 이상 · 기간 1회", hot:1},
+  {b:"이디야", c:"coffee", n:"삼성 모니모페이 결제일할인", v:"100원", p:"11/1~11/30", e:"2026-11-30", d:"5,000원 이상 · 1일 1회", hot:1},
+  {b:"이디야", c:"coffee", n:"정관장 농구·배구 홈경기 혜택", v:"아메리카노 10%", p:"11/5~2027/4/11", e:"2027-04-11", d:"유니폼·홈경기 티켓 소지 · 안양 지역 가맹점"},
+
+  {b:"메가MGC커피", c:"coffee", n:"하나Pick 청구할인", v:"1,000원", p:"11/20~11/30", e:"2026-11-30", d:"하나Pick 신청 후 하나카드로 5,000원 이상 결제", hot:1},
+
+  {b:"개인컵·공통", c:"coffee", n:"탄소중립포인트 녹색생활 2배", v:"텀블러 600원·다회용기 1,000원", p:"~11/30 (2배 기간)", e:"2026-11-30", d:"카본페이 가입 후 참여기업 연동 필수 · 다음 달 말 지급 · 연 최대 7만원", hot:1},
+  {b:"개인컵·공통", c:"coffee", n:"파리바게뜨·메가MGC 등 텀블러 참여", v:"600원 적립", p:"~11/30", e:"2026-11-30", d:"브랜드별 인정 조건 상이 (파바 앱 연계 주문 등)"},
+
+  /* ---------- 편의점 ---------- */
+  {b:"CU", c:"cvs", n:"11월 1+1·2+1 행사 상품", v:"최대 50% (1,541개)", p:"11/1~11/30", e:"2026-11-30", d:"포켓CU 재고조회 · 1+1 상품은 통신사 할인 제외", hot:1},
+  {b:"CU", c:"cvs", n:"코카콜라 제로 500ml 1+1", v:"2,600원 → 2개", p:"11/1~11/30", e:"2026-11-30", d:"행사 상품 · 점포 재고 확인"},
+  {b:"CU", c:"cvs", n:"동원 먹는샘물무 500ml 1+1", v:"1,000원 → 2개", p:"11/1~11/30", e:"2026-11-30", d:"행사 상품 · 개당 500원"},
+  {b:"CU", c:"cvs", n:"질레트 스킨텍 면도기 1+1", v:"32,400원 → 2개", p:"11/1~11/30", e:"2026-11-30", d:"생활용품 최대 절약 품목"},
+  {b:"CU", c:"cvs", n:"네이버페이 QR 연말 와인 51종", v:"20%", p:"11/1~11/30", e:"2026-11-30", d:"포켓CU 멤버십 QR 먼저 스캔 · 1회 최대 20,000원", hot:1},
+  {b:"CU", c:"cvs", n:"네이버페이 QR 페레로·린도 기획상품", v:"30%", p:"11/12~11/30", e:"2026-11-30", d:"일 1회 · 1회 최대 10,000원", hot:1},
+  {b:"CU", c:"cvs", n:"네이버페이 QR 쟁여위크 행사상품", v:"30%", p:"11/15~11/30", e:"2026-11-30", d:"일 1회 · 포켓CU QR 스캔", hot:1},
+  {b:"CU", c:"cvs", n:"네이버페이 QR 치트키 컵라면 2종", v:"30%", p:"11/1~11/30", e:"2026-11-30", d:"1회 최대 4,000원", hot:1},
+  {b:"CU", c:"cvs", n:"하나카드 두산베어스 콜라보 상품", v:"최대 30%", p:"11/1~11/30", e:"2026-11-30", d:"하나 개인 신용·체크카드 (하나BC 제외)"},
+  {b:"CU", c:"cvs", n:"하나카드 장보기특화점 할인", v:"20%", p:"11/1~11/30", e:"2026-11-30", d:"과일·채소·두부·정육 등 행사상품"},
+
+  {b:"GS25", c:"cvs", n:"11월 1+1·2+1 행사 상품", v:"최대 50%", p:"11/1~11/30", e:"2026-11-30", d:"우리동네GS 앱에서만 목록 확인 (홈페이지 종료)", hot:1},
+  {b:"GS25", c:"cvs", n:"하나카드 와인25+ 상품", v:"20% 즉시할인", p:"11/23~11/27", e:"2026-11-27", d:"우리동네GS 앱 · 와인·위스키·맥주 10여 종 · 간편결제 제외", hot:1},
+  {b:"GS25", c:"cvs", n:"삼립 호빵맨 밤단팥호빵 3개입 1+1", v:"5,700원 → 2개", p:"11/1~11/30", e:"2026-11-30", d:"행사 상품 · 점포 재고 확인"},
+  {b:"GS25", c:"cvs", n:"롯데 오늘의 요거트 플레인 1+1", v:"2,200원 → 2개", p:"11/1~11/30", e:"2026-11-30", d:"11/26 신규 등록 행사"},
+  {b:"GS25", c:"cvs", n:"하림 장인라면 2+1", v:"2,400원 → 3개", p:"11/1~11/30", e:"2026-11-30", d:"컵라면 2+1 · 개당 약 800원"},
+
+  {b:"세븐일레븐", c:"cvs", n:"11월 1+1·2+1 행사 상품", v:"최대 50% (2,000여 개)", p:"11/1~11/30", e:"2026-11-30", d:"세븐앱 재고찾기 · 점포별 취급 상이", hot:1},
+  {b:"세븐일레븐", c:"cvs", n:"봉지호빵 2봉 이상", v:"50%", p:"11/1~11/30", e:"2026-11-30", d:"네이버페이 포인트·머니 또는 롯데멤버스카드 · 1회 5,000원 한도", hot:1},
+  {b:"세븐일레븐", c:"cvs", n:"숨결통식빵 2개 이상", v:"50%", p:"11/1~11/30", e:"2026-11-30", d:"NH농협카드·네이버페이·롯데멤버스 · 1회 5,000원 한도", hot:1},
+  {b:"세븐일레븐", c:"cvs", n:"빵 전 품목 L.PAY 결제", v:"30%", p:"11/1~11/30", e:"2026-11-30", d:"L.PAY 등록 신용카드 · 1회 최대 20,000원"},
+  {b:"세븐일레븐", c:"cvs", n:"삼각김밥 전종 L.PAY 결제", v:"30%", p:"11/1~11/30", e:"2026-11-30", d:"1회 최대 5,000원 · 참치마요 1,190원"},
+  {b:"세븐일레븐", c:"cvs", n:"샐러드 타임세일 (오전 7~11시)", v:"30%", p:"11/1~11/30", e:"2026-11-30", d:"네이버페이 포인트·머니 · 1회 5,000원 한도"},
+  {b:"세븐일레븐", c:"cvs", n:"스무디 토스페이 결제", v:"40%", p:"11/1~11/30", e:"2026-11-30", d:"토스페이 머니·계좌 · 1인 1일 1회 · 카드 결제 제외"},
+  {b:"세븐일레븐", c:"cvs", n:"수입 간식 삼성월렛 결제", v:"50%", p:"11/1~11/30", e:"2026-11-30", d:"삼성월렛 머니·포인트 · 1회 10,000원 한도"},
+  {b:"세븐일레븐", c:"cvs", n:"비빔밥 BC카드 25% · 금요일 전주식 50%", v:"25~50%", p:"11/1~11/30", e:"2026-11-30", d:"페이북 QR · 1회 5,000원 한도 · 11/27(금) 전주식 50%"},
+  {b:"세븐일레븐", c:"cvs", n:"올데이온 겨울 의류", v:"45%", p:"11/1~11/30", e:"2026-11-30", d:"우리카드·네이버페이·토스페이 · 17,900→9,840원"},
+  {b:"세븐일레븐", c:"cvs", n:"와인·샴페인", v:"최대 30%", p:"11/1~11/30", e:"2026-11-30", d:"네이버페이 포인트·머니"},
+  {b:"세븐일레븐", c:"cvs", n:"카카오페이 해태 아침에사과 500ml", v:"300원 할인", p:"~11/30", e:"2026-11-30", d:"카카오페이 결제 매장", hot:1},
+
+  {b:"이마트24", c:"cvs", n:"11월 1+1·2+1 행사 상품", v:"최대 50% (약 1,500개)", p:"11/1~11/30", e:"2026-11-30", d:"이마트24 앱·홈페이지 행사 목록", hot:1},
+  {b:"이마트24", c:"cvs", n:"네이버페이 15% 할인 + 15% 적립", v:"각 최대 5,000원", p:"10/7~12/31", e:"2026-12-31", d:"프레쉬푸드·샐러드·커피·스무디 · 포인트·머니 결제"},
+  {b:"이마트24", c:"cvs", n:"샌드위치 + 지정 커피 0원", v:"커피 무료", p:"11/1~11/30", e:"2026-11-30", d:"NH농협·현대·우리카드 / 카카오페이·토스페이 · 1일 1회", hot:1},
+  {b:"이마트24", c:"cvs", n:"하리보·마즈·해태 포키 2+1", v:"33%", p:"11/1~11/30", e:"2026-11-30", d:"젤리·초콜릿 8~4종 대상"},
+  {b:"이마트24", c:"cvs", n:"바세린 데일리 선크림 50ml 1+1", v:"19,900원 → 2개", p:"11/1~11/30", e:"2026-11-30", d:"생활용품 1+1"},
+
+  /* ---------- 마트 (코스트코·농협하나로마트·탑마트) ---------- */
+  {b:"코스트코", c:"mart", n:"온라인 블랙프라이데이", v:"465개 품목 할인", p:"11/23~11/29", e:"2026-11-29", d:"온라인몰 이벤트관 · 상품별 종료일 다름 · 매장에는 별도 블랙프라이데이 행사 없음", hot:1},
+  {b:"코스트코", c:"mart", n:"블랙프라이데이 바우처", v:"10만원 바우처", p:"11/23~11/29", e:"2026-11-29", d:"100만원 이상 구매 시 · 대상 상품·제외 조건 확인", hot:1},
+  {b:"코스트코", c:"mart", n:"뷰티·헬스 바우처", v:"1만원 바우처", p:"11/23~11/29", e:"2026-11-29", d:"대상 상품 3개 이상 구매 시", hot:1},
+  {b:"코스트코", c:"mart", n:"매장 헬스&뷰티 전단", v:"각 12,000원 할인", p:"11/23~12/6", e:"2026-12-06", d:"유세린 하이알루론 아이크림·에스트라 아토베리어 세트 · LIMIT 3"},
+  {b:"코스트코", c:"mart", n:"이그제큐티브 멤버십 업그레이드 바우처", v:"1만원 바우처", p:"11/23~12/6", e:"2026-12-06", d:"업그레이드 후 조건 충족 상품 구매 시"},
+  {b:"코스트코", c:"mart", n:"감홍사과 5kg", v:"51,990원 (8,000원 할인)", p:"~11/29", e:"2026-11-29", d:"온라인몰 가격(배송비 포함) · 매장 가격과 다를 수 있음", hot:1},
+  {b:"코스트코", c:"mart", n:"호주 냉동 LA갈비 2.5kg × 2", v:"132,900원 (35,000원 할인)", p:"~12/6", e:"2026-12-06", d:"온라인몰 · 재고 소진 시 조기 종료"},
+  {b:"코스트코", c:"mart", n:"국내산 냉동 한입 삼겹살 1kg × 2", v:"39,990원 (8,000원 할인)", p:"~11/29", e:"2026-11-29", d:"온라인몰 가격 기준", hot:1},
+  {b:"코스트코", c:"mart", n:"아워홈 김장김치 10kg", v:"58,900원 (15,000원 할인)", p:"~12/6", e:"2026-12-06", d:"온라인몰 가격 기준"},
+  {b:"코스트코", c:"mart", n:"비비고 소고기 듬뿍 미역국 460g × 6", v:"20,990원 (11,000원 할인)", p:"~12/6", e:"2026-12-06", d:"온라인몰 가격 기준"},
+
+  {b:"농협 하나로마트", c:"mart", n:"하나로 명품 김장 2탄", v:"김장 재료 할인전", p:"11/26~12/9 (14일)", e:"2026-12-09", st:"2026-11-26", d:"배추·양념류·수육거리 · NH농협·삼성·롯데·전북카드 / 카카오페이·네이버페이·토스페이·페이코", hot:1},
+  {b:"농협 하나로마트", c:"mart", n:"배추·다발무·양파·깐마늘 상생 할인", v:"최대 38%", p:"~12/9", e:"2026-12-09", d:"전국 하나로마트 · 품목·매장별 할인율 상이 · 물량 소진 시 조기 종료", hot:1},
+  {b:"농협 하나로마트", c:"mart", n:"정부 김장재료 할인 (농산물)", v:"최대 40%", p:"10/29~12/2", e:"2026-12-02", d:"배추·무·고춧가루 등 10개 품목 · 참여 매장 확인"},
+  {b:"농협 하나로마트", c:"mart", n:"대한민국 수산대전 김장 특별전", v:"최대 50%", p:"~11/29", e:"2026-11-29", d:"새우젓·천일염·멸치액젓·굴 · 정부 지원 20%(1인 최대 1만원) 포함", hot:1},
+  {b:"농협 하나로마트", c:"mart", n:"수육용 돼지고기 할인", v:"20% 내외", p:"~11/30", e:"2026-11-30", d:"한돈 수육용 · 매장별 행사 표시 확인", hot:1},
+
+
+  {b:"탑마트", c:"mart", n:"11월 4주 에누리데이 전단", v:"전단 특가 (4쪽)", p:"11/25~11/29", e:"2026-11-29", d:"울산매곡점 포함 77개 점포 전단 발행 · 품목·가격 점포별 상이", hot:1},
+  {b:"탑마트", c:"mart", n:"수목돌풍 주간 특가", v:"신선·정육 특가", p:"매주 수~일 (이번 주 11/25~29)", e:"2026-11-29", d:"주간 행사 상품·할인율 점포별 상이 · 카드 추가 할인 별도", hot:1},
+
+  /* ---------- LG U+ · 통신사 ---------- */
+  {b:"LG U+", c:"telecom", n:"11/26 장기고객데이 (유플투쁠)", v:"윌라 1개월·NOL 40%·어묵국물", p:"오늘 11/26", e:"2026-11-26", d:"U+one 앱 · 대상 기준은 혜택 상세에서 확인", hot:1},
+  {b:"LG U+", c:"telecom", n:"GS25·이마트24 멤버십 할인", v:"1,000원당 100원", p:"상시", e:null, d:"VVIP·VIP 100원 · 우수·일반 50원 · 1일 1회 · 1+1 행사상품 제외"},
+  {b:"LG U+", c:"telecom", n:"파리바게뜨 멤버십 할인", v:"1,000원당 100원", p:"상시", e:null, d:"VIP 이상 100원 · 우수 50원 · 1일 1회 · 월 10만원"},
+  {b:"LG U+", c:"telecom", n:"뚜레쥬르 멤버십 할인", v:"1,000원당 150원", p:"상시", e:null, d:"VVIP 150원 · VIP 100원 · 우수 50원 · 1회 2만원"},
+  {b:"LG U+", c:"telecom", n:"배스킨라빈스 쿼터 할인", v:"4,000원", p:"상시 (월 1회)", e:null, d:"키오스크에서 U+ 멤버십 선택"},
+  {b:"LG U+", c:"telecom", n:"VIP콕 스타벅스", v:"아메리카노 무료 또는 더블 사이즈업", p:"상시", e:null, d:"VIP 이상 · VIP콕에서 1개 선택"},
+  {b:"LG U+", c:"telecom", n:"12월 유플투쁠 달력", v:"12/1 공개", p:"12/1~", e:"2026-12-31", d:"11월 일정은 11/26 장기고객데이로 종료 · U+one 혜택 홈"},
+
+  {b:"SKT", c:"telecom", n:"T day 12/2 버거킹 와퍼", v:"40% (클럽 프리미엄 55%)", p:"12/2~12/4", e:"2026-12-04", d:"쿠폰 12/2 09시~ · 매장·포장·킹오더 · 배달 제외"},
+  {b:"SKT", c:"telecom", n:"T day 12/2 아웃백", v:"25% 할인 또는 적립", p:"12/2", e:"2026-12-02", d:"정가 20만원 한도 · 최대 5만원"},
+  {b:"SKT", c:"telecom", n:"T day 12/2 빽다방 아메리카노", v:"1,700→700원", p:"12/2~12/6", e:"2026-12-06", d:"키오스크 사용 가능 · 차액 결제로 다른 음료 변경"},
+  {b:"SKT", c:"telecom", n:"T day Week 12/7 투썸플레이스", v:"35% (최대 5,000원)", p:"12/7~12/11", e:"2026-12-11", d:"1만원 이상 · 세트·할인상품 제외"},
+  {b:"SKT", c:"telecom", n:"CU·세븐일레븐 상시 할인", v:"1,000원당 100원", p:"상시", e:null, d:"VIP·골드 100원 · 실버 50원 · 1일 1회 · 1+1 행사상품 제외"},
+  {b:"SKT", c:"telecom", n:"GS25 화요일 프레시푸드", v:"1,000원당 200원", p:"매주 화요일", e:null, d:"전 등급 · 도시락·김밥·주먹밥·샌드위치 등"},
+  {b:"SKT", c:"telecom", n:"11월 VIP PICK 뚜레쥬르", v:"18,000원 이상 9,000원 할인", p:"11월", e:"2026-11-30", d:"VIP 등급 · 이달 혜택 1개 선택 · 선택 후 취소 불가", hot:1},
+  {b:"SKT", c:"telecom", n:"클럽 프리미엄 11월 쿠폰", v:"메가 50%·파바 30% 중 택1", p:"~11/30", e:"2026-11-30", d:"월 109,000원 이상 요금제 · 선착순 · T멤버십 앱", hot:1},
+
+  {b:"KT", c:"telecom", n:"KT 멤버십 스타벅스 초이스", v:"아메리카노 Short 무료 또는 4,000원", p:"상시 (월 1회)", e:null, d:"VVIP·VIP · Short 아이스 불가 · 타 혜택과 중복 불가"},
+  {b:"KT", c:"telecom", n:"스타벅스 사이즈업", v:"사이즈업", p:"상시 (월 1회)", e:null, d:"전 등급 · 제조음료 1개"},
+  {b:"KT", c:"telecom", n:"GS25·이마트24·파리바게뜨 할인", v:"1,000원당 100원", p:"상시", e:null, d:"VVIP·VIP·골드 100원 · 그 외 50원 · 1일 1회"},
+  {b:"KT", c:"telecom", n:"11월 달.달.혜택 맥도날드", v:"3,500원 할인", p:"11월", e:"2026-11-30", d:"인기 메뉴 2종 중 1종", hot:1},
+  {b:"KT", c:"telecom", n:"파파존스 50% 또는 아웃백 3만원", v:"택1", p:"11월", e:"2026-11-30", d:"방문포장 기준 · 달.달.혜택에서 선택", hot:1},
+  {b:"KT", c:"telecom", n:"수험생 스타벅스 라떼 + 올리브영 3,000원", v:"증정", p:"11/19~11/30", e:"2026-11-30", d:"2006~2008년생 · 선착순 1만명", hot:1},
+  {b:"KT", c:"telecom", n:"VVIP 블루보틀 스페셜", v:"11월 한정", p:"11월", e:"2026-11-30", d:"VVIP 등급 · KT 멤버십 앱 확인", hot:1},
+];
+
+const PAY_GUIDE = [
+  ["네이버페이", "파리바게뜨 5%+5% · 던킨 50% · 이마트24 15%+15% · CU 와인·간식 20~30% · 세븐일레븐 호빵·식빵 50%"],
+  ["카카오페이", "세븐일레븐 300원(해태 아침에사과) · 이마트24 샌드위치+커피 0원"],
+  ["토스페이", "세븐일레븐 더블패스 5% · 스무디 40% · 이마트24 커피 0원 · 뚜레쥬르 페이스페이 3,000원 쿠폰(케이크 구매 시 동봉·~11/30)"],
+  ["삼성카드·삼성월렛", "편의점·커피 모니모페이 100원(~11/30) · 이디야 앱 2,000원 · 세븐일레븐 수입간식 50%(삼성월렛 머니·포인트)"],
+  ["하나카드", "메가MGC커피 1,000원(~11/30) · GS25 와인 20%(~11/27) · CU 두산베어스 30%"],
+];
+
+const NOTES = [
+  "<b>1+1·2+1 상품은 통신사·멤버십 할인에서 빠집니다.</b> 행사 상품과 일반 상품을 같이 계산하면 일반 상품 금액에만 할인이 붙습니다.",
+  "<b>같은 간편결제라도 결제 방식이 다릅니다.</b> 네이버페이 ‘카드 QR’과 ‘포인트·머니 QR’, 카카오페이 ‘머니’와 ‘카드’는 행사 적용이 갈립니다.",
+  "<b>통신사 할인은 1일 1회</b>입니다. 사거나 쓸 것을 한 번에 모아 결제해야 한도까지 받습니다.",
+  "<b>쿠폰·행사는 중복 불가가 기본</b>입니다(배라 해피포인트 ↔ 유플투쁠, 파바 통신사 ↔ 네이버페이 등).",
+  "<b>백화점·휴게소·역사·공항 등 특수 매장은 제외</b>되는 경우가 많습니다.",
+  "<b>마트 전단 가격은 점포별로 다릅니다.</b> 코스트코는 회원 전용이고, 온라인몰 가격(배송비 포함)과 매장 가격이 다를 수 있습니다.",
+  "<b>김장 재료 할인은 기간이 셋으로 갈립니다.</b> 수산물 ~11/29, 수육용 돼지고기 ~11/30, 농산물 ~12/2, 하나로 명품 김장 ~12/9. 물량 소진 시 조기 종료.",
+];
+
+/* ===== 상태 ===== */
+const TABS = [
+  {k:"all", label:"전체"},
+  {k:"bakery", label:"베이커리·디저트"},
+  {k:"coffee", label:"커피"},
+  {k:"cvs", label:"편의점"},
+  {k:"mart", label:"마트(코스트코·농협·탑마트)"},
+  {k:"telecom", label:"LG U+·통신사"},
+  {k:"soon", label:"곧 마감"},
+];
+const ORDER = {
+  bakery: ["파리바게뜨","뚜레쥬르","던킨","배스킨라빈스"],
+  coffee: ["스타벅스","투썸플레이스","이디야","메가MGC커피","개인컵·공통"],
+  cvs: ["CU","GS25","세븐일레븐","이마트24"],
+  mart: ["코스트코","농협 하나로마트","탑마트"],
+  telecom: ["LG U+","SKT","KT"],
+};
+const CAT_LABEL = {
+  bakery: "🥐 베이커리·디저트", coffee: "☕ 커피",
+  cvs: "🏪 편의점", mart: "🛒 마트(코스트코·농협·탑마트)",
+  telecom: "📱 LG U+·통신사",
+};
+let state = { tab: "all", q: "" };
+
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+const TODAY_YMD = TODAY.getFullYear() + '-' + String(TODAY.getMonth() + 1).padStart(2, '0') + '-' + String(TODAY.getDate()).padStart(2, '0');
+function daysTo(iso) {
+  if (!iso) return null;
+  const t = new Date(iso + "T00:00:00");
+  return Math.round((t - TODAY) / 86400000);
+}
+function alive(d) { const x = daysTo(d.e); return x === null ? true : x >= 0; }
+function ddayPill(d) {
+  const x = daysTo(d.e);
+  if (x === null) return '<span class="dday perm">상시</span>';
+  if (x === 0) return '<span class="dday now">오늘까지</span>';
+  if (x <= 3) return '<span class="dday now">D-' + x + '</span>';
+  if (x <= 10) return '<span class="dday soon">D-' + x + '</span>';
+  return '<span class="dday">D-' + x + '</span>';
+}
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+/* ===== 공식 전단·행사 페이지 (2026-11-26 직접 접속해 확인한 주소만) ===== */
+const LINKS = {
+  "파리바게뜨":   {t:"파리바게뜨 프로모션", h:"https://www.paris.co.kr/promotion/"},
+  "뚜레쥬르":     {t:"뚜레쥬르 이벤트", h:"https://www.tlj.co.kr/community/event/list.asp"},
+  "던킨":         {t:"던킨 프로모션", h:"https://www.dunkindonuts.co.kr/event?flag=A"},
+  "배스킨라빈스": {t:"배라 이벤트 목록", h:"https://www.baskinrobbins.co.kr/play/event/list.php"},
+  "스타벅스":     {t:"스타벅스 이벤트", h:"https://www.starbucks.co.kr/whats_new/campaign_list.do"},
+  "투썸플레이스": {t:"투썸 신제품·이벤트", h:"https://www.twosome.co.kr/co/reportList.do"},
+  "이디야":       {t:"이디야커피", h:"https://www.ediya.com/"},
+  "메가MGC커피":  {t:"메가MGC커피", h:"https://www.mega-mgccoffee.com/"},
+  "CU":           {t:"CU 증정·행사상품 목록", h:"https://cu.bgfretail.com/event/plus.do?category=event&depth2=1&sf=N"},
+  "GS25":         {t:"우리동네GS 앱", h:"https://play.google.com/store/apps/details?id=com.gsr.gs25"},
+  "개인컵·공통":  {t:"탄소중립포인트 안내", h:"https://www.cpoint.or.kr/"},
+  "세븐일레븐":   {t:"세븐일레븐 이벤트", h:"https://www.7-eleven.co.kr/event/eventList.asp"},
+  "이마트24":     {t:"이마트24 행사상품", h:"https://www.emart24.co.kr/goods/event"},
+  "코스트코":     {t:"코스트코 스페셜 할인", h:"https://www.costco.co.kr/Special-Price-Offers/c/SpecialPriceOffers"},
+  "농협 하나로마트": {t:"하나로마트 홈페이지", h:"https://www.nhhanaro.co.kr/user/boardList.do?handle=61&siteId=nahh001&id=nahh001_020200000000"},
+  "탑마트":       {t:"울산매곡점 전단 보기", h:"https://martmap.co.kr/stores/topmart-22190"},
+  "LG U+":        {t:"U+ 혜택 모아보기", h:"https://www.lguplus.com/benefit-membership/rank-info"},
+  "SKT":          {t:"T world", h:"https://www.tworld.co.kr/web/home"},
+  "KT":           {t:"KT 멤버십", h:"https://membership.kt.com/main/MainInfo.do"}
+};
+
+/* ===== 항목별 세부 품목·전용 페이지 (전단·공식 페이지에서 직접 읽은 것만) ===== */
+const DETAILS = {
+  "탑마트|11월 4주 에누리데이 전단": {
+    u:{t:"울산매곡점 전단 4쪽 보기", h:"https://martmap.co.kr/stores/topmart-22190"},
+    it:[
+      "고당도 타이벡 감귤 2.8kg BOX — 11,900원 / 8,900원",
+      "계란(특란·국산) 30구 1판 — 6,480원",
+      "단감(국산) 개 690원 · 사과(국산) 개 1,380원",
+      "봉지굴 500g — 9,800원",
+      "한우 등심양지 1등급 100g — 5,580원 · 국산 돼지갈비 1kg — 22,800원",
+      "맥심 커피믹스 210T — 27,810원 (10% 추가에누리)",
+      "잘풀리는집 도톰한3겹 35m×24롤 1+1 — 21,960원",
+      "CJ 햇반 참기름들깨솥밥 210g×8입 — 7,484원",
+      "남양 프렌치카페 커피믹스 180T — 19,985원",
+      "CJ 비비고 얼큰왕교자 805g — 5,930원",
+      "딸기 500g — 12,900원",
+      "김장 대특매 — 해남배추 3입 4,960원 · 다발무 5,584원 · 알타리무 3,980원 · 깐마늘 2.5kg 18,240원 · 고춧가루 1.8kg 59,800원"
+    ],
+    more:"탑보너스 회원 추가에누리 적용가 · 11/25(수)~11/29(일) 5일간 · 점포별 취급 상이. 공식 서원유통·탑마트 홈페이지는 현재 접속 불가(403·SSL 오류)여서, 울산매곡점 전단 원본이 그대로 올라온 페이지로 연결했습니다."
+  },
+  "탑마트|수목돌풍 주간 특가": {
+    u:{t:"울산매곡점 전단 4쪽 보기", h:"https://martmap.co.kr/stores/topmart-22190"},
+    it:[
+      "수~목(11/25~26) 한정 — 딸기 500g 12,900원 · 애호박 개 980원",
+      "수~목 한정 — CJ햇반 참기름들깨솥밥 7,484원 · CJ 비비고 고추장/된장 450g 3,982원",
+      "금~일(11/27~29) 한정 — 사과·시나노골드 2.5kg 7,980원 · 파프리카(국산) 개 980원",
+      "금~일 한정 — 오뚜기햇반 210g×10입 8,432원 · CJ 가쓰오우동 4입 6,952원 · 남양 아인슈타인 24입 7,810원",
+      "K브랜드카드 추가 즉시할인 — 연어 500g 21,900→19,900원, 대게 3마리 68,000→59,000원"
+    ],
+    more:"수목돌풍(수·목) 특가와 금·토·일 3일 특가가 전단에 따로 실립니다 · 한정상품은 조기 품절될 수 있음"
+  },
+  "코스트코|온라인 블랙프라이데이": {
+    u:{t:"블랙프라이데이 딜 페이지", h:"https://www.costco.co.kr/c/FY27_P4W1_BFDeals"},
+    it:[
+      "감홍사과 5kg — 51,990원 (8,000원 할인)",
+      "귤림원 타이벡 밀감 5kg — 32,990원 (7,000원 할인)",
+      "호주냉동 LA갈비 2.5kg×2 — 132,900원 (35,000원 할인)",
+      "국내산 냉동 한입 삼겹살 1kg×2 — 39,990원 (8,000원 할인)",
+      "하겐다즈 하프갤런 1.89L — 26,490원 (5,500원 할인)",
+      "삼양1963 라면 131g×16 — 16,790원 (4,200원 할인)",
+      "LG 오브제 FIT&MAX 냉장고 871L — 3,199,000원 (1,000,000원 할인·회원 전용)",
+      "로보락 Q Revo L Pro — 499,000원 (350,000원 할인)",
+      "레노버 요가 Slim 14 OLED — 1,169,000원 (230,000원 할인)"
+    ],
+    more:"페이지 표기 465개 품목 · 상품별 종료일이 달라 상세 페이지에서 확인 · 회원 전용 표시 상품 있음"
+  },
+  "코스트코|블랙프라이데이 바우처": {
+    u:{t:"바우처 이벤트", h:"https://www.costco.co.kr/FY27_P4W1_BFVoucher"},
+    it:["100만원 이상 구매 시 10만원 바우처 증정", "2026.11.23~11.29"],
+    more:"대상 상품·제외 조건은 이벤트 페이지 기준"
+  },
+  "코스트코|뷰티·헬스 바우처": {
+    u:{t:"Beauty & Health Deals", h:"https://www.costco.co.kr/c/FY27_P4W1_BeautyHealthDeals"},
+    it:["대상 상품 3개 이상 구매 시 1만원 바우처 증정", "2026.11.23~11.29"]
+  },
+  "코스트코|이그제큐티브 멤버십 업그레이드 바우처": {
+    u:{t:"EM Upgrade Deals", h:"https://www.costco.co.kr/FY27_P4W1_EMDeals"},
+    it:["이그제큐티브 멤버십 업그레이드 후 조건 충족 상품 구매 시 1만원 바우처", "2026.11.23~12.6"]
+  },
+  "코스트코|매장 헬스&뷰티 전단": {
+    u:{t:"코스트코 스페셜 할인", h:"https://www.costco.co.kr/Special-Price-Offers/c/SpecialPriceOffers"},
+    it:["유세린 하이알루론 아이크림 — 12,000원 할인 (LIMIT 3)", "에스트라 아토베리어 세트 — 12,000원 할인 (LIMIT 3)", "2026.11.23~12.6"]
+  },
+  "코스트코|호주 냉동 LA갈비 2.5kg × 2": {
+    u:{t:"블랙프라이데이 딜", h:"https://www.costco.co.kr/c/FY27_P4W1_BFDeals"},
+    it:["100g당 2,658원 · 2026.11.23~12.6"]
+  },
+  "코스트코|감홍사과 5kg": { u:{t:"블랙프라이데이 딜", h:"https://www.costco.co.kr/c/FY27_P4W1_BFDeals"} },
+  "코스트코|국내산 냉동 한입 삼겹살 1kg × 2": { u:{t:"블랙프라이데이 딜", h:"https://www.costco.co.kr/c/FY27_P4W1_BFDeals"} },
+
+  "농협 하나로마트|하나로 명품 김장 2탄": {
+    u:{t:"하나로마트 홈페이지", h:"https://www.nhhanaro.co.kr/user/boardList.do?handle=61&siteId=nahh001&id=nahh001_020200000000"},
+    it:[
+      "대상 — 배추 · 다발무 · 양파 · 깐마늘 등 김장재료",
+      "최대 38% 할인 (품목·매장별 할인율 상이)",
+      "신선배추·절임배추는 일부 보도에서 최대 47%로 표기",
+      "물량 소진 시 조기 종료"
+    ],
+    more:"농협경제지주 발표 기준. 품목별 실제 가격은 하나로마트 앱에서 매장을 고른 뒤 전단으로 확인하세요. 기존 홈페이지는 2026-12-31 18:00 종료, 신규 홈페이지(www.nhhanaro.nonghyup.com)는 12-21 오픈 예정입니다."
+  },
+  "농협 하나로마트|배추·다발무·양파·깐마늘 상생 할인": {
+    it:["배추·다발무·양파·깐마늘 — 최대 38%", "전국 하나로마트 · 품목·매장별 할인율 상이", "물량 소진 시 조기 종료"],
+    more:"하나로 명품 김장 2탄(11/26~12/9)과 같은 상생마케팅 재원으로 운영"
+  },
+
+  "파리바게뜨|11월 파바 특별 혜택": {
+    u:{t:"11월 혜택 안내", h:"https://www.paris.co.kr/promotion/pb-benefit-nov-2026/"},
+    it:["땡겨요 배달 주문 할인", "LG U+ 멤버십 할인 안내 연결"],
+    more:"채널별 할인율·조건이 달라 페이지에서 확인"
+  },
+  "파리바게뜨|벌꿀 카스테라 사면 호두파운드케익 증정": {
+    u:{t:"이벤트 페이지", h:"https://www.paris.co.kr/promotion/buy-silkyrollcake-get-walnutpoundcake-nov-2026/"},
+    it:["우리 벌꿀 카스테라 구매 시 호두파운드케익 1개 증정", "오프라인 매장 전용"]
+  },
+  "파리바게뜨|2026 홀리데이 케이크 사전예약": {
+    u:{t:"홀리데이 케이크 사전예약", h:"https://www.paris.co.kr/promotion/holiday-2026-preorder/"},
+    it:[
+      "홀리데이 베리밤 와르르",
+      "홀리데이 베리밤 초코케이크",
+      "홀리데이 베리밤 케이크",
+      "홀리데이 베리밤 레드케이크",
+      "홀리데이 베리밤 파티",
+      "가격 같은 오늘",
+      "위싱트리",
+      "눈꽃무스",
+      "원터무스"
+    ],
+    more:"11.11(수)~12.19(토) 온라인 사전예약 · 최대 30% · 위 9종은 공식 페이지의 행사 대상 제품"
+  },
+  "파리바게뜨|케이크 3종 사전예약": {
+    u:{t:"케이크 3종 사전예약", h:"https://www.paris.co.kr/promotion/holiday-2026-oder/"},
+    more:"파바앱 이벤트 페이지에서 최종 가격 확인"
+  },
+  "파리바게뜨|변온 매직 머그컵": {
+    u:{t:"PLAY 윈터팝", h:"https://www.paris.co.kr/promotion/2026_pb_magic_mug/"},
+    it:["변온 매직 머그컵 — 4,900원"]
+  },
+  "파리바게뜨|초코 제품 구매 응모 이벤트": {
+    u:{t:"초코 응모 이벤트", h:"https://www.paris.co.kr/promotion/choco-deep-pb-event/"}
+  },
+
+  "던킨|두바이 시리즈 도넛 4종 50%": {
+    it:["던킨 X 네이버페이 두바이시리즈 50%off (11/9~11/30)", "던킨 X 해피포인트 두바이 할인 프로모션 (11/9~11/30)", "던킨 두바이 PASS (11/9~11/30)"]
+  },
+  "던킨|DONUT FRYDAY 글레이즈드팩": {
+    u:{t:"던킨 프로모션", h:"https://www.dunkindonuts.co.kr/event?flag=A"},
+    it:["페이머스 글레이즈드팩 6개입 — 9,900원", "페이머스 글레이즈드팩 12개입 — 17,900원"],
+    more:"매주 금요일 · 2026.8.7~12.25"
+  },
+
+  "배스킨라빈스|쿼터 이상 사전예약 시 호빵맨 랜덤 말랑이": {
+    it:[
+      "쿼터 사전예약 시 호빵맨 페이스 쇼퍼백 — 4,900원 (11/23~12/1)",
+      "NICI 키링 테디백 사전예약 — 최대 6,000원 OFF (11/26~12/2)",
+      "니키 자이언트베어·하트베어 사전예약 — 49% OFF (11/25~12/10)"
+    ],
+    more:"배라 이벤트 목록(2026-11-26) 기준 · 사전예약 상품은 점포 재고에 따라 취소될 수 있음"
+  },
+  "배스킨라빈스|크리스마스 아이스크림 케이크 사전예약": {
+    it:["크리스마스 아이스크림 케이크 사전예약 — 최대 30% (11/19~12/15)", "19종 케이크 구매 시 아이스크림 케이크 3,000원 OFF (11/18~11/30)"]
+  },
+
+  "CU|11월 1+1·2+1 행사 상품": {
+    u:{t:"CU 증정·행사상품 목록", h:"https://cu.bgfretail.com/event/plus.do?category=event&depth2=1&sf=N"},
+    it:[
+      "코카)스프라이트 500ml — 2,400원 1+1",
+      "롯데)펩시콜라 600ml — 2,500원 1+1",
+      "웅진)오곡누룽지 500ml — 2,400원 1+1",
+      "HK)헛개수 500ml — 2,500원 1+1",
+      "삼경)리콜라 허브레몬 — 3,300원 1+1",
+      "하이트)논알콜캔 350ml — 2,400원 1+1",
+      "테크)세탁세제 1.4L — 13,900원 1+1",
+      "엘라)퍼퓸샴푸 — 11,900원 1+1",
+      "페브리즈)은은한향 370ml — 11,000원 1+1"
+    ],
+    more:"2026-11-26 CU 홈페이지 '+' 증정상품 기준 · 조기 재고 소진 가능"
+  },
+  "이마트24|11월 1+1·2+1 행사 상품": {
+    u:{t:"이마트24 행사상품", h:"https://www.emart24.co.kr/goods/event"},
+    it:[
+      "오비)카스후레쉬 500ml×24입 — 67,200→66,000원 1+1",
+      "롯데)데일리C 레몬워터 500ml — 2,000원 2+1",
+      "빙그레)끼리스프레드크림치즈 200g — 9,400→6,400원 2+1",
+      "정식품)베지밀A 190ml×10 — 18,000→12,600원",
+      "랩노쉬)프로틴퍼펙트 350ml — 3,800원",
+      "후버)주스 200ml — 1,400원"
+    ],
+    more:"2026-11-26 이마트24 행사상품 페이지 기준 · 점포별 취급 상이"
+  },
+  "GS25|11월 1+1·2+1 행사 상품": {
+    more:"GS25는 2026년 9월부터 홈페이지 행사상품 목록을 닫고 우리동네GS 앱에서만 제공합니다. 앱에서 '행사상품'을 열어 확인하세요."
+  },
+
+  "LG U+|11/26 장기고객데이 (유플투쁠)": {
+    u:{t:"U+ 혜택 모아보기", h:"https://www.lguplus.com/benefit-membership/rank-info"},
+    it:[
+      "오늘(11/26·목) 11시 유플투쁠 — 노브랜드 · 윌라",
+      "11/24(화) — 투썸플레이스 · 땡겨요X파리바게트",
+      "11/20(금) — CGV",
+      "11/16~20 PLUS WEEK — 스타벅스·빛의벙커·롯데마트 제타·서울랜드·롯데월드·백미당·다이소·오뚜기몰·파리바게트"
+    ],
+    more:"11월 유플투쁠 일정(공식 혜택 모아보기 기준) · 쿠폰은 U+one 앱에서 11시부터 선착순"
+  },
+  "LG U+|VIP콕 스타벅스": {
+    it:["VVIP·VIP 매월 1개 선택", "스타벅스 아메리카노 / 네이버플러스 멤버십 1개월 / 배스킨라빈스 싱글레귤러 교환권 / 데이터 1GB / 영화 1편 등"]
+  }
+};
+
+const OPEN = {};
+function dealRow(d, showBrand) {
+  const i = DEALS.indexOf(d);
+  const det = DETAILS[d.b + "|" + d.n];
+  const link = (det && det.u) ? det.u : LINKS[d.b];
+  const items = (det && det.it) ? det.it : null;
+  const note = (det && det.more) ? det.more : "";
+  const hasBody = !!(items || link || note);
+  let body = "";
+  if (hasBody) {
+    body = '<div class="deal-body">'
+      + (items ? '<ul class="item-list">' + items.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' : '')
+      + (note ? '<div class="src-note">' + esc(note) + '</div>' : '')
+      + (link ? '<a class="src-btn" href="' + esc(link.h) + '" target="_blank" rel="noopener">🔗 전단·행사 보기 ↗</a>'
+              + '<div class="src-note" style="margin-top:5px">출처: ' + esc(link.t) + '</div>' : '')
+      + '</div>';
+  }
+  return '<div class="deal' + (OPEN[i] ? ' open' : '') + (hasBody ? '' : ' plain') + '" data-i="' + i + '">'
+    + '<div class="deal-head"' + (hasBody ? ' onclick="toggleDetail(' + i + ')"' : '') + '>'
+    + '<div class="deal-top">'
+    + (showBrand ? '<span class="brand-chip">' + esc(d.b) + '</span>' : '')
+    + '<span class="deal-name">' + esc(d.n) + '</span>'
+    + '<span class="deal-benefit">' + esc(d.v) + '</span>'
+    + (hasBody ? '<span class="deal-more">' + (OPEN[i] ? '▴' : '▾') + '</span>' : '')
+    + '</div>'
+    + '<div class="deal-bot"><span class="deal-period">' + esc(d.p) + '</span>' + ddayPill(d) + '</div>'
+    + '<div class="deal-cond">' + esc(d.d) + '</div>'
+    + '</div>'
+    + body
+    + '</div>';
+}
+function toggleDetail(i) {
+  OPEN[i] = !OPEN[i];
+  const el = document.querySelector('.deal[data-i="' + i + '"]');
+  if (!el) return;
+  el.classList.toggle("open", !!OPEN[i]);
+  const m = el.querySelector(".deal-more");
+  if (m) m.textContent = OPEN[i] ? "▴" : "▾";
+}
+function matches(d) {
+  if (!state.q) return true;
+  const t = state.q.toLowerCase();
+  const det = DETAILS[d.b + "|" + d.n];
+  const extra = (det && det.it ? det.it.join(" ") : "") + (det && det.more ? det.more : "");
+  return (d.b + d.n + d.v + d.d + d.p + extra).toLowerCase().indexOf(t) >= 0;
+}
+function activeDeals() { return DEALS.filter(d => alive(d) && matches(d)); }
+
+function tabCount(k) {
+  if (k === "all") return activeDeals().length;
+  if (k === "soon") return activeDeals().filter(d => { const x = daysTo(d.e); return x !== null && x >= 0 && x <= 4; }).length;
+  return activeDeals().filter(d => d.c === k).length;
+}
+
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = TABS.map(t =>
+    '<button class="tab' + (state.tab === t.k ? ' active' : '') + '" onclick="setTab(\'' + t.k + '\')">'
+    + t.label + '<span class="cnt">' + tabCount(t.k) + '</span></button>'
+  ).join("");
+}
+
+function setTab(k) { state.tab = k; render(); }
+function onSearch() {
+  state.q = document.getElementById("q").value.trim();
+  document.getElementById("qClear").style.display = state.q ? "block" : "none";
+  render();
+}
+function clearSearch() {
+  document.getElementById("q").value = ""; state.q = "";
+  document.getElementById("qClear").style.display = "none";
+  render();
+}
+
+function heroCard() {
+  const list = activeDeals();
+  const todayEnd = list.filter(d => daysTo(d.e) === 0);
+  const todayStart = list.filter(d => d.st === TODAY_YMD);
+  const soon = list.filter(d => { const x = daysTo(d.e); return x !== null && x >= 0 && x <= 4; });
+  const todayAll = todayEnd.concat(todayStart.filter(d => todayEnd.indexOf(d) < 0));
+  const show = (todayAll.length ? todayAll : list.filter(d => { const x = daysTo(d.e); return x !== null && x >= 0 && x <= 2; })).slice(0, 5);
+
+  const right = todayEnd.length ? (todayEnd.length + '건 마감' + (todayStart.length ? " · " + todayStart.length + '건 시작' : '')) : 'D-2 이내';
+  let h = '<div class="card hero">'
+    + '<div class="card-title"><span>🔥 ' + (todayAll.length ? '오늘(' + fmtDate(TODAY) + ') 챙길 것' : '가장 급한 마감') + '</span><span>' + right + '</span></div>';
+  if (show.length) {
+    h += show.map((d, i) =>
+      '<div class="hero-row" onclick=\'quickFind("' + esc(d.b) + '")\'>'
+      + '<span class="hero-num">' + (i + 1) + '</span>'
+      + '<div class="hero-txt"><div class="hero-name">' + esc(d.n) + '</div><div class="hero-cond">' + (d.st === TODAY_YMD ? '오늘 시작 · ' : '') + esc(d.b) + ' · ' + esc(d.p) + '</div></div>'
+      + '<span class="hero-tag">' + esc(d.v) + '</span>'
+      + '</div>'
+    ).join("");
+  } else {
+    h += '<div class="empty">오늘 마감인 항목이 없어요.</div>';
+  }
+  h += '<div class="stat-grid" style="margin-top:10px;">'
+    + '<div class="stat"><div class="stat-k">진행 중 혜택</div><div class="stat-v">' + list.length + '<small>건</small></div></div>'
+    + '<div class="stat"><div class="stat-k">이번 주 마감</div><div class="stat-v" style="color:var(--warn)">' + soon.length + '<small>건</small></div></div>'
+    + '<div class="stat"><div class="stat-k">오늘 마감</div><div class="stat-v" style="color:var(--hot)">' + todayEnd.length + '<small>건</small></div></div>'
+    + '</div></div>';
+  return h;
+}
+function fmtDate(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+function quickFind(brand) {
+  document.getElementById("q").value = brand;
+  state.q = brand;
+  document.getElementById("qClear").style.display = "block";
+  state.tab = "all";
+  render();
+}
+
+function payGuideCard() {
+  return '<div class="card"><div class="card-title"><span>💳 결제수단별로 어디가 유리한가</span><span>2026-11-26 기준</span></div>'
+    + '<table class="pay-table"><thead><tr><th>결제수단</th><th>쓸 곳</th></tr></thead><tbody>'
+    + PAY_GUIDE.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join("")
+    + '</tbody></table></div>';
+}
+function martInfoCard() {
+  return '<div class="card"><div class="card-title"><span>🏬 매장 운영·휴무 참고</span><span>2026-11-26 확인</span></div>'
+    + '<ul class="note-list">'
+    + '<li><b>코스트코 울산점</b> — 매일 10:00~22:00, 의무휴업 매월 둘째 수요일·넷째 일요일. 11월 휴무(11/11·11/22)는 지났고 다음 휴무는 12/9(수)·12/27(일). 울산 북구 진장유통로 78-12 · 1899-9900</li>'
+    + '<li><b>탑마트 울산매곡점</b> — 매일 10:00~22:00, 의무휴업 매월 둘째 수요일·넷째 일요일(11/11·11/22 지남, 다음 12/9·12/27). 울산 북구 매곡로 93 · 052-295-1030~1</li>'
+    + '<li><b>농협 하나로마트</b> — 매장별 영업시간·전단이 다릅니다. 하나로마트 앱에서 매장 선택 후 확인. 김장 행사는 전국 공통이지만 품목·할인율은 점포별 상이</li>'
+    + '<li><b>전단 보기</b> — 각 항목을 탭하면 품목·가격과 전단·행사 페이지 링크가 펼쳐집니다. 탑마트는 울산매곡점 전단(4쪽), 코스트코는 블랙프라이데이 딜 페이지로 바로 갑니다.</li>'
+    + '<li><b>주의</b> — 코스트코는 회원 전용이고 온라인몰 가격(배송비 포함)과 매장 가격이 다릅니다. 탑마트 전단도 점포별 취급 상품이 달라요.</li>'
+    + '</ul></div>';
+}
+function noteCard() {
+  return '<div class="card"><div class="card-title"><span>⚠️ 결제 전 확인할 것</span><span>놓치기 쉬운 조건</span></div>'
+    + '<ul class="note-list">' + NOTES.map(n => '<li>' + n + '</li>').join("") + '</ul></div>';
+}
+
+function render() {
+  renderTabs();
+  const list = activeDeals();
+  let html = "";
+  if (state.tab === "all" && !state.q) html += heroCard();
+
+  if (state.q) {
+    html += '<div class="card"><div class="card-title"><span>🔍 검색 결과</span><span>' + list.length + '건</span></div>'
+      + (list.length ? list.map(d => dealRow(d, true)).join("") : '<div class="empty">해당하는 혜택이 없어요.</div>')
+      + '</div>';
+  } else if (state.tab === "all") {
+    ["bakery", "coffee", "cvs", "mart", "telecom"].forEach(cat => {
+      const items = list.filter(d => d.c === cat);
+      if (!items.length) return;
+      html += '<div class="card"><div class="card-title"><span>' + CAT_LABEL[cat] + '</span><span>' + items.length + '건</span></div>'
+        + items.map(d => dealRow(d, true)).join("") + '</div>';
+    });
+    html += payGuideCard();
+    html += noteCard();
+  } else if (state.tab === "soon") {
+    const soon = list.filter(d => { const x = daysTo(d.e); return x !== null && x >= 0 && x <= 4; })
+      .sort((a, b) => a.e.localeCompare(b.e));
+    if (!soon.length) {
+      html += '<div class="card"><div class="empty">이번 주 마감 항목이 없어요.</div></div>';
+    } else {
+      const groups = {};
+      soon.forEach(d => { (groups[d.e] = groups[d.e] || []).push(d); });
+      Object.keys(groups).sort().forEach(date => {
+        const x = daysTo(date);
+        const head = date.slice(5).replace("-", "/") + (x === 0 ? " (오늘)" : " (D-" + x + ")");
+        html += '<div class="date-head">' + head + '<span class="line"></span><span style="font-weight:700;color:var(--muted)">' + groups[date].length + '건</span></div>';
+        html += '<div class="card">' + groups[date].map(d => dealRow(d, true)).join("") + '</div>';
+      });
+    }
+    html += noteCard();
+  } else {
+    const items = list.filter(d => d.c === state.tab);
+    if (!items.length) {
+      html += '<div class="card"><div class="empty">진행 중인 항목이 없어요.</div></div>';
+    } else {
+      ORDER[state.tab].forEach(brand => {
+        const rows = items.filter(d => d.b === brand);
+        if (!rows.length) return;
+        html += '<div class="card"><div class="card-title"><span>' + esc(brand) + '</span><span>' + rows.length + '건</span></div>'
+          + rows.map(d => dealRow(d, false)).join("") + '</div>';
+      });
+    }
+    if (state.tab === "telecom") html += payGuideCard();
+    if (state.tab === "mart") html += martInfoCard();
+    html += noteCard();
+  }
+
+  document.getElementById("view").innerHTML = html;
+  document.getElementById("subline").textContent = "기준일 2026-11-26 확인 · 진행 중 " + activeDeals().length + "건";
+}
+
+render();
+
+/* 인라인 onclick/oninput 핸들러용 노출 (원본 이름 유지) */
+window.setTab = setTab;
+window.toggleDetail = toggleDetail;
+window.quickFind = quickFind;
+window.onSearch = onSearch;
+window.clearSearch = clearSearch;
+window.DC = { setTab: setTab, toggleDetail: toggleDetail, quickFind: quickFind, onSearch: onSearch, clearSearch: clearSearch };
+})();
+</script>
+
+<!-- ===== 통합 셸 (모드 전환·스와이프) ===== -->
+<script>
+/* ============================================================
+   통합 셸: 상단 모드 전환 + 좌우 스와이프 + 마지막 화면 기억
+   ============================================================ */
+(function () {
+  var STORE_KEY = "unified_dashboard_mode_v1";
+  var MODES = ["market", "discount"];
+  var viewMarket = document.getElementById("viewMarket");
+  var viewDiscount = document.getElementById("viewDiscount");
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".mode-btn"));
+  var current = "market";
+  var scrollMem = { market: 0, discount: 0 };
+  var ANIM = ["anim-next", "anim-prev"];
+
+  function viewOf(m) { return m === "market" ? viewMarket : viewDiscount; }
+
+  function applyMode(m, opts) {
+    opts = opts || {};
+    if (MODES.indexOf(m) < 0) m = "market";
+    if (!opts.initial) {
+      scrollMem[current] = window.pageYOffset || document.documentElement.scrollTop || 0;
+    }
+    current = m;
+    viewMarket.hidden = (m !== "market");
+    viewDiscount.hidden = (m !== "discount");
+    buttons.forEach(function (b) {
+      var on = b.getAttribute("data-mode") === m;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    var v = viewOf(m);
+    v.classList.remove(ANIM[0], ANIM[1]);
+    if (opts.direction) {
+      void v.offsetWidth; /* reflow so the animation restarts */
+      v.classList.add(opts.direction === "next" ? "anim-next" : "anim-prev");
+    }
+    try { localStorage.setItem(STORE_KEY, m); } catch (e) {}
+    var target = scrollMem[m] || 0;
+    window.requestAnimationFrame(function () { window.scrollTo(0, target); });
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var m = b.getAttribute("data-mode");
+      if (m === current) return;
+      var dir = MODES.indexOf(m) > MODES.indexOf(current) ? "next" : "prev";
+      applyMode(m, { direction: dir });
+    });
+  });
+
+  /* ---- 좌우 스와이프 (세로 스크롤·표/탭 가로 스크롤은 건드리지 않음) ---- */
+  var IGNORE_SEL = ".tabs, .tab, table, .pay-table, .opt-ladder, .deal-body, .deal-head, "
+                 + ".search-wrap, textarea, input, select, .modal-back, .modal-sheet, [data-noswipe]";
+  var sx = 0, sy = 0, tracking = false, blocked = false;
+
+  function hasHorizontalScroll(el) {
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      var st = window.getComputedStyle(n);
+      var ox = st.overflowX;
+      if ((ox === "auto" || ox === "scroll") && n.scrollWidth > n.clientWidth + 4) return true;
+    }
+    return false;
+  }
+
+  function onTouchStart(e) {
+    blocked = false;
+    tracking = false;
+    if (!e.touches || e.touches.length !== 1) return;
+    var t = e.touches[0];
+    sx = t.clientX; sy = t.clientY;
+    tracking = true;
+    var el = e.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    if (el && el.closest && el.closest(IGNORE_SEL)) blocked = true;
+    if (!blocked && el && hasHorizontalScroll(el)) blocked = true;
+    var md = document.getElementById("detailModal");
+    if (md && md.classList.contains("open")) blocked = true;
+  }
+
+  function onTouchEnd(e) {
+    if (!tracking || blocked) { tracking = false; return; }
+    tracking = false;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - sx;
+    var dy = t.clientY - sy;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      var idx = MODES.indexOf(current);
+      var next = dx < 0 ? idx + 1 : idx - 1;
+      if (next >= 0 && next < MODES.length) {
+        applyMode(MODES[next], { direction: dx < 0 ? "next" : "prev" });
+      }
+    }
+  }
+
+  document.addEventListener("touchstart", onTouchStart, { passive: true });
+  document.addEventListener("touchend", onTouchEnd, { passive: true });
+  document.addEventListener("touchcancel", function () { tracking = false; }, { passive: true });
+
+  /* ---- 마지막 화면 복원 ---- */
+  var saved = "market";
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw && MODES.indexOf(raw) >= 0) saved = raw;
+  } catch (e) {}
+  applyMode(saved, { initial: true });
+
+  window.UnifiedDash = {
+    setMode: function (m, dir) { applyMode(m, { direction: dir || "next" }); },
+    mode: function () { return current; }
+  };
+})();
+</script>
+<!-- pwa:sw:start -->
+<script>
+/* PWA Service Worker 등록 (network-first: 매일 갱신된 시황이 바로 보임) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' })
+      .catch(function () { /* 등록 실패해도 앱은 그대로 동작 */ });
+  });
+}
+</script>
+<!-- pwa:sw:end -->
+</body>
+</html>
