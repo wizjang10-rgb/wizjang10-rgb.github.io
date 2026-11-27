@@ -741,6 +741,14 @@ body {
 
 <section data-sec="all semi">
   <div class="card">
+    <div class="card-title"><span>📉 QQQ 하락 추세선 저항가 (닥터음양 차트 · 로그스케일)</span><span class="pill pill-ok" id="qqqState"></span></div>
+    <div class="grid-2" id="qqqGrid"></div>
+    <div style="font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.5;">2026-10-06 고점($760.5~$762.9) → 2026-11-11 고점($695.57) 연결 · 거래일당 <strong>-0.3451% (약 -$2.30)</strong>. 종가가 이 선을 <strong>돌파</strong>하면 하락 추세 종료 신호, 닿지 못하면 저항 유효.</div>
+  </div>
+</section>
+
+<section data-sec="all semi">
+  <div class="card">
     <div class="card-title"><span>💾 반도체 주요 종목</span><span id="semiSub"></span></div>
     <table>
       <thead>
@@ -871,7 +879,7 @@ body {
   </div>
 </section>
 
-<footer>확인 기준: 2026-11-26 10:25 KST (Yahoo Finance · 미 재무부 · Cboe · CNN · NYSE)</footer>
+<footer>확인 기준: 2026-11-28 07:3x KST · 11/27(금) 조기폐장 마감 (Yahoo Finance · FRED · Cboe · CNN · Investing.com · NYSE)</footer>
 
 <div class="modal-back" id="detailModal" onclick="if(event.target===this)closeDetail()">
   <div class="modal-sheet">
@@ -919,6 +927,130 @@ body {
 <!-- ===== 미국주식현황판 스크립트 (원본 그대로) ===== -->
 <script>
 const SNAPSHOTS = [
+  {
+    id: "2026-11-27",
+    label: "11/27(금) 마감",
+    soxl: { price: "$36.57", chg: "+4.55 (+14.21%)", cls: "up", tag: "블프 조기폐장 · 반도체 폭등", after: "조기폐장(03:00 마감) — 시간외 사실상 없음", range: "$32.02 / $36.94", vol: "3,894만 주 (거래 얇음)", soxx: "$134.07 (+4.76%)" },
+    indices: [
+      { name: "필라델피아 반도체(SOX)", val: "9,186.71", chg: "+4.69%", cls: "up" },
+      { name: "나스닥 종합", val: "24,129.50", chg: "+2.31% (주간 +6.7%)", cls: "up" },
+      { name: "S&P 500", val: "7,297.49", chg: "+1.60% (주간 +5.6%)", cls: "up" },
+      { name: "다우", val: "50,774.94", chg: "+1.18% (주간 +5.5%)", cls: "up" },
+      { name: "러셀 2000 (^RUT)", val: "2,750.30", chg: "+1.71%", cls: "up" }
+    ],
+    macro: [
+      { name: "미 국채 10년", val: "4.94%", sub: "+8.6bp (금리 부담 지속)", cls: "up" },
+      { name: "미 국채 2년", val: "4.69%", sub: "10Y-2Y +0.25%p (2년 4.61% 11/25)", cls: "up" },
+      { name: "MOVE (채권변동)", val: "95.30", sub: "-2.30%", cls: "down" },
+      { name: "달러인덱스 DXY", val: "104.01", sub: "+0.33% (20개월 고점 부근)", cls: "up" },
+      { name: "원/달러 환율", val: "1,333.00", sub: "-0.74% (원화 강세)", cls: "down" },
+      { name: "엔/달러", val: "159.51", sub: "+0.19%", cls: "up" },
+      { name: "WTI 유가", val: "$83.08", sub: "-0.72%", cls: "down" },
+      { name: "금 (Gold)", val: "$3,668.5", sub: "+3.75% (15개월 최저서 반등)", cls: "up" },
+      { name: "구리 (Copper)", val: "$5.600", sub: "+5.03%", cls: "up" },
+      { name: "비트코인 (BTC)", val: "$59,611", sub: "-1.46% (위험선호 회복 지연)", cls: "down" }
+    ],
+    sectors: [
+      { name: "매그니피센트7 (MAGS)", val: "66.53", chg: "+2.26%", cls: "up", m1: "-6.6%", m1cls: "down" },
+      { name: "나스닥100 (QQQ)", val: "650.99", chg: "+2.69%", cls: "up", m1: "-10.3%", m1cls: "down" },
+      { name: "S&P500 (SPY)", val: "728.32", chg: "+1.62%", cls: "up", m1: "-5.7%", m1cls: "down" },
+      { name: "러셀2000 (IWM)", val: "273.79", chg: "+1.83%", cls: "up", m1: "-2.7%", m1cls: "down" },
+      { name: "S&P500 동일가중 (RSP)", val: "218.38", chg: "+1.22%", cls: "up", m1: "+0.4%", m1cls: "up" },
+      { name: "AI소프트웨어 (IGV)", val: "97.53", chg: "+2.64%", cls: "up", m1: "-12.8%", m1cls: "down" },
+      { name: "원전/우라늄 (URA)", val: "29.17", chg: "+5.27%", cls: "up", m1: "-20.2%", m1cls: "down" },
+      { name: "유틸리티/전력 (XLU)", val: "43.73", chg: "+0.28%", cls: "up", m1: "+2.9%", m1cls: "up" },
+      { name: "금융 (XLF)", val: "57.16", chg: "+1.15%", cls: "up", m1: "+1.8%", m1cls: "up" },
+      { name: "바이오 (XBI)", val: "158.50", chg: "+1.21%", cls: "up", m1: "+0.6%", m1cls: "up" },
+      { name: "방산 (ITA)", val: "70.36", chg: "+2.31%", cls: "up", m1: "+1.6%", m1cls: "up" },
+      { name: "혁신성장 (ARKK)", val: "69.50", chg: "+3.18%", cls: "up", m1: "-19.3%", m1cls: "down" }
+    ],
+    liqBadge: "하이일드 3.77% (11/26) · 유동성 완만",
+    liq: [
+      { name: "미국 M2 통화량 (10월)", val: "$23.53조", sub: "MoM +0.51% · YoY +5.89%", cls: "up" },
+      { name: "연준 순유동성 (WALCL-RRP-TGA)", val: "$5.830조", sub: "WALCL 6.732조 · TGA 0.902조 · RRP $3.5억", cls: "down" },
+      { name: "미국 하이일드 스프레드 (11/26)", val: "3.77%", sub: "1개월 +63bp (10/28 3.14%) · 신용 경계", cls: "up" },
+      { name: "한국 / 미국 5년 CDS", val: "22.57 / 34.90bp", sub: "한국 11/26 · 미국 11/25 (둘 다 안정권)", cls: "down" },
+      { name: "10년 실질금리 (TIPS, 11/25)", val: "2.73%", sub: "명목 4.94% - 기대인플레 2.15%", cls: "up" },
+      { name: "10년 기대인플레 (11/27)", val: "2.15%", sub: "1개월 전 2.34% → -19bp", cls: "down" }
+    ],
+    aiCds: "<strong>⚠️ 신용 지표는 아직 경계:</strong> 하이일드 OAS가 11/20 <strong>3.76%</strong>까지 튄 뒤 3.77%로 높은 수준 유지(AI 설비투자 자금조달 부담). 국가 CDS는 한국 22.57bp·미국 34.90bp로 안정. 주가는 반등했지만 <strong>회사채 시장은 아직 안심하지 않은 상태</strong>.",
+    techBadge: "반등 1일차 · 20일선 6% 아래",
+    techTop: [
+      { title: "단기·중기 이평선 (이격)", body: "5일선 <strong>$130.86</strong> <span class='up'>(+2.5%)</span><br>20일선 <strong>$142.59</strong> <span class='down'>(-6.0%)</span><br>50일선 <strong>$165.28</strong> <span class='down'>(-18.9%)</span><br>200일선 <strong>$161.27</strong> <span class='down'>(-16.9%)</span>" },
+      { title: "보조지표 · 매물대", body: "RSI(14) <strong>41.6</strong> <span class='up'>(저점 30대 탈출)</span><br>52주 고점 $218.34 대비 <strong>-38.6%</strong><br>최대 매물대 <strong>$155 (1.49억주)</strong> · $171~187<br>하단 지지 매물 <strong>$123.5 (0.88억주)</strong>" }
+    ],
+    techLevels: [
+      { zone: "지지 1차 $128.0~$131.9", cls: "down", soxl: "$31.6~$34.8", desc: "11/27 저점·5일선" },
+      { zone: "지지 2차 $122.2~$123.4", cls: "down", soxl: "$26.9~$27.8", desc: "11/20 저점·대량 매물대" },
+      { zone: "지지 3차 $118.2", cls: "down", soxl: "$23.6", desc: "11/25 장중 저점(이번 조정 저점)" },
+      { zone: "저항 1차 $136.6~$139.0", cls: "up", soxl: "$38.6~$40.6", desc: "11/24 갭 상단·직전 매물" },
+      { zone: "저항 2차 $142.3~$145.0", cls: "up", soxl: "$43.3~$45.5", desc: "20일선·11/23 고점·12/18 콜월" },
+      { zone: "저항 3차 $148.6~$151.7", cls: "up", soxl: "$48.5~$51.0", desc: "11/19 고점·11/11 종가" },
+      { zone: "저항 4차 $161.3", cls: "up", soxl: "$58.8", desc: "200일선·50일선 $165.3" }
+    ],
+    semiSub: "AI 대형주는 뒤처지고, 그동안 맞은 종목이 폭등",
+    semis: [
+      { name: "MU (마이크론)", val: "646.95", chg: "+7.60%", cls: "up" },
+      { name: "MRVL (마벨)", val: "140.54", chg: "+7.34%", cls: "up" },
+      { name: "QCOM (퀄컴)", val: "179.27", chg: "+6.29%", cls: "up" },
+      { name: "ARM", val: "171.55", chg: "+6.22%", cls: "up" },
+      { name: "INTC (인텔)", val: "57.40", chg: "+5.38%", cls: "up" },
+      { name: "AMD", val: "424.54", chg: "+4.56%", cls: "up" },
+      { name: "TXN (텍사스인스트루먼트)", val: "281.85", chg: "+4.32%", cls: "up" },
+      { name: "LRCX (램리서치)", val: "192.69", chg: "+4.15%", cls: "up" },
+      { name: "AVGO (브로드컴)", val: "312.34", chg: "+3.82%", cls: "up" },
+      { name: "TSM (TSMC)", val: "353.34", chg: "+3.21%", cls: "up" },
+      { name: "ASML", val: "1,325.82", chg: "+1.75%", cls: "up" },
+      { name: "NVDA (엔비디아)", val: "150.49", chg: "+0.80%", cls: "up" }
+    ],
+    vix: "23.81", vixSub: "-2.99 (-11.16%) · 장중 고점 27.52", vixCls: "down",
+    pc: "0.98", pcSub: "Cboe 11/25 Total (Index 1.04 · Equity 0.64) — 11/27분은 미게시",
+    fg: 24.9, fgText: "24.9 · Extreme Fear", fgSub: "전일 15.6 → 24.9 (1주 전 18.6 · 1달 전 32.9) — 공포는 덜었지만 여전히 '극단적 공포'",
+    optDetail: {
+      summary: [
+        { name: "SOXX 12/4 맥스페인", val: "$133.33", sub: "현재가 $134.07 대비 -0.6% (핀 고착 구간)", cls: "flat" },
+        { name: "SOXX 콜월 · 풋월 (12/4)", val: "$160 / $122", sub: "12/18은 콜 $145 (1.11만) vs 풋 $125 (2.65만)", cls: "flat" },
+        { name: "SOXL 콜월 · 풋월 (12/4)", val: "$40 / $20", sub: "12/18 풋월 $25 (1.54만) · 12/11 풋월 $25 (1.29만)", cls: "flat" },
+        { name: "ATM 내재변동성 (12/4)", val: "SOXX 82.8% / SOXL 187.5%", sub: "주간 예상변동 SOXX ±11.7% ($15.7) · SOXL ±26.5% ($9.7)", cls: "down" }
+      ],
+      soxlDesc: "11/27 종가 $36.57 · OI는 Yahoo 12/4·12/11·12/18 체인 실측. 행사가 $60 이상 콜 미결제는 3배 붕괴 전 레거시 물량이 섞여 있어 해석에서 제외",
+      soxlLadder: [
+        { strike: "$40.00", role: "🧱 12/4 콜월 (1차 천장)", kind: "wall-call", call: 7632, put: 2465 },
+        { strike: "$37.00", role: "ATM · 감마 최대", kind: "", call: 3715, put: 2600 },
+        { strike: "$36.57", role: "★ 현재 SOXL 종가", kind: "spot", call: 0, put: 0 },
+        { strike: "$35.00", role: "12/18 풋 매물 (9,579)", kind: "", call: 0, put: 9579 },
+        { strike: "$30.00", role: "12/4 콜 5,489 / 12/18 풋 8,752", kind: "", call: 5489, put: 8752 },
+        { strike: "$25.00", role: "🛡️ 풋월 (12/11 1.29만 · 12/18 1.54만)", kind: "wall-put", call: 292, put: 15428 },
+        { strike: "$20.00", role: "12/4 풋월 (5,983)", kind: "wall-put", call: 134, put: 5983 }
+      ],
+      soxxDesc: "11/27 종가 $134.07 · 12/4(주간) · 12/11 · 12/18(월간) OI 실측. 12/18 상단 레거시 행사가($316·$450)는 3배 붕괴 이전 물량",
+      soxxLadder: [
+        { strike: "$160.00", role: "12/4 콜월 (2,050)", kind: "wall-call", call: 2050, put: 80 },
+        { strike: "$150.00", role: "12/18 콜 6,020 vs 풋 13,587", kind: "", call: 6020, put: 13587 },
+        { strike: "$145.00", role: "🧱 12/18 콜월 (1.11만)", kind: "wall-call", call: 11094, put: 1067 },
+        { strike: "$140.00", role: "12/18 콜 9,975", kind: "", call: 9975, put: 0 },
+        { strike: "$134.07", role: "★ 현재 SOXX 종가", kind: "spot", call: 488, put: 1070 },
+        { strike: "$133.33", role: "12/4 맥스페인", kind: "", call: 0, put: 0 },
+        { strike: "$125.00", role: "🛡️ 12/18 풋월 (2.65만·최대)", kind: "wall-put", call: 843, put: 26466 },
+        { strike: "$122.00", role: "12/4 풋월 (3,481)", kind: "wall-put", call: 29, put: 3481 },
+        { strike: "$120.00", role: "12/18 풋 2.01만", kind: "", call: 560, put: 20126 }
+      ],
+      exps: [
+        { exp: "12/04(금·주간)", mp: "$133.33 (-0.6%)", oi: "10,698 / 18,346", pc: "1.71" },
+        { exp: "12/11(금)", mp: "$115.00 (-14.2%)", oi: "4,422 / 13,235", pc: "2.99" },
+        { exp: "12/18(월간·본진)", mp: "$160.00 (레거시 왜곡)", oi: "144,059 / 169,302", pc: "1.18" }
+      ]
+    },
+    qqq: { line: "$669.22", close: "$650.99", gap: "\u2212$18.23 (\u22122.72%)", state: "미돌파 (터치 없음 · 장중 고점 $651.34)", next: "11/30(월) $666.91", nextGap: "+$15.92 (+2.45%)" },
+    notes: [
+      "<strong class='warn'>11/27(금) 블랙프라이데이 조기폐장:</strong> 13:00 ET 마감(=한국 11/28 03:00). 거래량 109.7억 주로 얇았고, 지수는 3.25:1 상승 우위의 전면 반등",
+      "<strong>반등의 성격:</strong> 과매도 되돌림 + 저가매수. 11월 급락에서 가장 많이 맞은 MU·MRVL·QCOM·INTC·AMD가 +4~8% 튀고, NVDA는 +0.8%로 뒤처짐(10월 고점 대비 -37%)",
+      "<strong>금리·연준:</strong> 10월 PCE 3.8%·근원 3.3%, 3Q GDP 4.3%로 상향 → 12/9 FOMC 25bp <strong>인상</strong> 확률 약 96%. 10년물 4.94%로 상승",
+      "<strong>남은 것:</strong> 11월 마지막 거래일 11/30(월). S&P 500 월간 -3.7%, 나스닥 -5.1%로 2008년 이후 최악 11월 경로",
+      "<strong>신용:</strong> 하이일드 OAS 3.77%로 아직 높음. 주가 반등과 신용 안정은 별개"
+    ],
+    hist: { date: "11/27(금)", soxl: "36.57 (+14.21%)", soxx: "134.07 (+4.76%)", vix: "23.81", y10: "4.94%", fg: "24.9" }
+  },
   {
     id: "2026-11-25",
     label: "11/25(수) 마감",
@@ -1125,8 +1257,7 @@ const SNAPSHOTS = [
 ];
 
 const SCHEDULE = [
-  { date: "11/26(목)", title: "미국 추수감사절 전면 휴장", tag: "휴장", status: "확정", hot: true },
-  { date: "11/27(금) 23:30", title: "블랙프라이데이 (토 03:00 조기폐장)", tag: "조기폐장", status: "확정", hot: false },
+  { date: "11/30(월) 23:30", title: "정규장 재개 · 11월 마지막 거래일", tag: "재개", status: "확정", hot: true },
   { date: "12/02(수) 06:30", title: "마벨(MRVL) FY27 Q3 실적발표", tag: "어닝", status: "확정", hot: false },
   { date: "12/04(금) 22:30", title: "미국 11월 비농업 고용보고서(NFP)", tag: "고용", status: "확정", hot: true },
   { date: "12/10(목) 04:00", title: "FOMC 금리결정 + 점도표(SEP)", tag: "FOMC", status: "확정", hot: true },
@@ -1286,6 +1417,24 @@ function render(idx) {
       <td class="num">${l.desc}</td>
     </tr>
   `).join("");
+
+  if (d.qqq) {
+    document.getElementById("qqqState").textContent = d.qqq.state;
+    document.getElementById("qqqGrid").innerHTML = [
+      { name: "오늘(11/27) 저항선", val: d.qqq.line, sub: "이 가격에 닿으면 매도 압력" },
+      { name: "QQQ 종가", val: d.qqq.close, sub: "추세선 대비 " + d.qqq.gap },
+      { name: "다음 거래일(11/30) 저항선", val: d.qqq.next, sub: "종가 대비 여유 " + d.qqq.nextGap }
+    ].map(q => `
+      <div class="mini-box">
+        <div class="mini-name">${q.name}</div>
+        <div class="mini-val">${q.val}</div>
+        <div class="mini-sub flat">${q.sub}</div>
+      </div>
+    `).join("");
+  } else {
+    document.getElementById("qqqState").textContent = "-";
+    document.getElementById("qqqGrid").innerHTML = "<div class='mini-box'>이 날짜는 추세선 계산 전입니다.</div>";
+  }
 
   document.getElementById("semiBody").innerHTML = d.semis.map((s, idx2) => `
     <tr class="tap-row" onclick="openItemDetail('semi', ${idx2})">
