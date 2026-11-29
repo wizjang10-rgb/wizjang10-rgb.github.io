@@ -696,13 +696,69 @@ body {
 .view--mart .mc-cell.lv-blocked { border-style: dashed; opacity: 0.8; }
 .view--mart .mc-cell.lv-blocked .c-badge { background: rgba(139,155,180,0.2); color: #b9c6da; }
 .view--mart .mc-cell .c-more { position: absolute; right: 6px; top: 5px; font-size: 9px; color: #6f8099; }
-/* ---------- 카드별 요약 ---------- */
-.view--mart .cardrow { display: flex; align-items: baseline; gap: 7px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.055); }
-.view--mart .cardrow:last-child { border-bottom: none; }
-.view--mart .cardrow .cr-k { flex-shrink: 0; width: 62px; font-size: 10.5px; font-weight: 800; color: #cfc4ff; white-space: nowrap; }
-.view--mart .cardrow .cr-v { flex: 1; min-width: 0; font-size: 11.5px; line-height: 1.4; color: #dbe5f5; }
-.view--mart .cardrow .cr-v b { color: #fff; }
-.view--mart .cardrow .cr-p { flex-shrink: 0; font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* ---------- 카드별로 한눈에 (카드사 그룹 · 탭하면 원문) ---------- */
+.view--mart .cg { display: block; }
+.view--mart .cg + .cg { margin-top: 13px; }
+.view--mart .cg-head { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; min-width: 0; }
+.view--mart .cg-chip {
+    flex: 0 0 auto; font-size: 10px; font-weight: 900; letter-spacing: -0.2px;
+    border-radius: 6px; padding: 3px 7px; white-space: nowrap;
+  }
+.view--mart .cg-chip.samsung { background: rgba(77,148,255,0.16); border: 1px solid rgba(77,148,255,0.4); color: #9cc8ff; }
+.view--mart .cg-chip.hana { background: rgba(74,222,128,0.14); border: 1px solid rgba(74,222,128,0.34); color: #9ff0b9; }
+.view--mart .cg-chip.shinhan { background: rgba(255,107,92,0.16); border: 1px solid rgba(255,107,92,0.36); color: #ffb3ab; }
+.view--mart .cg-chip.costco { background: rgba(139,155,180,0.16); border: 1px solid rgba(139,155,180,0.34); color: #c3cfe2; }
+.view--mart .cg-note {
+    flex: 1 1 auto; min-width: 0; font-size: 9.5px; font-weight: 700; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.view--mart .cg-row {
+    display: flex; align-items: stretch; overflow: hidden;
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 11px;
+    margin-bottom: 6px;
+  }
+.view--mart .cg-row:last-child { margin-bottom: 0; }
+.view--mart .cg-link {
+    flex: 1 1 auto; min-width: 0; display: block; padding: 9px 10px 10px;
+    text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
+  }
+.view--mart .cg-link:active { background: #1f2a3d; }
+.view--mart .cg-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.view--mart .cg-mart {
+    flex: 0 1 auto; min-width: 0; font-size: 12.5px; font-weight: 900; letter-spacing: -0.3px;
+    color: #ffffff; word-break: keep-all; overflow-wrap: anywhere;
+  }
+.view--mart .cg-val {
+    flex: 0 0 auto; font-size: 10px; font-weight: 900; border-radius: 5px; padding: 2px 5px;
+    white-space: nowrap; background: rgba(139,155,180,0.14); color: var(--muted);
+  }
+.view--mart .cg-val.hot { background: rgba(255,107,92,0.22); color: #ffb0a8; }
+.view--mart .cg-val.good { background: rgba(74,222,128,0.18); color: #9ff0b9; }
+.view--mart .cg-val.mid { background: rgba(255,176,32,0.18); color: #ffc554; }
+.view--mart .cg-val.none { background: rgba(77,148,255,0.16); color: #8fc0ff; }
+.view--mart .cg-go {
+    flex: 0 0 auto; margin-left: auto; padding-left: 4px;
+    font-size: 10px; font-weight: 900; color: #b3a4ff; white-space: nowrap;
+  }
+.view--mart .cg-desc {
+    display: block; margin-top: 3px; font-size: 11px; line-height: 1.5; color: #cbd6ea;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+.view--mart .cg-desc b { color: #ffffff; }
+.view--mart .cg-meta {
+    display: block; margin-top: 4px; font-size: 9.5px; line-height: 1.45; color: var(--muted);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+.view--mart .cg-meta em { font-style: normal; font-weight: 800; color: #ffc554; }
+.view--mart .cg-more {
+    flex: 0 0 auto; width: 42px; border: none; border-left: 1px solid var(--border);
+    background: rgba(124,92,255,0.10); color: #cfc4ff; font-family: inherit;
+    font-size: 9.5px; font-weight: 900; line-height: 1.25; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+.view--mart .cg-more:active { background: rgba(124,92,255,0.28); }
+.view--mart .cg-more span { display: block; font-size: 11px; margin-bottom: 1px; }
+.view--mart .cg-help { margin-top: 9px; font-size: 9.5px; line-height: 1.55; color: #7d8ca6; word-break: keep-all; }
 /* ---------- 지역·운영 ---------- */
 .view--mart .store { display: flex; gap: 7px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
 .view--mart .store:last-child { border-bottom: none; }
@@ -1206,44 +1262,132 @@ body {
 </div>
 
 <div class="card">
-  <div class="card-title">카드별로 한눈에 <em>실적·한도</em></div>
-  <div class="cardrow">
-    <span class="cr-k">삼성 · 트레이더스</span>
-    <span class="cr-v">행사상품 <b>1,000~130,000원</b> 즉시할인 · LINK 15만↑ <b>5,000원</b> · 우수회원 5%쿠폰</span>
-    <span class="cr-p">12/6</span>
-  </div>
-  <div class="cardrow">
-    <span class="cr-k">삼성 · 하나로마트</span>
-    <span class="cr-v">전단 행사카드(11/26~12/9) · LINK 8만↑ <b>4,000원</b>(62개점)</span>
-    <span class="cr-p">12/9</span>
-  </div>
-  <div class="cardrow">
-    <span class="cr-k">하나 · 트레이더스</span>
-    <span class="cr-v">원더카드 2.0 <b>2%</b> · CLUB SK <b>10%</b>(전월 100만·월 1만)</span>
-    <span class="cr-p">상시</span>
-  </div>
-  <div class="cardrow">
-    <span class="cr-k">하나 · 하나로마트</span>
-    <span class="cr-v">하나로마트 하나카드 <b>10%</b> (전월 30/60/100만 → 7천/1만/1.5만)</span>
-    <span class="cr-p">상시</span>
-  </div>
-  <div class="cardrow">
-    <span class="cr-k">신한 · 트레이더스</span>
-    <span class="cr-v">이마트 신한카드 <b>15%</b> (월 2만/5만 한도) · 신규 10만원 차감</span>
-    <span class="cr-p">11/30</span>
-  </div>
-  <div class="cardrow">
-    <span class="cr-k">신한 · 하나로마트</span>
-    <span class="cr-v">진행 중인 혜택 <b>없음</b> (Biz Plan 쿠폰 2025-12-31 종료)</span>
-    <span class="cr-p">—</span>
-  </div>
-  <div class="cardrow">
-    <span class="cr-k">3종 · 코스트코</span>
-    <span class="cr-v">매장·온라인몰 카드결제 <b>불가</b> · 현금 또는 현대카드만</span>
-    <span class="cr-p">상시</span>
-  </div>
-</div>
+  <div class="card-title">카드별로 한눈에 <em>탭하면 원문 열림</em></div>
 
+  <!-- 삼성카드 -->
+  <div class="cg">
+    <div class="cg-head">
+      <span class="cg-chip samsung">삼성카드</span>
+      <span class="cg-note">트레이더스 · 하나로마트 2건</span>
+    </div>
+
+    <div class="cg-row">
+      <a class="cg-link" href="https://eapp.emart.com/tradersclub/flyerImgView.do" target="_blank" rel="noopener">
+        <span class="cg-top">
+          <span class="cg-mart">트레이더스</span>
+          <span class="cg-val hot">최대 13만원↓</span>
+          <span class="cg-go">원문 🔗</span>
+        </span>
+        <span class="cg-desc">행사상품 <b>1,000~130,000원 즉시할인</b></span>
+        <span class="cg-meta">전단 11/23~12/6 · LINK 15만↑ 5,000원 · 우수회원 5% 쿠폰</span>
+      </a>
+      <button type="button" class="cg-more" data-mc="t-samsung" aria-label="삼성카드 트레이더스 상세 조건"><span>▾</span>상세</button>
+    </div>
+
+    <div class="cg-row">
+      <a class="cg-link" href="https://martjob.tistory.com/entry/%EB%86%8D%ED%98%91%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%ED%86%B5%ED%95%A9%ED%96%89%EC%82%AC-%ED%96%89%EC%82%AC-%EA%B8%B0%EA%B0%84-11-26%EB%AA%A9-12-09%EC%88%98-14%EC%9D%BC%EA%B0%84" target="_blank" rel="noopener">
+        <span class="cg-top">
+          <span class="cg-mart">하나로마트</span>
+          <span class="cg-val hot">4,000원↓</span>
+          <span class="cg-go">전단 🔗</span>
+        </span>
+        <span class="cg-desc">통합행사 <b>전단 행사카드</b></span>
+        <span class="cg-meta">행사 11/26~12/9 · LINK 8만↑ 4,000원은 62개점만(신천점 제외)</span>
+      </a>
+      <button type="button" class="cg-more" data-mc="h-samsung" aria-label="삼성카드 하나로마트 상세 조건"><span>▾</span>상세</button>
+    </div>
+  </div>
+
+  <!-- 하나카드 -->
+  <div class="cg">
+    <div class="cg-head">
+      <span class="cg-chip hana">하나카드</span>
+      <span class="cg-note">카드 자체 할인 · 상시</span>
+    </div>
+
+    <div class="cg-row">
+      <a class="cg-link" href="https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15859" target="_blank" rel="noopener">
+        <span class="cg-top">
+          <span class="cg-mart">트레이더스</span>
+          <span class="cg-val mid">2~10%</span>
+          <span class="cg-go">원문 🔗</span>
+        </span>
+        <span class="cg-desc">원더카드 2.0 <b>2%</b> · CLUB SK <b>10%</b></span>
+        <span class="cg-meta">상시 · 전월 40만/100만원↑ · 월 5천~1만원 한도</span>
+      </a>
+      <button type="button" class="cg-more" data-mc="t-hana" aria-label="하나카드 트레이더스 상세 조건"><span>▾</span>상세</button>
+    </div>
+
+    <div class="cg-row">
+      <a class="cg-link" href="https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=7867" target="_blank" rel="noopener">
+        <span class="cg-top">
+          <span class="cg-mart">하나로마트</span>
+          <span class="cg-val good">10%</span>
+          <span class="cg-go">원문 🔗</span>
+        </span>
+        <span class="cg-desc">하나로마트 하나카드 <b>10% 청구할인</b></span>
+        <span class="cg-meta">상시 · 전월 30/60/100만 → 월 7천/1만/1.5만</span>
+      </a>
+      <button type="button" class="cg-more" data-mc="h-hana" aria-label="하나카드 하나로마트 상세 조건"><span>▾</span>상세</button>
+    </div>
+  </div>
+
+  <!-- 신한카드 -->
+  <div class="cg">
+    <div class="cg-head">
+      <span class="cg-chip shinhan">신한카드</span>
+      <span class="cg-note">이마트 신한카드 전용</span>
+    </div>
+
+    <div class="cg-row">
+      <a class="cg-link" href="https://www.shinhancard.com/pconts/html/card/apply/credit/1236769_2207.html" target="_blank" rel="noopener">
+        <span class="cg-top">
+          <span class="cg-mart">트레이더스</span>
+          <span class="cg-val mid">15%</span>
+          <span class="cg-go">원문 🔗</span>
+        </span>
+        <span class="cg-desc">이마트 신한카드 <b>15% 결제일할인</b></span>
+        <span class="cg-meta">월 2만/5만 한도 · 전월 40만원↑ · 신규 10만원은 <em>11/30까지</em></span>
+      </a>
+      <button type="button" class="cg-more" data-mc="t-shinhan" aria-label="신한카드 트레이더스 상세 조건"><span>▾</span>상세</button>
+    </div>
+
+    <div class="cg-row">
+      <a class="cg-link" href="https://www.shinhancard.com/pconts/html/benefit/event/2014678_2239.html" target="_blank" rel="noopener">
+        <span class="cg-top">
+          <span class="cg-mart">하나로마트</span>
+          <span class="cg-val none">없음</span>
+          <span class="cg-go">이벤트 🔗</span>
+        </span>
+        <span class="cg-desc">진행 중인 혜택 <b>없음</b></span>
+        <span class="cg-meta">통합행사 행사카드 아님 · Biz Plan 쿠폰은 2025-12-31 종료</span>
+      </a>
+      <button type="button" class="cg-more" data-mc="h-shinhan" aria-label="신한카드 하나로마트 상세 조건"><span>▾</span>상세</button>
+    </div>
+  </div>
+
+  <!-- 코스트코 -->
+  <div class="cg">
+    <div class="cg-head">
+      <span class="cg-chip costco">코스트코</span>
+      <span class="cg-note">삼성·하나·신한 모두 불가</span>
+    </div>
+
+    <div class="cg-row">
+      <a class="cg-link" href="https://www.costco.co.kr/faq/store" target="_blank" rel="noopener">
+        <span class="cg-top">
+          <span class="cg-mart">결제수단</span>
+          <span class="cg-val none">카드 불가</span>
+          <span class="cg-go">안내 🔗</span>
+        </span>
+        <span class="cg-desc">카드결제 <b>불가</b> · 현금 또는 현대카드만</span>
+        <span class="cg-meta">매장·온라인몰 모두 · 2019-05-24부터 상시 · 카드별 조건은 위 매트릭스</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="cg-help">행을 누르면 원문 페이지가 새 창에서 열립니다 · 오른쪽 <b>상세</b>는 조건 전체 보기</div>
+</div>
 <div class="card">
   <div class="card-title">가까운 매장 <em>영업시간</em></div>
   <div class="store">
@@ -2896,7 +3040,7 @@ const MC = {
     ],
     links: [
       ["신한카드 Biz Plan 하나로마트(종료)", "https://www.shinhancard.com/pconts/html/benefit/event/1231080_2239.html"],
-      ["신한카드 이벤트", "https://www.shinhancard.com/pconts/html/benefit/event/"]
+      ["신한카드 11월 이벤트", "https://www.shinhancard.com/pconts/html/benefit/event/2014678_2239.html"]
     ]
   },
   "c-samsung": {
@@ -3003,7 +3147,7 @@ const MC = {
     document.body.style.overflow = "";
   }
 
-  document.querySelectorAll(".mc-cell").forEach(function (btn) {
+  document.querySelectorAll(".mc-cell, .cg-more").forEach(function (btn) {
     btn.addEventListener("click", function () { open(btn.getAttribute("data-mc")); });
   });
   elClose.addEventListener("click", close);
