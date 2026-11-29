@@ -373,6 +373,37 @@ body {
 .view--market .opt-nums { text-align: right; font-size: 11px; line-height: 1.45; font-variant-numeric: tabular-nums; }
 .view--market .opt-guide-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
 .view--market .opt-guide-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px; line-height: 1.55; }
+.view--market .ma-tabs { display: flex; gap: 6px; margin: 12px 0 6px; }
+.view--market .ma-tab {
+    flex: 1; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+.view--market .ma-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.view--market .ma-cap { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; word-break: keep-all; }
+.view--market .ma-list { display: flex; flex-direction: column; gap: 6px; }
+.view--market .ma-row {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 10px 7px 9px;
+  }
+.view--market .ma-row.sup { border-left: 3px solid rgba(77, 148, 255, 0.85); }
+.view--market .ma-row.res { border-left: 3px solid rgba(255, 91, 91, 0.85); }
+.view--market .ma-l1 {
+    display: flex; align-items: baseline; gap: 6px;
+    font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+.view--market .ma-chip {
+    font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 5px;
+    flex-shrink: 0; letter-spacing: -0.2px;
+  }
+.view--market .ma-chip.sup { background: rgba(77, 148, 255, 0.18); color: #7bb4ff; }
+.view--market .ma-chip.res { background: rgba(255, 91, 91, 0.18); color: #ff8a8a; }
+.view--market .ma-name { flex-shrink: 0; color: var(--text); }
+.view--market .ma-px { color: var(--text); }
+.view--market .ma-gap { font-size: 11.5px; }
+.view--market .ma-soxl { margin-left: auto; font-size: 10.5px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.view--market .ma-soxl b { color: #e9d5ff; font-size: 12px; font-variant-numeric: tabular-nums; }
+.view--market .ma-note { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; word-break: keep-all; }
 .view--market .hidden { display: none; }
 .view--market .tap-item { cursor: pointer; transition: border-color .15s, background .15s; }
 .view--market .tap-item:hover { border-color: rgba(167, 139, 250, 0.55); }
@@ -948,13 +979,19 @@ body {
 </section>
 
 <section data-sec="all semi">
-  <div class="card">
-    <div class="card-title"><span>📐 SOXX 이평선 · 매물대 · 지지/저항 (차트 기준)</span><span class="pill pill-fear" id="techBadge"></span></div>
-    <div class="grid-2" id="techTop"></div>
-    <table style="margin-top:10px;">
-      <thead><tr><th>구간 (SOXX)</th><th class="num">SOXL 환산</th><th class="num">기술적 의미</th></tr></thead>
-      <tbody id="techLevels"></tbody>
-    </table>
+  <div class="card" id="techCard">
+    <div class="card-title"><span>📐 SOXX 이평선·매물대·지지저항</span><span class="pill pill-fear" id="techBadge"></span></div>
+    <div class="grid-2" id="techTop" style="grid-template-columns:1fr;"></div>
+
+    <div class="ma-tabs">
+      <button class="ma-tab active" id="maTabD" onclick="setMaTf('d')">일봉 이평선 (2년)</button>
+      <button class="ma-tab" id="maTabW" onclick="setMaTf('w')">주봉 이평선 (5년)</button>
+    </div>
+    <div class="ma-cap" id="maCap"></div>
+    <div class="ma-list" id="maList"></div>
+
+    <div class="mini-name" style="margin:14px 0 6px;font-weight:700;color:var(--text);font-size:11.5px;">📦 매물대 · 가격 구간 (탭하면 상세)</div>
+    <div class="ma-list" id="techLevels"></div>
   </div>
 </section>
 
@@ -1496,19 +1533,39 @@ const SNAPSHOTS = [
       { name: "시장 폭 RSP (동일가중)", val: "218.38", sub: "1M SPY보다 +6.1%p", cls: "up" }
     ],
     aiCds: "<strong>⚠️ 신용 지표는 아직 경계:</strong> 하이일드 OAS <strong>3.77%</strong>(11/26)로 1개월 +63bp 확대. 국가 CDS는 한국 <strong>22.57bp</strong>·미국 <strong>34.90bp</strong>로 안정권이지만, AI 자금줄인 <strong>오라클 5년 CDS 367bp</strong>(사상 최고 371bp) · <strong>코어위브 5년 CDS 1,314bp</strong>(5년 부도확률 68%)가 사상 최고 수준입니다. 주가는 반등했지만 <strong>회사채·CDS 시장은 아직 안심하지 않은 상태</strong>.",
-    techBadge: "반등 1일차 · 20일선 6% 아래",
+    techBadge: "반등 1일차 · 10일선",
     techTop: [
-      { title: "단기·중기 이평선 (이격)", body: "5일선 <strong>$130.86</strong> <span class='up'>(+2.5%)</span><br>20일선 <strong>$142.59</strong> <span class='down'>(-6.0%)</span><br>50일선 <strong>$165.28</strong> <span class='down'>(-18.9%)</span><br>200일선 <strong>$161.27</strong> <span class='down'>(-16.9%)</span>" },
-      { title: "보조지표 · 매물대", body: "RSI(14) <strong>41.6</strong> <span class='up'>(저점 30대 탈출)</span><br>52주 고점 $218.34 대비 <strong>-38.6%</strong><br>최대 매물대 <strong>$155 (1.49억주)</strong> · $171~187<br>하단 지지 매물 <strong>$123.5 (0.88억주)</strong>" }
+      { title: "현재 위치 (11/27 종가)", body: "SOXX <strong>$134.07</strong> · SOXL <strong>$36.57</strong><br>52주 고점 $218.65 대비 <strong class='down'>-38.7%</strong><br>200일선 <strong class='down'>-16.9%</strong> · 20일선 <strong class='down'>-6.0%</strong><br>5일선 <strong class='up'>+2.5%</strong> (되찾음)" },
+      { title: "보조지표 · 매물대 (3개월)", body: "RSI(14) <strong>41.6</strong> <span class='up'>(30대 탈출)</span><br>최대 매물 <strong>$168 (1.52억주)</strong><br>$166 (1.12억) · $140~142<br>하단 지지 매물 <strong>$122~128</strong>" }
     ],
+    techAnchor: { soxx: 134.07, soxl: 36.57 },
+    techMA: {
+      d: [
+        { n: "5일선", px: 130.86, note: "11/27 종가가 되찾음 · 단기 지지" },
+        { n: "10일선", px: 136.61, note: "11/23 고점 $142.3이 막힌 자리" },
+        { n: "20일선", px: 142.59, note: "11/11~12 두 번 막힌 뒤 -20%" },
+        { n: "200일선", px: 161.27, note: "10/30 붕괴 → 장기 추세 훼손" },
+        { n: "50일선", px: 165.28, note: "10/14 붕괴 시작 · 매물 $166" },
+        { n: "60일선", px: 166.32, note: "주봉 20주선과 겹치는 중기 벽" },
+        { n: "120일선", px: 175.17, note: "10/13 턱걸이 후 -27% 급락" }
+      ],
+      w: [
+        { n: "100주선", px: 115.89, note: "11/25 저점 $118.2 지켜준 바닥" },
+        { n: "5주선", px: 135.47, note: "주봉 반등 첫 관문 (종가 바로 위)" },
+        { n: "60주선", px: 143.48, note: "11/09 넘었다 11/16 재붕괴" },
+        { n: "50주선", px: 152.52, note: "11/09 반등 $149.3 여기서 실패" },
+        { n: "10주선", px: 154.12, note: "10월 초 186→164 급락 시작" },
+        { n: "20주선", px: 165.51, note: "일봉 50·60일선과 겹치는 벽" }
+      ]
+    },
     techLevels: [
-      { zone: "지지 1차 $128.0~$131.9", cls: "down", soxl: "$31.6~$34.8", desc: "11/27 저점·5일선" },
-      { zone: "지지 2차 $122.2~$123.4", cls: "down", soxl: "$26.9~$27.8", desc: "11/20 저점·대량 매물대" },
-      { zone: "지지 3차 $118.2", cls: "down", soxl: "$23.6", desc: "11/25 장중 저점(이번 조정 저점)" },
-      { zone: "저항 1차 $136.6~$139.0", cls: "up", soxl: "$38.6~$40.6", desc: "11/24 갭 상단·직전 매물" },
-      { zone: "저항 2차 $142.3~$145.0", cls: "up", soxl: "$43.3~$45.5", desc: "20일선·11/23 고점·12/18 콜월" },
-      { zone: "저항 3차 $148.6~$151.7", cls: "up", soxl: "$48.5~$51.0", desc: "11/19 고점·11/11 종가" },
-      { zone: "저항 4차 $161.3", cls: "up", soxl: "$58.8", desc: "200일선·50일선 $165.3" }
+      { lv: "지지 1차", side: "sup", p1: 128.0, p2: 131.9, desc: "11/27 저점 $128.0 · 5일선" },
+      { lv: "지지 2차", side: "sup", p1: 122.2, p2: 123.4, desc: "11/20 저점 · 대량 매물" },
+      { lv: "지지 3차", side: "sup", p1: 118.2, p2: 118.2, desc: "11/25 장중 저점(조정 저점)" },
+      { lv: "저항 1차", side: "res", p1: 136.6, p2: 140.2, desc: "10일선 · 11/24 미충족 갭" },
+      { lv: "저항 2차", side: "res", p1: 142.3, p2: 145.0, desc: "20일선 · 11/23 고점 · 콜월 $145" },
+      { lv: "저항 3차", side: "res", p1: 148.6, p2: 151.7, desc: "11/19 고점 · 11/13 종가" },
+      { lv: "저항 4차", side: "res", p1: 161.3, p2: 166.4, desc: "200일선 · 50·60일선 밀집" }
     ],
     semiSub: "AI 대형주는 뒤처지고, 그동안 맞은 종목이 폭등",
     semis: [
@@ -1621,18 +1678,38 @@ const SNAPSHOTS = [
       { name: "기대인플레 / RSP", val: "2.12% / +0.83%", sub: "물가 -22bp · RSP 우위", cls: "down" }
     ],
     aiCds: "<strong>🚨 11/25 AI 인프라 신용 경계 (로이터·S&amp;P):</strong> 코어위브 5년 CDS <strong>1,314bp</strong>(사상 최고) · 오라클 <strong>356bp</strong>(장중) → 종가 <strong>371bp</strong>(사상 최고) · 소프트뱅크 <strong>501bp</strong>. AI 설비투자 자금 조달 부담이 하이일드 스프레드 확대(3.72%)와 나스닥 변동성의 배경으로 지목됨.",
-    techBadge: "역배열 · RSI 상승다이버전스",
+    techBadge: "역배열 · 100주선 지지",
     techTop: [
-      { title: "단기·중기 이평선 (이격)", body: "5일선 <strong>$131.63</strong> <span class='down'>(-2.8%)</span><br>20일선 <strong>$144.45</strong> <span class='down'>(-11.4%)</span><br>50일선 <strong>$166.06</strong> <span class='down'>(-22.9%)</span><br>200일선 <strong>$161.20</strong> <span class='down'>(-20.6%)</span>" },
-      { title: "보조지표 · 매물대", body: "RSI(14) <strong>37.1</strong> <span class='up'>(상승 다이버전스)</span><br>볼린저 하단 <strong>$121.61</strong><br>최대 매물대 <strong>$164~$178 (33.2%)</strong><br>하단 공백 <strong>$118~$134 (9.9%)</strong>" }
+      { title: "현재 위치 (11/25 종가)", body: "SOXX <strong>$127.98</strong> · SOXL <strong>$32.02</strong><br>52주 고점 $218.65 대비 <strong class='down'>-41.5%</strong><br>200일선 <strong class='down'>-20.6%</strong> · 20일선 <strong class='down'>-11.4%</strong><br>5일선 <strong class='down'>-2.8%</strong> (아래)" },
+      { title: "보조지표 · 매물대 (3개월)", body: "RSI(14) <strong>37.1</strong> <span class='down'>(과매도 근접)</span><br>최대 매물 <strong>$168 (1.52억주)</strong><br>$166 (1.12억) · $140~142<br>하단 지지 매물 <strong>$122~128</strong>" }
     ],
+    techAnchor: { soxx: 127.98, soxl: 32.02 },
+    techMA: {
+      d: [
+        { n: "5일선", px: 131.63, note: "반등 뒤 다시 내려온 자리 · 단기 저항" },
+        { n: "10일선", px: 138.70, note: "11/23 고점 $142.3이 막힌 자리" },
+        { n: "20일선", px: 144.45, note: "11/11~12 두 반 막힌 뒤 -20%" },
+        { n: "200일선", px: 161.20, note: "10/30 붕괴 → 장기 추세 훼손" },
+        { n: "50일선", px: 166.06, note: "10/14 붕괴 시작 · 매물 $166" },
+        { n: "60일선", px: 166.87, note: "주봉 20주선과 겹치는 중기 벽" },
+        { n: "120일선", px: 175.64, note: "10/13 턱걸이 후 -27% 급락" }
+      ],
+      w: [
+        { n: "100주선", px: 115.23, note: "11/25 저점 $118.2 바로 아래 바닥" },
+        { n: "5주선", px: 138.88, note: "주봉 반등 첫 관문" },
+        { n: "60주선", px: 142.66, note: "11/09 넘었다 11/16 재붕괴" },
+        { n: "50주선", px: 151.71, note: "11/09 반등 $149.3 여기서 실패" },
+        { n: "10주선", px: 159.19, note: "10월 초 186→164 급락 시작" },
+        { n: "20주선", px: 167.20, note: "일봉 50·60일선과 겹치는 벽" }
+      ]
+    },
     techLevels: [
-      { zone: "지지 1차 $118.2~$121.6", cls: "down", soxl: "$24.7~$27", desc: "11/25 저점 · 볼린저 하단" },
-      { zone: "지지 2차 $115.0", cls: "down", soxl: "$22.3~$22.9", desc: "78.6% 되돌림 · 100주선" },
-      { zone: "지지 3차 $107~$113.9", cls: "down", soxl: "$16.3~$21", desc: "12개월 최대 매물대(POC)" },
-      { zone: "저항 1차 $131.6~$136.6", cls: "up", soxl: "$35~$38", desc: "5일선 · 11/24 미충족 갭" },
-      { zone: "저항 2차 $137.2~$144.5", cls: "up", soxl: "$39~$44", desc: "61.8% 되돌림 · 20일선" },
-      { zone: "저항 3차 $151.7~$161.2", cls: "up", soxl: "$49~$57", desc: "50주선 · 200일선" }
+      { lv: "지지 1차", side: "sup", p1: 118.2, p2: 121.6, desc: "11/25 저점 · 볼린저 하단" },
+      { lv: "지지 2차", side: "sup", p1: 115.0, p2: 115.9, desc: "100주선 · 78.6% 되돌림" },
+      { lv: "지지 3차", side: "sup", p1: 107.0, p2: 113.9, desc: "12개월 최대 매물대" },
+      { lv: "저항 1차", side: "res", p1: 131.6, p2: 136.6, desc: "5일선 · 11/24 미충족 갭" },
+      { lv: "저항 2차", side: "res", p1: 137.2, p2: 144.5, desc: "61.8% 되돌림 · 20일선" },
+      { lv: "저항 3차", side: "res", p1: 151.7, p2: 161.2, desc: "50주선 · 200일선" }
     ],
     semiSub: "AI 대형주 약세 · 아날로그 강세",
     semis: [
@@ -1735,14 +1812,35 @@ const SNAPSHOTS = [
       { name: "10년 실질금리", val: "2.79%", sub: "명목 4.91 − 물가 2.12", cls: "up" }
     ],
     aiCds: "11/24 기준 한국 CDS 22.55bp 안정세이나, 미국 하이일드 스프레드는 3.72%로 확대 추세.",
-    techBadge: "미충족 갭 구간 $134.39~$136.64",
+    techBadge: "갭 하락 · 미충족 갭",
     techTop: [
-      { title: "이평선 참고", body: "SOXX $128.62 마감<br>11/24 갭 구간 $134.39~$136.64" },
-      { title: "심리·금리", body: "10년물 4.91% (고점 부담)<br>MOVE 98.84 · VIX 26.36" }
+      { title: "현재 위치 (11/24 종가)", body: "SOXX <strong>$128.62</strong> · SOXL <strong>$32.60</strong><br>52주 고점 $218.65 대비 <strong class='down'>-41.2%</strong><br>200일선 <strong class='down'>-20.2%</strong> · 20일선 <strong class='down'>-12.4%</strong><br>5일선 <strong class='down'>-4.3%</strong> (아래)" },
+      { title: "보조지표 · 매물대", body: "RSI(14) <strong>37.4</strong> <span class='down'>(과매도 근접)</span><br>미충족 갭 <strong>$134.4~$140.2</strong><br>최대 매물 <strong>$168 (1.52억주)</strong><br>하단 지지 매물 <strong>$122~128</strong>" }
     ],
+    techAnchor: { soxx: 128.62, soxl: 32.60 },
+    techMA: {
+      d: [
+        { n: "5일선", px: 134.41, note: "반등 뒤 다시 내려온 자리 · 단기 저항" },
+        { n: "10일선", px: 141.44, note: "11/23 고점 $142.3이 막힌 자리" },
+        { n: "20일선", px: 146.75, note: "11/11~12 두 번 막힌 뒤 -20%" },
+        { n: "200일선", px: 161.15, note: "10/30 붕괴 → 장기 추세 훼손" },
+        { n: "50일선", px: 166.85, note: "10/14 붕괴 시작 · 매물 $166" },
+        { n: "60일선", px: 167.51, note: "주봉 20주선과 겹치는 중기 벽" },
+        { n: "120일선", px: 176.07, note: "10/13 턱걸이 후 -27% 급락" }
+      ],
+      w: [
+        { n: "100주선", px: 115.24, note: "11/25 저점 $118.2 바로 아래 바닥" },
+        { n: "5주선", px: 139.00, note: "주봉 반등 첫 관문" },
+        { n: "60주선", px: 142.67, note: "11/09 넘었다 11/16 재붕괴" },
+        { n: "50주선", px: 151.73, note: "11/09 반등 $149.3 여기서 실패" },
+        { n: "10주선", px: 159.25, note: "10월 초 186→164 급락 시작" },
+        { n: "20주선", px: 167.23, note: "일봉 50·60일선과 겹치는 벽" }
+      ]
+    },
     techLevels: [
-      { zone: "지지 1차 $122.2", cls: "down", soxl: "-", desc: "11/20 저점" },
-      { zone: "저항 1차 $134.4~$136.6", cls: "up", soxl: "-", desc: "하락 갭 상단" }
+      { lv: "지지 1차", side: "sup", p1: 122.2, p2: 123.4, desc: "11/20 저점 · 대량 매물" },
+      { lv: "저항 1차", side: "res", p1: 134.4, p2: 140.2, desc: "하락 갭 상단 · 10일선" },
+      { lv: "저항 2차", side: "res", p1: 142.3, p2: 146.8, desc: "11/23 고점 · 20일선" }
     ],
     semiSub: "전일 대비 비교용 기준일",
     semis: [
@@ -1872,6 +1970,72 @@ function selectDate(idx) {
   render(Number(idx));
 }
 
+let cur = null;
+let maTf = "d";
+function setMaTf(tf) {
+  maTf = tf;
+  document.getElementById("maTabD").classList.toggle("active", tf === "d");
+  document.getElementById("maTabW").classList.toggle("active", tf === "w");
+  renderMaSection();
+}
+// SOXX -> SOXL 환산: 3배 레버리지 근사 (종가 기준 앵커)
+// SOXL = SOXL0 × [1 + 3 × (SOXX / SOXX0 − 1)]
+function soxlEq(px, snap) {
+  const a = (snap || cur) && (snap || cur).techAnchor;
+  if (!a || !a.soxx) return null;
+  return Math.max(0, a.soxl * (1 + 3 * (px / a.soxx - 1)));
+}
+function usd(v) { return "$" + v.toFixed(2); }
+function f1(v) { return "$" + v.toFixed(1); }
+function rangeTxt(a, b) { return a === b ? f1(a) : f1(a) + "~" + f1(b); }
+function soxlRange(a, b) {
+  const x = soxlEq(a), y = soxlEq(b);
+  if (x === null) return "-";
+  return a === b ? f1(x) : f1(x) + "~" + f1(y);
+}
+function renderMaSection() {
+  if (!cur) return;
+  const a = cur.techAnchor || {};
+  const closePx = a.soxx || null;
+  const per = closePx ? (3 * a.soxl / a.soxx).toFixed(2) : "0.82";
+  document.getElementById("maCap").innerHTML = (maTf === "d")
+    ? `SOXX <strong>${closePx ? usd(closePx) : "-"}</strong> 종가 기준 · SOXX $1 ≈ SOXL $${per} (3배 근사)`
+    : `주봉 종가 기준 · SOXX $1 ≈ SOXL $${per} · 20주선까지 완전 역배열`;
+
+  const rows = (cur.techMA && cur.techMA[maTf]) || [];
+  document.getElementById("maList").innerHTML = rows.length ? rows.map((r, i) => {
+    const isSup = closePx !== null && r.px < closePx;
+    const s = isSup ? "sup" : "res";
+    const gap = closePx ? (closePx / r.px - 1) * 100 : 0;
+    const gtxt = (gap >= 0 ? "+" : "\u2212") + Math.abs(gap).toFixed(1) + "%";
+    return `
+      <div class="ma-row ${s} tap-item" onclick="openItemDetail('techMA', ${i})">
+        <div class="ma-l1">
+          <span class="ma-chip ${s}">${isSup ? "지지" : "저항"}</span>
+          <span class="ma-name">${r.n}</span>
+          <span class="ma-px">${usd(r.px)}</span>
+          <span class="ma-gap flat">${gtxt}</span>
+          <span class="ma-soxl">SOXL <b>${soxlEq(r.px) === null ? "-" : f1(soxlEq(r.px))}</b></span>
+        </div>
+        <div class="ma-note">${r.note}</div>
+      </div>`;
+  }).join("") : `<div class="mini-box" style="font-size:11.5px;color:var(--muted);">이 날짜는 이평선 상세 데이터가 없습니다.</div>`;
+  if (rows.length) document.getElementById("maList").innerHTML += `<div class="tap-hint" style="text-align:right;margin-top:2px;">행을 탭하면 계산 근거가 열립니다</div>`;
+
+  document.getElementById("techLevels").innerHTML = (cur.techLevels || []).map((l, i) => {
+    const s = l.side === "sup" ? "sup" : "res";
+    return `
+      <div class="ma-row ${s} tap-item" onclick="openItemDetail('tech', ${i})">
+        <div class="ma-l1">
+          <span class="ma-chip ${s}">${l.lv}</span>
+          <span class="ma-px">${rangeTxt(l.p1, l.p2)}</span>
+          <span class="ma-soxl">SOXL <b>${soxlRange(l.p1, l.p2)}</b></span>
+        </div>
+        <div class="ma-note">${l.desc}</div>
+      </div>`;
+  }).join("");
+}
+
 function render(idx) {
   curIdx = idx;
   const d = SNAPSHOTS[idx];
@@ -1935,13 +2099,8 @@ function render(idx) {
       <div style="font-size:12px;margin-top:4px;line-height:1.6;">${t.body}</div>
     </div>
   `).join("");
-  document.getElementById("techLevels").innerHTML = d.techLevels.map((l, idx2) => `
-    <tr class="tap-row" onclick="openItemDetail('tech', ${idx2})">
-      <td class="${l.cls}" style="font-weight:700;">${l.zone}</td>
-      <td class="num">${l.soxl}</td>
-      <td class="num">${l.desc}</td>
-    </tr>
-  `).join("");
+  cur = d;
+  renderMaSection();
 
   if (d.qqq) {
     document.getElementById("qqqState").textContent = d.qqq.state;
@@ -2254,7 +2413,14 @@ function openItemDetail(cat, i) {
   }
   if (cat === "tech") {
     const x = d.techLevels[i];
-    return openDetail("SOXX 차트 지지·저항", x.zone, [{ l: "SOXL 환산 참고", v: x.soxl }, { l: "핵심 근거", v: x.desc }], `<p>SOXL은 SOXX(1배)의 일일 3배 레버리지이므로 지지·저항선은 반드시 <strong>SOXX 가격 기준</strong>으로 판단해야 정확합니다. SOXL 환산 가격은 11/25 종가 기준 대략적인 참고 범위입니다.</p>`, "https://www.tradingview.com/symbols/NASDAQ-SOXX/", "TradingView에서 SOXX 차트 보기 ↗");
+    return openDetail("SOXX 가격 구간 · " + (x.side === "sup" ? "지지" : "저항"), x.lv + " " + rangeTxt(x.p1, x.p2), [{ l: "SOXL 환산 참고", v: soxlRange(x.p1, x.p2) }, { l: "핵심 근거", v: x.desc }], `<p>SOXL은 SOXX(1배)의 일일 3배 레버리지이므로 지지·저항선은 반드시 <strong>SOXX 가격 기준</strong>으로 판단해야 정확합니다. SOXL 환산가는 <strong>종가 앵커 3배 근사식</strong>(SOXL = SOXL₀ × [1 + 3 × (SOXX/SOXX₀ − 1)], SOXX₀ ${usd(d.techAnchor.soxx)} · SOXL₀ ${usd(d.techAnchor.soxl)})으로 계산한 참고값입니다. 실제 3배 상품은 일별 리밸런싱 때문에 보유 기간이 길수록 이 값과 벌어집니다.</p>`, "https://www.tradingview.com/symbols/NASDAQ-SOXX/", "TradingView에서 SOXX 차트 보기 ↗");
+  }
+  if (cat === "techMA") {
+    const x = d.techMA[maTf][i];
+    const isSup = d.techAnchor && x.px < d.techAnchor.soxx;
+    const gap = d.techAnchor ? (d.techAnchor.soxx / x.px - 1) * 100 : 0;
+    const kind = maTf === "d" ? "일봉" : "주봉";
+    return openDetail(kind + " 이평선 · " + (isSup ? "지지" : "저항"), x.n + " " + usd(x.px), [{ l: "SOXX 이격", v: (gap >= 0 ? "+" : "\u2212") + Math.abs(gap).toFixed(1) + "%" }, { l: "SOXL 환산", v: f1(soxlEq(x.px)) }], `<p>${kind} ${x.n}은 ${kind} 종가 ${x.n.replace("선", "")}의 평균입니다. ${x.note}. 이 선은 <strong>${isSup ? "종가 아래" : "종가 위"}</strong>에 있어 ${isSup ? "눌렸을 때 반등을 기대하는 1차 지지" : "올라가면 매도 물량이 나오는 저항"} 역할을 합니다. SOXL 환산은 SOXX 종가(${usd(d.techAnchor.soxx)}) 기준 3배 근사값입니다.</p>`, "https://www.tradingview.com/symbols/NASDAQ-SOXX/", "TradingView에서 SOXX 차트 보기 ↗");
   }
   if (cat === "semi") {
     const x = d.semis[i];
