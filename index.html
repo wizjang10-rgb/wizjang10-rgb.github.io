@@ -600,6 +600,61 @@ body {
 .view--discount .empty { text-align: center; color: var(--muted); font-size: 12px; padding: 22px 0; }
 .view--discount footer { text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 14px; line-height: 1.7; }
 .view--discount .hidden { display: none !important; }
+/* ===== 🛒 마트 × 카드 할인 매트릭스 (2026-11-29 추가) ===== */
+.view--discount .mc-card { background: linear-gradient(160deg, #141b29 0%, #111722 100%); border: 1px solid #2c3550; border-radius: 14px; padding: 12px 12px 11px; margin-bottom: 11px; }
+.view--discount .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.view--discount .mc-head .mc-h { font-size: 12.5px; font-weight: 900; letter-spacing: -0.2px; white-space: nowrap; }
+.view--discount .mc-head .mc-hint { font-size: 9.5px; color: #6f8099; white-space: nowrap; }
+.view--discount .mc-sum { display: flex; gap: 5px; margin: 7px 0 8px; overflow-x: auto; scrollbar-width: none; }
+.view--discount .mc-sum::-webkit-scrollbar { display: none; }
+.view--discount .mc-pill { flex: 0 0 auto; font-size: 9.5px; font-weight: 800; color: #cbd6ea; background: rgba(124,92,255,0.13); border: 1px solid rgba(124,92,255,0.32); border-radius: 999px; padding: 3px 7px; white-space: nowrap; }
+.view--discount .mc-row { padding: 8px 0 9px; border-top: 1px solid rgba(255,255,255,0.06); }
+.view--discount .mc-row:first-of-type { border-top: none; padding-top: 2px; }
+.view--discount .mc-row-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.view--discount .mc-mart { font-size: 12px; font-weight: 900; white-space: nowrap; }
+.view--discount .mc-loc { flex: 1; min-width: 0; font-size: 9.5px; color: var(--muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--discount .mc-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.view--discount .mc-chip { position: relative; min-width: 0; text-align: left; font-family: inherit; color: inherit; background: #1a2233; border: 1px solid var(--border); border-radius: 9px; padding: 6px 6px 7px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.view--discount .mc-chip:active { background: #22304a; }
+.view--discount .mc-chip .mc-cn { display: block; font-size: 9.5px; font-weight: 800; color: #cfc4ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--discount .mc-chip .mc-bd { display: inline-block; margin-top: 3px; font-size: 9px; font-weight: 900; border-radius: 5px; padding: 1px 4px; white-space: nowrap; background: rgba(139,155,180,0.14); color: var(--muted); }
+.view--discount .mc-chip .mc-vl { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 800; color: #dbe5f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--discount .mc-chip.lv-hot { border-color: rgba(255,107,92,0.55); background: linear-gradient(160deg, rgba(255,107,92,0.16), rgba(26,34,51,0.7)); }
+.view--discount .mc-chip.lv-hot .mc-bd { background: rgba(255,107,92,0.22); color: #ffb0a8; }
+.view--discount .mc-chip.lv-good { border-color: rgba(74,222,128,0.4); background: rgba(74,222,128,0.07); }
+.view--discount .mc-chip.lv-good .mc-bd { background: rgba(74,222,128,0.18); color: #9ff0b9; }
+.view--discount .mc-chip.lv-mid { border-color: rgba(255,176,32,0.4); background: rgba(255,176,32,0.06); }
+.view--discount .mc-chip.lv-mid .mc-bd { background: rgba(255,176,32,0.18); color: #ffc554; }
+.view--discount .mc-chip.lv-none { opacity: 0.74; }
+.view--discount .mc-chip.lv-none .mc-bd { background: rgba(77,148,255,0.16); color: #8fc0ff; }
+.view--discount .mc-chip.lv-blocked { border-style: dashed; opacity: 0.8; }
+.view--discount .mc-chip.lv-blocked .mc-bd { background: rgba(139,155,180,0.2); color: #b9c6da; }
+.view--discount .mc-note { margin-top: 9px; font-size: 10px; color: #7c8ca6; line-height: 1.5; }
+/* 상세 모달 (할인정보 화면 전용) */
+.view--discount .mc-modal { position: fixed; inset: 0; z-index: 320; background: rgba(4,7,12,0.74); display: none; align-items: flex-end; justify-content: center; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.view--discount .mc-modal.open { display: flex; }
+.view--discount .mc-sheet { width: 100%; max-width: 700px; max-height: 86vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-bottom: none; border-radius: 18px 18px 0 0; padding: 14px 15px 22px; animation: mc-sheet-up 0.2s ease-out; }
+@keyframes mc-sheet-up { from { transform: translateY(22px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+.view--discount .mc-sheet { animation: none; }
+}
+.view--discount .mc-sheet-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 3px; }
+.view--discount .mc-sheet-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 900; letter-spacing: -0.3px; }
+.view--discount .mc-sheet-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.view--discount .mc-x { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--card-2); border: 1px solid var(--border); color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer; }
+.view--discount .mc-tone { display: inline-block; margin: 7px 0 1px; font-size: 10px; font-weight: 900; border-radius: 6px; padding: 3px 7px; background: rgba(124,92,255,0.18); color: #d9d0ff; }
+.view--discount .mc-sec { margin-top: 11px; }
+.view--discount .mc-sec h4 { font-size: 10.5px; font-weight: 900; color: var(--violet); letter-spacing: 0.2px; margin-bottom: 4px; }
+.view--discount .mc-sec p { font-size: 11.5px; color: #d4ddec; line-height: 1.55; }
+.view--discount .mc-sec ul { list-style: none; }
+.view--discount .mc-sec li { position: relative; font-size: 11.5px; color: #d4ddec; line-height: 1.55; padding: 4px 0 4px 11px; border-bottom: 1px dashed rgba(255,255,255,0.06); }
+.view--discount .mc-sec li:last-child { border-bottom: none; }
+.view--discount .mc-sec li::before { content: "·"; position: absolute; left: 0; color: var(--violet); font-weight: 900; }
+.view--discount .mc-warn { font-size: 11px; color: #ffc554; line-height: 1.5; background: rgba(255,176,32,0.08); border: 1px solid rgba(255,176,32,0.25); border-radius: 9px; padding: 8px 9px; margin-top: 9px; }
+.view--discount .mc-links { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.view--discount .mc-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 10px 12px; border-radius: 10px; background: rgba(124,92,255,0.14); border: 1px solid rgba(124,92,255,0.46); color: #d9d0ff; font-size: 11.5px; font-weight: 800; text-decoration: none; }
+.view--discount .mc-link span { color: #9e8ff0; font-size: 13px; }
+.view--discount .mc-link:active { background: rgba(124,92,255,0.28); }
 </style>
 <!-- pwa:head:start -->
 <link rel="manifest" href="manifest.json">
@@ -906,6 +961,47 @@ body {
   <div class="mycarrier">LG U+ 기준</div>
 </header>
 
+<div class="mc-card" id="mcBlock">
+  <div class="mc-head">
+    <span class="mc-h">🛒 마트 × 카드 할인</span>
+    <span class="mc-hint">눌러서 조건·원문 ▾</span>
+  </div>
+  <div class="mc-sum">
+    <span class="mc-pill">2026-11-29 기준</span>
+    <span class="mc-pill">확인 혜택 8건</span>
+    <span class="mc-pill">코스트코 0건</span>
+  </div>
+
+  <div class="mc-row">
+    <div class="mc-row-head"><span class="mc-mart">이마트 트레이더스</span><span class="mc-loc">울산 없음 · 양산점</span></div>
+    <div class="mc-cells">
+      <button type="button" class="mc-chip lv-hot" data-mc="t-samsung"><span class="mc-cn">삼성</span><span class="mc-bd">최대 13만↓</span><span class="mc-vl">행사상품</span></button>
+      <button type="button" class="mc-chip lv-mid" data-mc="t-hana"><span class="mc-cn">하나</span><span class="mc-bd">2~10%</span><span class="mc-vl">청구할인</span></button>
+      <button type="button" class="mc-chip lv-mid" data-mc="t-shinhan"><span class="mc-cn">신한</span><span class="mc-bd">15%</span><span class="mc-vl">월 5만</span></button>
+    </div>
+  </div>
+
+  <div class="mc-row">
+    <div class="mc-row-head"><span class="mc-mart">농협 하나로마트</span><span class="mc-loc">농소농협 신천점</span></div>
+    <div class="mc-cells">
+      <button type="button" class="mc-chip lv-hot" data-mc="h-samsung"><span class="mc-cn">삼성</span><span class="mc-bd">4천원↓</span><span class="mc-vl">전단 행사</span></button>
+      <button type="button" class="mc-chip lv-good" data-mc="h-hana"><span class="mc-cn">하나</span><span class="mc-bd">10%</span><span class="mc-vl">월 1.5만</span></button>
+      <button type="button" class="mc-chip lv-none" data-mc="h-shinhan"><span class="mc-cn">신한</span><span class="mc-bd">없음</span><span class="mc-vl">확인 안 됨</span></button>
+    </div>
+  </div>
+
+  <div class="mc-row">
+    <div class="mc-row-head"><span class="mc-mart">코스트코</span><span class="mc-loc">울산점 · 진장동</span></div>
+    <div class="mc-cells">
+      <button type="button" class="mc-chip lv-blocked" data-mc="c-samsung"><span class="mc-cn">삼성</span><span class="mc-bd">불가</span><span class="mc-vl">현대만</span></button>
+      <button type="button" class="mc-chip lv-blocked" data-mc="c-hana"><span class="mc-cn">하나</span><span class="mc-bd">불가</span><span class="mc-vl">현대만</span></button>
+      <button type="button" class="mc-chip lv-blocked" data-mc="c-shinhan"><span class="mc-cn">신한</span><span class="mc-bd">불가</span><span class="mc-vl">현대만</span></button>
+    </div>
+  </div>
+
+  <div class="mc-note">전단 행사는 삼성, 하나로마트 상시 10%는 하나로마트 하나카드, 코스트코는 3종 모두 결제 불가 — 항목을 누르면 기간·한도·원문이 열립니다.</div>
+</div>
+
 <div class="search-wrap">
   <input class="search" id="q" type="text" inputmode="search" placeholder="브랜드·품목·혜택 검색 (예: 감귤, 1+1, 파리바게뜨)" oninput="onSearch()">
   <button class="search-clear" id="qClear" onclick="clearSearch()">✕</button>
@@ -916,11 +1012,25 @@ body {
 <div id="view"></div>
 
 <footer>
-  기준일 2026-11-26 확인 · 점포/재고별 조기 종료 가능<br>
+  기준일 2026-11-29 확인 · 점포/재고별 조기 종료 가능<br>
   금액·조건은 결제 전 공식 앱·매장 안내에서 재확인<br>
   항목을 탭하면 <b>세부 할인 품목</b>과 <b>전단·행사 페이지 링크</b>가 펼쳐집니다<br>
   <span style="opacity:0.75">출처: 각 브랜드 공식 홈페이지·이벤트 페이지, 코스트코 코리아, 농협하나로마트 공식채널, 탑마트 11월4주 전단(마트맵 게시본), LG U+ 혜택 모아보기, T world, KT 멤버십</span>
 </footer>
+
+<!-- 🛒 마트 × 카드 상세 모달 -->
+<div class="mc-modal" id="mcModal" role="dialog" aria-modal="true" aria-labelledby="mcTitle">
+  <div class="mc-sheet">
+    <div class="mc-sheet-head">
+      <div>
+        <div class="mc-sheet-title" id="mcTitle">상세</div>
+        <div class="mc-sheet-sub" id="mcSub"></div>
+      </div>
+      <button type="button" class="mc-x" id="mcClose" aria-label="닫기">✕</button>
+    </div>
+    <div id="mcBody"></div>
+  </div>
+</div>
   </div>
 </main>
 
@@ -2369,10 +2479,86 @@ function render() {
   }
 
   document.getElementById("view").innerHTML = html;
-  document.getElementById("subline").textContent = "기준일 2026-11-26 확인 · 진행 중 " + activeDeals().length + "건";
+  document.getElementById("subline").textContent = "2026-11-29 갱신 · 진행 중 " + activeDeals().length + "건 · 마트×카드 포함";
 }
 
 render();
+
+/* ===== 🛒 마트 × 카드 할인 매트릭스 (2026-11-29 추가) ===== */
+var MC = {
+  "t-samsung": {mart:"이마트 트레이더스", card:"삼성카드", tone:"가장 유리", title:"행사상품 삼성카드 결제 할인", sub:"상품별 1,000~130,000원 즉시할인 + LINK 5,000원",
+    secs:[["혜택",["전단 행사상품을 삼성카드로 결제하면 상품별 1,000~130,000원 즉시 할인 (16주년 감사제 11/23~11/29, 트레PICK·의류 등은 12/6까지)","삼성카드 LINK PLUS+ 11월: 트레이더스 15만원 이상 결제 시 5,000원 현장 할인 (11/1~11/30)","트레이더스 우수회원: 분기 50만/100만원 이상 결제 시 5% 할인쿠폰 1매/3매, 1매당 2만원 한도 (26.1.1~12.31)","트레이더스 최대 36개월 무이자할부 (26.10.1~12.31, 삼성 개인신용)","TR CASH 최대 700원 추가 적립 (TRADERS CLUB 회원, 주류 제외)"]],["기간",["전단 11/23~12/6 · LINK 11/1~11/30 · 우수회원·무이자 연중 상시"]],["조건",["행사상품에 한함 — 신세계포인트 적립 또는 삼성카드 결제 중 하나만 적용","타 할인과 중복 적용 불가","우수회원 쿠폰은 상품권 결제 금액을 실적에서 제외"]],["주의",["행사상품·가격은 점포마다 다르고 조기 품절될 수 있습니다. 울산에는 트레이더스가 없어 최근접 양산점(경남 양산시 평산로 16) 기준으로 확인했습니다."]]],
+    links:[["트레이더스 이번 주 전단","https://eapp.emart.com/tradersclub/flyerImgView.do"],["삼성카드 트레이더스 전용혜택","https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoTradersView001"],["삼성카드 이벤트 모아","https://www.samsungcard.com/home/benefit/event/PGHPPCCBenefitEventViewIndex001"]]},
+  "t-hana": {mart:"이마트 트레이더스", card:"하나카드", tone:"카드 상품 혜택", title:"카드 자체 청구할인 (이벤트 즉시할인 없음)", sub:"원더카드 2.0 2% · CLUB SK 10%",
+    secs:[["혜택",["하나 원더카드 2.0 HAPPY+: 이마트·트레이더스 2% 청구할인 — 전월 40만원 이상, 7개 영역 통합 월 5만원 한도","하나 CLUB SK: 이마트·트레이더스 10%(하나은행 결제계좌) / 5%(타행) — 전월 100만원 이상, 월 1만원 / 5천원 한도"]],["기간",["카드 상품 혜택 — 상시 (별도 행사 기간 없음)"]],["조건",["상품권 구매·마트 내 임대매장 결제는 제외","이마트 에브리데이·롯데슈퍼·홈플러스 익스프레스는 대상 아님","마트 현장 결제와 각 마트 홈페이지 결제 모두 가능"]],["주의",["11/29 기준 하나카드의 트레이더스 전용 이벤트는 확인되지 않았습니다. 하나카드 11월 대형마트 이벤트는 GS25·CU 20% 즉시할인뿐입니다."]]],
+    links:[["하나 원더카드 2.0 HAPPY+","https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=15859"],["하나 CLUB SK 카드","https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=1544"],["하나카드 이벤트","https://www.hanacard.co.kr/MKEVT1010M.web"]]},
+  "t-shinhan": {mart:"이마트 트레이더스", card:"신한카드", tone:"전용 카드 필요", title:"이마트 신한카드 15% 결제일 할인", sub:"전월 40만~100만 2만원 / 100만↑ 5만원 한도",
+    secs:[["혜택",["이마트 신한카드로 이마트·트레이더스 결제 시 이용금액의 15% 결제일 할인","월 통합 한도: 전월 40만~100만원 2만원, 100만원 이상 5만원 (이마트 계열 전체 합산)","11월 신규 발급 이벤트: 이마트 계열 오프라인 10만원 이상 이용 시 10만원 결제대금 차감 (11/1~11/30, 응모 필수)"]],["기간",["카드 혜택 상시 · 신규 10만원 이벤트는 11/30까지 (차감은 12/31 이후)"]],["조건",["전월 이용금액 40만원 이상이어야 할인 적용","마트 내 임대매장·상품권 구매·다른 온라인 사이트 결제는 제외","신규 이벤트는 최근 6개월 신한카드 이용 이력이 없는 고객 + 마케팅 선택동의 전체 필요"]],["주의",["일반 신한카드로는 트레이더스 할인이 없습니다. 이마트 신한카드 보유자에게만 해당하는 혜택입니다."]]],
+    links:[["이마트 신한카드 상품 안내","https://www.shinhancard.com/pconts/html/card/apply/credit/1236769_2207.html"],["신한카드 11월 이벤트","https://www.shinhancard.com/pconts/html/benefit/event/2014678_2239.html"]]},
+  "h-samsung": {mart:"농협 하나로마트", card:"삼성카드", tone:"전단 행사카드", title:"통합행사 행사카드 + LINK 4,000원", sub:"11/26~12/9 명품김장 2탄 · 8만원↑ 4,000원",
+    secs:[["혜택",["하나로마트 통합행사 '명품김장 2탄' 행사카드에 삼성카드 포함 (NH농협·삼성·롯데·전북·카카오페이·네이버페이·토스페이·페이코)","전단 행사상품 카드할인 1,000~5,000원 (예: 사과·감귤 정상가 11,980 → 9,980원 등, 품목별)","삼성카드 LINK: 8만원 이상 결제 시 4,000원 즉시할인 (11/1~11/30, 1인 1회)"]],["기간",["통합행사 11/26~12/9 (14일) · LINK 이벤트 11/1~11/30"]],["조건",["행사 기간·품목·가격할인은 매장별로 다름 — 하나로마트 앱에서 매장 전단 확인","LINK는 행사대상 62개점 한정, 쿠폰 제시·바코드 스캔 필요, 다른 쿠폰과 중복 불가","LINK 제외: 양곡·주류·담배·종량제봉투·상품권·서비스상품·임대매장"]],["주의",["62개점 목록에 '울산점'은 있지만 농소농협 하나로마트 신천점(매곡로 7)은 목록에 없습니다. 집 앞 매장에서는 LINK 4,000원이 적용되지 않고 전단 행사 할인만 받을 수 있습니다."]]],
+    links:[["하나로마트 11/26~12/9 통합행사 전단","https://martjob.tistory.com/entry/%EB%86%8D%ED%98%91%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8-%ED%86%B5%ED%95%A9%ED%96%89%EC%82%AC-%ED%96%89%EC%82%AC-%EA%B8%B0%EA%B0%84-11-26%EB%AA%A9-12-09%EC%88%98-14%EC%9D%BC%EA%B0%84"],["삼성카드 LINK 안내","https://www.samsungcard.com/home/benefit/link/PGHPPCCBenefitLinkViewIndex001"],["하나로마트 공식","https://www.nhhanaro.co.kr/"]]},
+  "h-hana": {mart:"농협 하나로마트", card:"하나카드", tone:"상시 10%", title:"하나로마트 하나카드 10% 청구할인", sub:"전월 30/60/100만 → 월 7천/1만/1.5만",
+    secs:[["혜택",["하나로마트·하나로클럽 이용금액 10% 청구할인","전월 실적 30만~60만원 7,000원 / 60만~100만원 10,000원 / 100만원 이상 15,000원 (월 한도)","파리바게뜨·파리크라상 5%(월 5천), 스타벅스·커피빈 4,000원(월 1회)"]],["기간",["카드 상품 혜택 — 상시"]],["조건",["전월 실적 30만원 이상 필요 (구간별 한도 차등)","전자제품·문화센터·구매사업장·도매형 매장 제외","오프라인 매장 결제만 — 온라인 매장 결제 제외"]],["주의",["통합행사(11/26~12/9) 행사카드에는 하나카드가 없습니다. 전단 행사 할인은 못 받고 이 제휴카드 청구할인만 받는 구조입니다."]]],
+    links:[["하나로마트 하나카드","https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=7867"],["하나카드 이벤트","https://www.hanacard.co.kr/MKEVT1010M.web"]]},
+  "h-shinhan": {mart:"농협 하나로마트", card:"신한카드", tone:"혜택 없음", title:"확인된 하나로마트 혜택 없음", sub:"통합행사 행사카드 아님 · 제휴 쿠폰 종료",
+    secs:[["확인 결과",["11/26~12/9 통합행사 행사카드(NH농협·삼성·롯데·전북·카카오페이·네이버페이·토스페이·페이코)에 신한카드 없음","신한카드 Biz Plan 하나로마트 1만원 할인쿠폰은 2025-12-31 종료","11/29 기준 하나로마트 대상 신한카드 이벤트는 확인되지 않음"]],["참고",["매장 자체 전단·상품권 행사는 카드사와 무관하게 있을 수 있으니 매장 게시물을 확인하세요."]]],
+    links:[["신한카드 Biz Plan 하나로마트(종료)","https://www.shinhancard.com/pconts/html/benefit/event/1231080_2239.html"],["신한카드 이벤트","https://www.shinhancard.com/pconts/html/benefit/event/"]]},
+  "c-samsung": {mart:"코스트코", card:"삼성카드", tone:"결제 불가", title:"코스트코에서 삼성카드 결제 불가", sub:"매장·온라인몰 모두 현대카드 전용",
+    secs:[["확인된 사실",["매장: 현금·자기앞수표·코스트코 리워드 현대카드 및 모든 현대카드·해외 발급 비자만 사용 가능 (타 신용카드 불가)","온라인몰: 신용카드는 현대카드만, 그 외 실시간 계좌이체·삼성페이·페이코","간편결제도 등록된 결제카드가 현대카드여야 정상 승인","상품권: 매장에서 회원이 현금으로만 구매, 온라인몰 사용 불가, 초과금액은 현금·현대카드만"]],["기간",["2019-05-24부터 유지 중인 상시 정책"]],["주의",["삼성카드로 코스트코 상품을 결제할 수 있는 공식 경로는 없습니다. 상품권을 사서 쓰는 방법도 상품권 구매가 현금만 가능해 카드 혜택으로 이어지지 않습니다."]]],
+    links:[["코스트코 매장 FAQ","https://www.costco.co.kr/faq/store"],["코스트코 제휴카드 변경 FAQ","https://www.costco.co.kr/faq/creditCardConversion"],["코스트코 주문·결제 FAQ","https://www.costco.co.kr/faq/order"]]},
+  "c-hana": {mart:"코스트코", card:"하나카드", tone:"결제 불가", title:"코스트코에서 하나카드 결제 불가", sub:"매장·온라인몰 모두 현대카드 전용",
+    secs:[["확인된 사실",["코스트코 코리아 매장과 온라인몰의 국내 신용카드는 현대카드만 승인됩니다","현금·자기앞수표는 매장에서 사용 가능","온라인몰은 현대카드·실시간 계좌이체·삼성페이·페이코 (등록 카드가 현대카드여야 함)"]],["기간",["상시 정책 (2019-05-24부터)"]],["주의",["하나카드로 코스트코 결제를 우회할 수 있는 공식 수단은 확인되지 않았습니다."]]],
+    links:[["코스트코 매장 FAQ","https://www.costco.co.kr/faq/store"],["코스트코 기프트카드 FAQ","https://www.costco.co.kr/faq/Giftcard"]]},
+  "c-shinhan": {mart:"코스트코", card:"신한카드", tone:"결제 불가", title:"코스트코에서 신한카드 결제 불가", sub:"매장·온라인몰 모두 현대카드 전용",
+    secs:[["확인된 사실",["코스트코 코리아 매장과 온라인몰의 국내 신용카드는 현대카드만 승인됩니다","타 카드사 이벤트도 코스트코 대상으로는 확인되지 않음 (현대카드 리워드·캐시백만 운영)","코스트코 리워드 포인트·바우처는 현대카드 결제분에만 적립"]],["기간",["상시 정책"]],["주의",["신한카드로 코스트코 결제를 우회할 수 있는 공식 수단은 확인되지 않았습니다. 코스트코 방문 시 현금 또는 현대카드를 준비해야 합니다."]]],
+    links:[["코스트코 매장 FAQ","https://www.costco.co.kr/faq/store"],["현대카드 코스트코 안내","https://www.hyundaicard.com/costco/m/html/M_costcopro.html"]]}
+};
+
+(function () {
+  var modal = document.getElementById("mcModal");
+  if (!modal) return;
+  var elTitle = document.getElementById("mcTitle");
+  var elSub = document.getElementById("mcSub");
+  var elBody = document.getElementById("mcBody");
+  var elClose = document.getElementById("mcClose");
+  function mcEsc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; });
+  }
+  function mcOpen(id) {
+    var d = MC[id];
+    if (!d) return;
+    elTitle.textContent = d.mart + " × " + d.card;
+    elSub.textContent = d.sub;
+    var html = '<div class="mc-tone">' + mcEsc(d.tone) + "</div>";
+    html += '<div class="mc-sec"><h4>핵심</h4><p><b>' + mcEsc(d.title) + "</b></p></div>";
+    d.secs.forEach(function (sec) {
+      html += '<div class="mc-sec"><h4>' + mcEsc(sec[0]) + "</h4>";
+      if (sec[1].length === 1) html += "<p>" + mcEsc(sec[1][0]) + "</p>";
+      else html += "<ul>" + sec[1].map(function (x) { return "<li>" + mcEsc(x) + "</li>"; }).join("") + "</ul>";
+      html += "</div>";
+    });
+    if (d.tone === "결제 불가") html += '<div class="mc-warn">코스트코는 현대카드 전용입니다. 이 카드로는 매장에서 결제되지 않습니다.</div>';
+    html += '<div class="mc-links">' + d.links.map(function (l) {
+      return '<a class="mc-link" href="' + mcEsc(l[1]) + '" target="_blank" rel="noopener">' + mcEsc(l[0]) + "<span>↗</span></a>";
+    }).join("") + "</div>";
+    elBody.innerHTML = html;
+    modal.classList.add("open");
+    var sh = modal.querySelector(".mc-sheet");
+    if (sh) sh.scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function mcClose() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".mc-chip"), function (b) {
+    b.addEventListener("click", function () { mcOpen(b.getAttribute("data-mc")); });
+  });
+  elClose.addEventListener("click", mcClose);
+  modal.addEventListener("click", function (e) { if (e.target === modal) mcClose(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") mcClose(); });
+})();
 
 /* 인라인 onclick/oninput 핸들러용 노출 (원본 이름 유지) */
 window.setTab = setTab;
