@@ -2479,7 +2479,9 @@ function render() {
   }
 
   document.getElementById("view").innerHTML = html;
-  document.getElementById("subline").textContent = "2026-11-29 갱신 · 진행 중 " + activeDeals().length + "건 · 마트×카드 포함";
+  var _now = new Date();
+  var _ymd = _now.getFullYear() + "-" + ("0" + (_now.getMonth() + 1)).slice(-2) + "-" + ("0" + _now.getDate()).slice(-2);
+  document.getElementById("subline").textContent = _ymd + " 갱신 · 진행 중 " + activeDeals().length + "건 · 마트×카드 포함";
 }
 
 render();
