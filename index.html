@@ -929,18 +929,19 @@ body {
 
 <section data-sec="all liquidity">
   <div class="card">
-    <div class="card-title"><span>💧 유동성 · 신용위험 · 프로 핵심 지표</span><span class="pill pill-warn" id="liqBadge">하이일드 99.6% 경계</span></div>
+    <div class="card-title"><span>💧 유동성·신용위험·핵심 지표</span><span class="pill pill-warn" id="liqBadge">하이일드 3.77% · 신용 경계</span></div>
     <div class="grid-2" id="liqGrid"></div>
     <div class="mini-box" style="margin-top:8px;" id="aiCdsBox"></div>
     <div class="mini-box" style="margin-top:8px;">
       <div class="mini-name" style="margin-bottom:6px;font-weight:700;color:var(--text);">📘 프로 투자자 핵심 지표 쉬운 설명 &amp; 기준선</div>
       <ul class="note-list" style="font-size:12px;">
-        <li><strong>미국 M2 통화량 (돈의 총량):</strong> 시중에 풀린 돈의 크기. <strong>전년비(YoY) +4~6% 증가</strong>는 유동성 공급(주식 우호적), 마이너스 전환은 유동성 수축 신호입니다.</li>
-        <li><strong>연준 순유동성 (총자산 − RRP − TGA):</strong> 실제로 시장에 흘러나온 달러 유동성. 현재 역레포(RRP)가 3억 달러로 거의 바닥나 완충 여력이 줄어든 상태입니다.</li>
-        <li><strong class="up">하이일드 스프레드 (부도 위험 프리미엄):</strong> 정크본드 금리 − 국채 금리 차이. <strong>3.0% 이하</strong>면 안심, <strong>3.5~4.0% 이상 확대</strong>되면 자금 경색 경계 구간으로 봅니다.</li>
-        <li><strong>CDS 프리미엄 (부도 보험료):</strong> 수치가 오를수록 해당 국가·기업의 신용 위험이 커진다는 뜻입니다. (한국 20~30bp대는 안정권)</li>
-        <li><strong>10년 실질금리 (TIPS):</strong> 명목금리에서 기대인플레를 뺀 진짜 금리 부담. <strong>2.0% 이상 고착</strong> 시 나스닥·반도체 밸류에이션(PER)에 하방 압력을 줍니다.</li>
-        <li><strong>시장 폭 (S&amp;P500 동일가중 RSP):</strong> 소수 빅테크만 오르는지, 시장 전체 종목이 고르게 오르는지 확인하는 지표입니다.</li>
+        <li><strong>미국 M2 통화량 (돈의 총량):</strong> 시중에 풀린 돈의 크기. <strong>전년비(YoY) +4~6% 증가</strong>는 유동성 공급(주식 우호적), 마이너스 전환은 유동성 수축 신호입니다. (최신 10월 <strong>$23.53조</strong> · YoY <strong>+5.89%</strong>)</li>
+        <li><strong>연준 순유동성 (총자산 − RRP − TGA):</strong> 실제로 시장에 흘러나온 달러 유동성. <strong>WALCL $6.732조 − TGA $0.902조(11/25) − RRP $3.5억(11/27) = $5.830조</strong>. 역레포(RRP)가 3.5억 달러로 거의 바닥나 완충 여력이 줄어든 상태입니다.</li>
+        <li><strong class="up">하이일드 스프레드 (부도 위험 프리미엄):</strong> 정크본드 금리 − 국채 금리 차이. <strong>3.0% 이하</strong>면 안심, <strong>3.5~4.0% 이상 확대</strong>되면 자금 경색 경계 구간으로 봅니다. (최신 11/26 <strong>3.77%</strong> · 1개월 +63bp)</li>
+        <li><strong>CDS 프리미엄 (부도 보험료):</strong> 100bp = 1%로, 수치가 오를수록 해당 국가·기업의 신용 위험이 커진다는 뜻입니다. <strong>국가</strong>는 한국 20~30bp대(최신 11/26 <strong>22.57bp</strong>)·미국 <strong>34.90bp</strong>로 안정권. 반면 <strong>AI 자금조달 기업</strong>은 오라클 <strong>367bp</strong>(11/27, 사상 최고 371bp)·코어위브 <strong>1,314bp</strong>(11/25, 사상 최고 · 5년 부도확률 68%)로, 1,000bp 이상은 통상 '디스트레스드(부도 우려)' 구간입니다. 코어위브 회사채(2032년 만기) 금리도 11/27 <strong>15.84%</strong>(사상 최고 16.24% · 11/25)로 높은 수준입니다.</li>
+        <li><strong>10년 실질금리 (TIPS):</strong> 명목금리에서 기대인플레를 뺀 진짜 금리 부담. <strong>2.0% 이상 고착</strong> 시 나스닥·반도체 밸류에이션(PER)에 하방 압력을 줍니다. (11/25 <strong>2.73%</strong> = 명목 4.85% − 기대인플레 2.12%, FRED 같은 날짜 기준 · 상단 매크로 카드의 4.94%는 11/27 시장 종가)</li>
+        <li><strong>10년 기대인플레 (T10YIE):</strong> 시장이 보는 향후 10년 물가 상승률. 실질금리와 짝으로 봅니다. (최신 11/27 <strong>2.15%</strong> · 11/25 2.12% · 1개월 전 2.34%에서 −19bp)</li>
+        <li><strong>시장 폭 (S&amp;P500 동일가중 RSP):</strong> 소수 빅테크만 오르는지, 시장 전체 종목이 고르게 오르는지 확인하는 지표입니다. (11/27 <strong>218.38</strong> · 1개월 <strong>+0.4%</strong> vs SPY −5.7% → 빅테크 쏠림 완화)</li>
       </ul>
     </div>
   </div>
@@ -1481,16 +1482,20 @@ const SNAPSHOTS = [
       { name: "방산 (ITA)", val: "70.36", chg: "+2.31%", cls: "up", m1: "+1.6%", m1cls: "up" },
       { name: "혁신성장 (ARKK)", val: "69.50", chg: "+3.18%", cls: "up", m1: "-19.3%", m1cls: "down" }
     ],
-    liqBadge: "하이일드 3.77% (11/26) · 유동성 완만",
+    liqBadge: "하이일드 3.77% · 신용 경계",
     liq: [
-      { name: "미국 M2 통화량 (10월)", val: "$23.53조", sub: "MoM +0.51% · YoY +5.89%", cls: "up" },
-      { name: "연준 순유동성 (WALCL-RRP-TGA)", val: "$5.830조", sub: "WALCL 6.732조 · TGA 0.902조 · RRP $3.5억", cls: "down" },
-      { name: "미국 하이일드 스프레드 (11/26)", val: "3.77%", sub: "1개월 +63bp (10/28 3.14%) · 신용 경계", cls: "up" },
-      { name: "한국 / 미국 5년 CDS", val: "22.57 / 34.90bp", sub: "한국 11/26 · 미국 11/25 (둘 다 안정권)", cls: "down" },
-      { name: "10년 실질금리 (TIPS, 11/25)", val: "2.73%", sub: "명목 4.94% - 기대인플레 2.15%", cls: "up" },
-      { name: "10년 기대인플레 (11/27)", val: "2.15%", sub: "1개월 전 2.34% → -19bp", cls: "down" }
+      { name: "미국 M2 통화량 (10월)", val: "$23.53조", sub: "YoY +5.89% · 우호적", cls: "up" },
+      { name: "연준 순유동성", val: "$5.830조", sub: "RRP 3.5억 소진", cls: "down" },
+      { name: "미국 하이일드 OAS (11/26)", val: "3.77%", sub: "1개월 +63bp 확대", cls: "up" },
+      { name: "한국·미국 5년 CDS", val: "22.6 / 34.9bp", sub: "안정권 (11/26·11/25)", cls: "down" },
+      { name: "오라클 5년 CDS (11/27)", val: "367bp", sub: "사상 최고 371bp", cls: "up" },
+      { name: "코어위브 5년 CDS (11/25)", val: "1,314bp", sub: "사상 최고 · 부도 68%", cls: "up" },
+      { name: "코어위브 회사채 '32 (11/27)", val: "15.84%", sub: "최고 16.24% (11/25)", cls: "up" },
+      { name: "10년 실질금리 (11/25)", val: "2.73%", sub: "명목 4.85 − 물가 2.12", cls: "up" },
+      { name: "10년 기대인플레 (11/27)", val: "2.15%", sub: "11/25 2.12 · 1M −19bp", cls: "down" },
+      { name: "시장 폭 RSP (동일가중)", val: "218.38", sub: "1M SPY보다 +6.1%p", cls: "up" }
     ],
-    aiCds: "<strong>⚠️ 신용 지표는 아직 경계:</strong> 하이일드 OAS가 11/20 <strong>3.76%</strong>까지 튄 뒤 3.77%로 높은 수준 유지(AI 설비투자 자금조달 부담). 국가 CDS는 한국 22.57bp·미국 34.90bp로 안정. 주가는 반등했지만 <strong>회사채 시장은 아직 안심하지 않은 상태</strong>.",
+    aiCds: "<strong>⚠️ 신용 지표는 아직 경계:</strong> 하이일드 OAS <strong>3.77%</strong>(11/26)로 1개월 +63bp 확대. 국가 CDS는 한국 <strong>22.57bp</strong>·미국 <strong>34.90bp</strong>로 안정권이지만, AI 자금줄줄기인 <strong>오라클 5년 CDS 367bp</strong>(사상 최고 371bp) · <strong>코어위브 5년 CDS 1,314bp</strong>(5년 부도확률 68%)가 사상 최고 수준입니다. 주가는 반등했지만 <strong>회사채·CDS 시장은 아직 안심하지 않은 상태</strong>.",
     techBadge: "반등 1일차 · 20일선 6% 아래",
     techTop: [
       { title: "단기·중기 이평선 (이격)", body: "5일선 <strong>$130.86</strong> <span class='up'>(+2.5%)</span><br>20일선 <strong>$142.59</strong> <span class='down'>(-6.0%)</span><br>50일선 <strong>$165.28</strong> <span class='down'>(-18.9%)</span><br>200일선 <strong>$161.27</strong> <span class='down'>(-16.9%)</span>" },
@@ -1604,16 +1609,18 @@ const SNAPSHOTS = [
       { name: "방산 (ITA)", val: "68.77", chg: "+0.95%", cls: "up", m1: "-0.4%", m1cls: "down" },
       { name: "혁신성장 (ARKK)", val: "67.36", chg: "-0.15%", cls: "down", m1: "-17.7%", m1cls: "down" }
     ],
-    liqBadge: "하이일드 99.6% 경계 · M2 가속",
+    liqBadge: "하이일드 3.72% · AI CDS 최고",
     liq: [
       { name: "미국 M2 통화량 (10월)", val: "$23.53조", sub: "전년비 +5.89% (가속 ↑)", cls: "up" },
-      { name: "연준 순유동성 (WALCL-RRP-TGA)", val: "$5.825조", sub: "전년비 +3.56% (RRP $3억 소진)", cls: "up" },
-      { name: "미국 하이일드 스프레드 (11/24)", val: "3.72%", sub: "3개월 +102bp · 1년 상위 99.6%", cls: "up" },
-      { name: "한국 / 미국 5년 CDS", val: "22.55 / 35.28bp", sub: "한국 11/24 (-12.7% 안정) · 미 11/23", cls: "down" },
-      { name: "10년 실질금리 (TIPS, 11/24)", val: "2.79%", sub: "1년 전 +102bp (성장주 부담)", cls: "up" },
+      { name: "연준 순유동성", val: "$5.825조", sub: "전년비 +3.56% (RRP $3억 소진)", cls: "up" },
+      { name: "미국 하이일드 스프레드 (11/24)", val: "3.72%", sub: "3개월 +102bp · 신용 경계", cls: "up" },
+      { name: "한국 / 미국 5년 CDS", val: "22.55 / 35.28bp", sub: "한국 11/24 · 미 11/23 (안정권)", cls: "down" },
+      { name: "오라클 5년 CDS (11/25)", val: "356~371bp", sub: "사상 최고 경신", cls: "up" },
+      { name: "코어위브 5년 CDS (11/25)", val: "1,314bp", sub: "사상 최고 · 부도 68%", cls: "up" },
+      { name: "10년 실질금리 (TIPS, 11/24)", val: "2.79%", sub: "명목 4.91 − 물가 2.12", cls: "up" },
       { name: "10년 기대인플레 / RSP(동일가중)", val: "2.12% / +0.83%", sub: "기대인플레 -22bp · RSP 1개월 SPY +5.7%p↑", cls: "down" }
     ],
-    aiCds: "<strong>🚨 11/25 AI 인프라 신용 경계 (로이터·S&amp;P):</strong> 코어위브 5년 CDS <strong>1,314bp</strong>(사상 최고) · 오라클 <strong>356bp</strong>(사상 최고) · 소프트뱅크 <strong>501bp</strong>. AI 설비투자 자금 조달 부담이 하이일드 스프레드 확대(3.72%)와 나스닥 변동성의 배경으로 지목됨.",
+    aiCds: "<strong>🚨 11/25 AI 인프라 신용 경계 (로이터·S&amp;P):</strong> 코어위브 5년 CDS <strong>1,314bp</strong>(사상 최고) · 오라클 <strong>356bp</strong>(장중) → 종가 <strong>371bp</strong>(사상 최고) · 소프트뱅크 <strong>501bp</strong>. AI 설비투자 자금 조달 부담이 하이일드 스프레드 확대(3.72%)와 나스닥 변동성의 배경으로 지목됨.",
     techBadge: "역배열 · RSI 상승다이버전스",
     techTop: [
       { title: "단기·중기 이평선 (이격)", body: "5일선 <strong>$131.63</strong> <span class='down'>(-2.8%)</span><br>20일선 <strong>$144.45</strong> <span class='down'>(-11.4%)</span><br>50일선 <strong>$166.06</strong> <span class='down'>(-22.9%)</span><br>200일선 <strong>$161.20</strong> <span class='down'>(-20.6%)</span>" },
@@ -2228,15 +2235,22 @@ function openItemDetail(cat, i) {
   }
   if (cat === "liq") {
     const x = d.liq[i];
+    // 이름 기준 매칭 — 스냅샷마다 카드 수·순서가 달라도 설명이 어긋나지 않게 한다.
+    // 구체적 수치는 모달 위쪽의 '수치 / 변동·상태'(=카드 값)가 담당하고, 여기서는 정의·기준선·출처만 적는다.
     const guides = [
-      { desc: "시중에 풀린 총 통화량입니다. 전년 대비 +4~6% 확장은 장기적으로 주식시장 유동성에 우호적입니다.", url: "https://fred.stlouisfed.org/series/M2SL" },
-      { desc: "연준 총자산에서 역레포(RRP)와 재무부 계좌(TGA)를 뺀 실제 시장 유동성입니다. RRP가 $3억 수준으로 바닥나 향후 유동성 완충 여력이 줄어든 상태입니다.", url: "https://fred.stlouisfed.org/series/WALCL" },
-      { desc: "<strong>핵심 경계 지표:</strong> 투기등급 회사채와 국채의 금리 차이입니다. 3.0% 이하 안심, 3.5~4.0% 이상은 신용 경색 경계 구간(현재 3.72%)입니다.", url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2" },
-      { desc: "국가 부도 위험 보험료입니다. 한국 20~30bp대는 매우 안정적인 수준입니다.", url: "https://www.investing.com/rates-bonds/south-korea-cds-5-years-usd" },
-      { desc: "명목금리(4.91%)에서 기대인플레(2.12%)를 뺀 실질 금리 부담(2.79%)입니다. 2.0% 이상 고착 시 기술주 밸류에이션 압박 요인입니다.", url: "https://fred.stlouisfed.org/series/DFII10" },
-      { desc: "기대인플레(T10YIE)는 안정적이나, 동일가중 지수(RSP)가 시총가중(SPY)보다 강해 소수 빅테크 외 종목으로 온기가 퍼지는 중입니다.", url: "https://fred.stlouisfed.org/series/T10YIE" }
-    ][i] || { desc: "유동성·신용 지표입니다.", url: "https://fred.stlouisfed.org/" };
-    return openDetail("유동성 · 신용", x.name, [{ l: "수치", v: x.val }, { l: "변동 · 상태", v: x.sub }], `<p>${guides.desc}</p>`, guides.url, "FRED / Investing 공식 데이터 보기 ↗");
+      { key: "오라클", desc: "<strong>오라클(Oracle) 5년 CDS = 부도 보험료:</strong> AI 데이터센터 투자를 위해 부채를 크게 늘린 오라클의 신용 위험을 시장이 얼마로 보는지 보여줍니다. 100bp = 1%로, 367bp면 오라클 채권 100달러를 보험하는 데 연 3.67달러가 드는 수준입니다. 1년 전 80bp 아래에서 네 배 넘게 뛰었습니다. (집계기관별 차이: S&amp;P 11/25 356bp · ICE 11/25 종가 371bp · 11/27 종가 367bp)", url: "https://www.investing.com/news/stock-market-news/ai-credit-default-swap-spreads-widen-on-unease-over-cash-flow-5049729", label: "로이터 AI CDS 기사 보기 ↗" },
+      { key: "코어위브 5년 CDS", desc: "<strong>코어위브(CoreWeave) 5년 CDS:</strong> 엔버디아 GPU를 빌려주는 네오클라우드로 부채가 약 356억 달러에 이릅니다. 1,000bp 이상은 통상 '디스트레스드(부도 우려)' 구간이며, S&amp;P 계산으로 5년 내 부도 확률 68%로 보도됐습니다. DTCC 공개거래 환산치도 11/24 1,319.9bp로 같은 수준입니다.", url: "https://stockanalysis.com/news/ai-debt-insurance-costs-hit-records/", label: "S&amp;P·로이터 CDS 표 보기 ↗" },
+      { key: "코어위브 회사채", desc: "<strong>코어위브 회사채(2032년 만기) 금리:</strong> CDS와 짝을 이루는 회사채 시장의 부도 위험 가늠치입니다. CDS 호가가 공개되지 않은 날에도 회사채 금리로 위험도를 볼 수 있습니다. 같은 주간 코어위브 주가는 반등했지만 채권 금리는 오히려 올랐습니다.", url: "http://creditbubblebulletin.blogspot.com/", label: "Credit Bubble Bulletin 원문 ↗" },
+      { key: "한국", desc: "<strong>국가 CDS는 안정권:</strong> 한국 5년 CDS(외평채, Investing.com KRGV5YUSAC)와 미국 5년 CDS입니다. 20~30bp대는 매우 안정적인 수준으로, 기업 CDS(오라클·코어위브)와 달리 국가 신용에는 이상 신호가 없습니다.", url: "https://kr.investing.com/rates-bonds/south-korea-cds-5-year-usd-historical-data", label: "한국 CDS 5년물 시세 보기 ↗" },
+      { key: "하이일드", desc: "<strong>핵심 경계 지표:</strong> 투기등급 회사채와 국채의 금리 차이입니다. <strong>3.0% 이하 안심, 3.5~4.0% 이상은 신용 경색 경계</strong> 구간입니다. FRED 일별 데이터(BAMLH0A0HYM2) 기준입니다.", url: "https://fred.stlouisfed.org/series/BAMLH0A0HYM2", label: "FRED 하이일드 OAS 보기 ↗" },
+      { key: "TIPS", desc: "<strong>계산 방법:</strong> 실질금리 = <strong>같은 날짜의</strong> 명목금리(DGS10) − 기대인플레(T10YIE). 세 수치를 같은 날짜로 맞춰야 계산이 맞습니다. 11/25 기준 4.85% − 2.12% = <strong>2.73%</strong>(FRED DFII10과 일치). 상단 매크로 카드의 10년물 4.94%는 11/27 시장 종가로, FRED에는 아직 반영되지 않은 값입니다. 2.0% 이상 고착 시 기술주 밸류에이션에 부담입니다.", url: "https://fred.stlouisfed.org/series/DFII10", label: "FRED 10년 실질금리 보기 ↗" },
+      { key: "기대인플레", desc: "<strong>10년 기대인플레(T10YIE):</strong> 시장이 보는 향후 10년 물가 상승률입니다. 실질금리는 명목금리에서 이 값을 뺀 것이므로 두 카드는 항상 짝으로 봅니다.", url: "https://fred.stlouisfed.org/series/T10YIE", label: "FRED 기대인플레 보기 ↗" },
+      { key: "RSP", desc: "<strong>시장 폭:</strong> S&amp;P500을 동일가중으로 담은 RSP가 시총가중(SPY)보다 강하면 소수 빅테크 밖으로 온기가 퍼진다는 뜻입니다. 1개월 수익률을 SPY와 비교해 보세요.", url: "https://finance.yahoo.com/quote/RSP/", label: "Yahoo RSP 시세 보기 ↗" },
+      { key: "M2", desc: "시중에 풀린 총 통화량입니다. 전년 대비 +4~6% 확장은 장기적으로 주식시장 유동성에 우호적입니다. FRED 월별(M2SL) 기준입니다.", url: "https://fred.stlouisfed.org/series/M2SL", label: "FRED M2 보기 ↗" },
+      { key: "순유동성", desc: "연준 총자산에서 역레포(RRP)와 재무부 계좌(TGA)를 뺀 실제 시장 유동성입니다. <strong>WALCL(11/25) − TGA(11/25) − RRP(11/27) = $5.830조</strong>. RRP가 3.5억 달러로 바닥나 완충 여력이 거의 없습니다.", url: "https://fred.stlouisfed.org/series/WALCL", label: "FRED 연준 총자산 보기 ↗" }
+    ];
+    const guide = guides.find(g => x.name.indexOf(g.key) >= 0) || { desc: "유동성·신용 지표입니다.", url: "https://fred.stlouisfed.org/", label: "FRED 공식 데이터 보기 ↗" };
+    return openDetail("유동성 · 신용", x.name, [{ l: "수치", v: x.val }, { l: "변동 · 상태", v: x.sub }], `<p>${guide.desc}</p>`, guide.url, guide.label);
   }
   if (cat === "tech") {
     const x = d.techLevels[i];
