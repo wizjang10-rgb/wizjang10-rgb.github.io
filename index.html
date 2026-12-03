@@ -339,15 +339,48 @@ body {
     font-weight: 600;
     cursor: pointer;
   }
+.view--market .j-list-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 14px; }
+.view--market .j-list-info { display: flex; align-items: baseline; gap: 6px; min-width: 0; overflow: hidden; font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.view--market .j-list-hint { font-size: 10.5px; font-weight: 500; color: #6f7f99; overflow: hidden; text-overflow: ellipsis; }
+.view--market .j-list-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.view--market .j-mini { padding: 4px 8px; font-size: 11px; line-height: 1.2; border-radius: 8px; white-space: nowrap; }
 .view--market .j-entry {
     background: var(--card-2);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 10px 12px;
     margin-top: 8px;
+    overflow: hidden;
+    transition: border-color .15s ease;
   }
-.view--market .j-entry-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; }
-.view--market .j-entry-body { font-size: 13px; white-space: pre-wrap; line-height: 1.5; }
+.view--market .j-entry.editing { border-color: var(--accent); }
+.view--market .j-entry-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    padding: 9px 11px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+.view--market .j-entry-head:active { background: rgba(255, 255, 255, 0.03); }
+.view--market .j-head-main { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.view--market .j-head-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.view--market .j-date { font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; }
+.view--market .j-tag { font-size: 10.5px; padding: 1px 6px; max-width: 44%; overflow: hidden; text-overflow: ellipsis; }
+.view--market .j-preview { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--market .j-caret { flex-shrink: 0; font-size: 12px; color: var(--muted); transition: transform .18s ease; }
+.view--market .j-entry.open .j-caret { transform: rotate(180deg); }
+.view--market .j-body { display: none; padding: 0 11px 10px; }
+.view--market .j-entry.open .j-body { display: block; animation: j-open .16s ease-out; border-top: 1px dashed rgba(255, 255, 255, 0.07); }
+@keyframes j-open { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+.view--market .j-snap { font-size: 11px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; word-break: keep-all; }
+.view--market .j-entry-body { font-size: 13px; white-space: pre-wrap; line-height: 1.55; word-break: break-word; padding-top: 8px; }
+.view--market .j-entry-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 9px; }
 .view--market .opt-toggle { display: flex; gap: 6px; margin-bottom: 10px; }
 .view--market .opt-tbtn {
     flex: 1; padding: 7px 6px; border-radius: 10px; border: 1px solid var(--border);
@@ -1162,6 +1195,13 @@ body {
           <button class="j-btn" id="jSaveBtn" style="flex:1;" onclick="saveJournal()">일기 저장하기</button>
           <button class="j-btn-sub hidden" id="jCancelBtn" onclick="cancelEdit()">수정 취소</button>
           <button class="j-btn-sub" onclick="copyJournals()">전체 복사</button>
+        </div>
+      </div>
+      <div class="j-list-bar hidden" id="jListBar">
+        <div class="j-list-info"><span id="jTotal">총 0건</span><span class="j-list-hint">최신순 · 누르면 펼쳐져요</span></div>
+        <div class="j-list-actions">
+          <button type="button" class="j-btn-sub j-mini" onclick="toggleAllJournals(true)">모두 펼치기</button>
+          <button type="button" class="j-btn-sub j-mini" onclick="toggleAllJournals(false)">모두 접기</button>
         </div>
       </div>
       <div id="journalList"></div>
@@ -2399,6 +2439,8 @@ function unlockJournal() {
 }
 function lockJournal() {
   jUnlocked = false;
+  editIdx = null;
+  jOpenIdx = new Set();
   cancelEdit();
   refreshLockUI();
 }
@@ -2409,47 +2451,110 @@ function changeJournalPw() {
   alert("비밀번호를 변경했어요.");
 }
 function getJournals() {
-  try { return JSON.parse(localStorage.getItem(J_KEY) || "[]"); } catch { return []; }
+  try {
+    const v = JSON.parse(localStorage.getItem(J_KEY) || "[]");
+    return Array.isArray(v) ? v.filter(x => x && typeof x === "object") : [];
+  } catch { return []; }
+}
+let jOpenIdx = new Set();
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function jPreview(text) {
+  const one = String(text || "").replace(/\s+/g, " ").trim();
+  if (!one) return "(내용 없음)";
+  return one.length > 46 ? one.slice(0, 46) + "…" : one;
+}
+function sortedJournals(list) {
+  return list.map((j, i) => ({ j, i })).sort((a, b) => {
+    const da = String(a.j.date || ""), db = String(b.j.date || "");
+    if (da !== db) return da < db ? 1 : -1;
+    return a.i - b.i;
+  });
 }
 function renderJournals() {
   const list = getJournals();
   document.getElementById("jCount").textContent = `${list.length}건`;
+  const totalEl = document.getElementById("jTotal");
+  if (totalEl) totalEl.textContent = `총 ${list.length}건`;
+  const bar = document.getElementById("jListBar");
+  if (bar) bar.classList.toggle("hidden", !list.length);
   const el = document.getElementById("journalList");
   if (!list.length) {
     el.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center;">아직 저장된 일기가 없어요.</div>`;
     return;
   }
-  el.innerHTML = list.map((j, i) => `
-    <div class="j-entry">
-      <div class="j-entry-head">
-        <div><strong>${j.date}</strong> <span class="pill pill-ok" style="margin-left:4px;">${j.tag}</span></div>
-        <div style="display:flex;gap:4px;">
-          <button class="j-btn-sub" style="padding:2px 8px;font-size:11px;" onclick="editJournal(${i})">수정</button>
-          <button class="j-btn-sub" style="padding:2px 8px;font-size:11px;" onclick="delJournal(${i})">삭제</button>
+  el.innerHTML = sortedJournals(list).map(({ j, i }) => {
+    const open = jOpenIdx.has(i);
+    const editing = editIdx === i;
+    return `
+    <div class="j-entry${open ? " open" : ""}${editing ? " editing" : ""}" data-idx="${i}">
+      <button type="button" class="j-entry-head" aria-expanded="${open ? "true" : "false"}" onclick="toggleJournal(${i})">
+        <span class="j-head-main">
+          <span class="j-head-top"><strong class="j-date">${escHtml(j.date || "날짜 없음")}</strong><span class="pill pill-ok j-tag">${escHtml(j.tag || "메모")}</span></span>
+          <span class="j-preview">${escHtml(jPreview(j.text))}</span>
+        </span>
+        <span class="j-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="j-body">
+        ${j.snap ? `<div class="j-snap">${escHtml(j.snap)}</div>` : ""}
+        <div class="j-entry-body">${escHtml(j.text)}</div>
+        <div class="j-entry-actions">
+          <button type="button" class="j-btn-sub j-mini" onclick="jAction(event,'edit',${i})">수정</button>
+          <button type="button" class="j-btn-sub j-mini" onclick="jAction(event,'del',${i})">삭제</button>
         </div>
       </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">${j.snap || ""}</div>
-      <div class="j-entry-body">${j.text.replace(/</g,"&lt;")}</div>
-    </div>
-  `).join("");
+    </div>`;
+  }).join("");
+}
+function toggleJournal(idx) {
+  const entry = document.querySelector(`.j-entry[data-idx="${idx}"]`);
+  if (!entry) return;
+  const willOpen = !entry.classList.contains("open");
+  entry.classList.toggle("open", willOpen);
+  const head = entry.querySelector(".j-entry-head");
+  if (head) head.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  if (willOpen) jOpenIdx.add(idx); else jOpenIdx.delete(idx);
+}
+function toggleAllJournals(open) {
+  const list = getJournals();
+  jOpenIdx = open ? new Set(list.map((j, i) => i)) : new Set();
+  renderJournals();
+}
+function jAction(ev, kind, idx) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (kind === "edit") editJournal(idx);
+  else if (kind === "del") delJournal(idx);
 }
 function editJournal(idx) {
   const j = getJournals()[idx];
   if (!j) return;
   editIdx = idx;
-  document.getElementById("jDate").value = j.date;
-  document.getElementById("jTag").value = j.tag;
+  jOpenIdx.add(idx);
+  document.getElementById("jDate").value = j.date || "";
+  const tagSel = document.getElementById("jTag");
+  if (!Array.prototype.some.call(tagSel.options, o => o.value === j.tag)) {
+    const opt = document.createElement("option");
+    opt.value = j.tag || "";
+    opt.textContent = j.tag || "메모";
+    tagSel.appendChild(opt);
+  }
+  tagSel.value = j.tag || "홀딩·관망";
   document.getElementById("jSnap").value = j.snap || "";
-  document.getElementById("jText").value = j.text;
+  document.getElementById("jText").value = j.text || "";
   document.getElementById("jSaveBtn").textContent = "수정 저장";
   document.getElementById("jCancelBtn").classList.remove("hidden");
-  document.getElementById("jText").focus();
+  renderJournals();
+  const ta = document.getElementById("jText");
+  ta.focus({ preventScroll: true });
+  ta.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 function cancelEdit() {
   editIdx = null;
   document.getElementById("jText").value = "";
   document.getElementById("jSaveBtn").textContent = "일기 저장하기";
   document.getElementById("jCancelBtn").classList.add("hidden");
+  document.querySelectorAll(".j-entry.editing").forEach(e => e.classList.remove("editing"));
 }
 function saveJournal() {
   const date = document.getElementById("jDate").value || new Date().toISOString().slice(0,10);
@@ -2458,20 +2563,28 @@ function saveJournal() {
   const text = document.getElementById("jText").value.trim();
   if (!text) return alert("일기 내용을 입력해 주세요.");
   const list = getJournals();
-  if (editIdx !== null && list[editIdx]) {
+  const wasEdit = editIdx !== null && !!list[editIdx];
+  if (wasEdit) {
     list[editIdx] = { date, tag, snap, text };
   } else {
     list.unshift({ date, tag, snap, text });
   }
   localStorage.setItem(J_KEY, JSON.stringify(list));
+  const savedIdx = wasEdit ? editIdx : 0;
   cancelEdit();
+  jOpenIdx.add(savedIdx);
   renderJournals();
+  const card = document.querySelector(`.j-entry[data-idx="${savedIdx}"]`);
+  if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function delJournal(idx) {
+  if (!confirm("이 일기를 삭제할까요? 되돌릴 수 없어요.")) return;
   if (editIdx === idx) cancelEdit();
+  else if (editIdx !== null && editIdx > idx) editIdx--;
   const list = getJournals();
   list.splice(idx, 1);
   localStorage.setItem(J_KEY, JSON.stringify(list));
+  jOpenIdx = new Set();
   renderJournals();
 }
 function copyJournals() {
