@@ -11,15 +11,26 @@ const CORE = [
   './apple-touch-icon.png'
 ];
 
+/* 설치 시 핵심 파일 미리 받아두기 (일시적 실패는 몇 번 다시 시도) */
+async function precache(url, cache, tries) {
+  const abs = new URL(url, self.registration.scope).href;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(new Request(abs, { cache: 'reload' }));
+      if (res && res.ok) {
+        await cache.put(abs, res.clone());
+        return true;
+      }
+    } catch (e) { /* 재시도 */ }
+    await new Promise((r) => setTimeout(r, 400 * (i + 1)));
+  }
+  return false;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await Promise.all(CORE.map(async (url) => {
-      try {
-        const res = await fetch(new Request(url, { cache: 'reload' }));
-        if (res && res.ok) await cache.put(url, res.clone());
-      } catch (e) { /* 개별 파일 실패는 무시하고 설치 계속 */ }
-    }));
+    await Promise.all(CORE.map((url) => precache(url, cache, 3)));
     await self.skipWaiting();
   })());
 });
@@ -44,23 +55,21 @@ self.addEventListener('fetch', (event) => {
   if (!url.pathname.startsWith('/exam/')) return;    // /exam/ 범위만 처리
 
   event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
     try {
       const fresh = await fetch(req);
-      if (fresh && fresh.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(req, fresh.clone());
-      }
+      if (fresh && fresh.ok) cache.put(req, fresh.clone()).catch(() => {});
       return fresh;
     } catch (e) {
-      const cache = await caches.open(CACHE_NAME);
-      const hit = await cache.match(req);
+      const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
       // 문서 요청(새로 열기)은 index.html로 대체
       if (req.mode === 'navigate') {
-        const shell = await cache.match('./index.html');
+        const shell = (await cache.match(new URL('./index.html', self.registration.scope).href))
+                   || (await cache.match(new URL('./', self.registration.scope).href));
         if (shell) return shell;
       }
-      return new Response('오프라인 상태입니다.', {
+      return new Response('오프라인 상태입니다. 네트워크에 연결한 뒤 다시 열어 주세요.', {
         status: 503,
         headers: { 'Content-Type': 'text/plain; charset=utf-8' }
       });
