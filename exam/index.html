@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매곡중 기술·가정 예상문제</title>
+<meta name="theme-color" content="#F7F2E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161C" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --paper:#F4EEE1;
+  --paper-2:#FFFDF6;
+  --paper-3:#F8F2E5;
+  --ink:#152238;
+  --ink-soft:#4C5566;
+  --muted:#8B8271;
+  --line:#E4D9C3;
+  --line-strong:#CFC0A4;
+  --emerald:#0E7A58;
+  --emerald-soft:#E3F1E9;
+  --red:#BE4229;
+  --red-soft:#FAE6E0;
+  --badge-bg:#1B2A4A;
+  --badge-fg:#FBF6EA;
+  --primary-bg:#0E7A58;
+  --primary-fg:#FFFFFF;
+  --bar-bg:rgba(244,238,225,.93);
+  --shadow:0 1px 0 rgba(21,34,56,.03), 0 10px 26px -18px rgba(21,34,56,.45);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#12161C;
+    --paper-2:#1A2029;
+    --paper-3:#20272F;
+    --ink:#EDE7DA;
+    --ink-soft:#BDB6A8;
+    --muted:#8C8678;
+    --line:#2C3441;
+    --line-strong:#3D4757;
+    --emerald:#4FC79C;
+    --emerald-soft:#16302A;
+    --red:#E8795F;
+    --red-soft:#35211D;
+    --badge-bg:#26313F;
+    --badge-fg:#F1EADB;
+    --primary-bg:#4FC79C;
+    --primary-fg:#0B1512;
+    --bar-bg:rgba(18,22,28,.93);
+    --shadow:0 10px 26px -18px #000;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 18% 4%, rgba(176,138,62,.09), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(14,122,88,.07), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(21,34,56,.018) 0 1px, transparent 1px 3px);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Malgun Gothic',sans-serif;
+  font-size:15px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px calc(44px + env(safe-area-inset-bottom))}
+
+/* ── 시험지 표지 ───────────────────────────── */
+.cover{
+  position:relative;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:8px;padding:18px 18px 14px;box-shadow:var(--shadow);overflow:hidden;
+}
+.cover::after{content:"";position:absolute;inset:7px;border:1px solid rgba(21,34,56,.05);border-radius:5px;pointer-events:none}
+@media (prefers-color-scheme: dark){.cover::after{border-color:rgba(255,255,255,.05)}}
+.cover-top{display:flex;align-items:center;gap:8px}
+.school{font-size:9.5px;letter-spacing:.26em;color:var(--muted);font-weight:600}
+.cover h1{
+  font-family:'Do Hyeon',Pretendard,sans-serif;font-weight:400;
+  font-size:34px;line-height:1.08;margin:12px 0 4px;letter-spacing:.01em;
+}
+.cover .sub{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.cover .sub em{font-style:normal;color:var(--red);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.m{font-size:11.5px;color:var(--ink-soft);background:var(--paper-3);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.m b{color:var(--ink);font-weight:700}
+.unit{margin:11px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.hint{font-family:'Gaegu',Pretendard,sans-serif;font-size:13.5px;color:var(--red);margin:9px 0 0;opacity:.92}
+.seal{
+  position:absolute;top:15px;right:15px;width:56px;height:56px;
+  border:2px double var(--red);border-radius:7px;color:var(--red);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(-6deg);opacity:.82;line-height:1;
+}
+.seal b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:15px;letter-spacing:.02em}
+.seal i{font-style:normal;font-size:8.5px;letter-spacing:.2em;margin-top:4px}
+
+/* ── 상태 바 ──────────────────────────────── */
+.bar{
+  position:sticky;top:0;z-index:30;margin:12px -14px 0;padding:9px 14px 9px;
+  background:var(--bar-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.track{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--emerald),#6FBF8E);transition:width .35s ease}
+.bar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.stats{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-soft);min-width:0}
+.stats .st b{font-size:13px;color:var(--ink)}
+.stats .ok{color:var(--emerald);font-weight:700}
+.stats .no{color:var(--red);font-weight:700}
+.stats .sep{color:var(--line-strong)}
+.bar-actions{display:flex;gap:6px;flex:0 0 auto}
+.btn{
+  border:1px solid var(--line-strong);background:var(--paper-2);color:var(--ink);
+  border-radius:9px;padding:6px 10px;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--primary-bg);border-color:var(--primary-bg);color:var(--primary-fg)}
+.btn.ready{border-color:var(--emerald);color:var(--emerald);box-shadow:0 0 0 2px var(--emerald-soft)}
+
+/* ── 모드 · 초기화 ─────────────────────────── */
+.control{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.seg{display:flex;gap:2px;padding:3px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px}
+.seg button{
+  border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;
+  padding:5px 12px;border-radius:7px;cursor:pointer;letter-spacing:-.01em;
+}
+.seg button[aria-pressed="true"]{background:var(--badge-bg);color:var(--badge-fg)}
+.linkbtn{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;cursor:pointer}
+
+/* ── 배너 ────────────────────────────────── */
+.banner{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--emerald-soft);border:1px solid var(--emerald);border-radius:10px;
+  padding:9px 11px;margin-top:11px;font-size:12px;color:var(--ink);
+}
+.banner b{color:var(--emerald)}
+.banner .btn{margin-left:auto;padding:4px 9px;font-size:11px}
+
+/* ── 이동 ────────────────────────────────── */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 0}
+.nav .count{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.nav .count b{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:17px;color:var(--ink);letter-spacing:.03em}
+.nav .btn{min-width:56px}
+
+/* ── 문항 카드 ────────────────────────────── */
+.list{display:block;margin-top:10px}
+.card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:12px;
+  padding:14px 13px 6px;box-shadow:var(--shadow);margin-top:13px;scroll-margin-top:96px;
+}
+.list.all{display:grid;gap:13px}
+.list.all .card{margin-top:0}
+.list.single .card{display:none;margin-top:0}
+.list.single .card.active{display:block}
+.card-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.qno{
+  flex:0 0 auto;font-family:'Do Hyeon',sans-serif;font-size:14px;line-height:1;
+  min-width:29px;height:29px;padding:0 6px;border-radius:8px;
+  background:var(--badge-bg);color:var(--badge-fg);
+  display:inline-flex;align-items:center;justify-content:center;letter-spacing:.04em;
+}
+.tagpage{font-size:10.5px;color:var(--muted);border:1px dashed var(--line-strong);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.tagunit{font-size:10.5px;font-weight:700;color:var(--emerald);background:var(--emerald-soft);border-radius:5px;padding:2px 6px;white-space:nowrap}
+.state{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.05em;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.card[data-state="correct"] .state{color:var(--emerald);border-color:var(--emerald);background:var(--emerald-soft)}
+.card[data-state="wrong"] .state{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+.stem{margin:11px 0 12px;font-size:15.5px;line-height:1.7;letter-spacing:-.012em;font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
+.stem b{font-weight:800;color:var(--red);letter-spacing:0}
+.opts{display:grid;gap:6px;margin:0 0 3px}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+  font-size:14.5px;line-height:1.55;letter-spacing:-.01em;color:var(--ink);
+  padding:10px 10px 10px 9px;border:1px solid transparent;border-radius:10px;
+  background:var(--paper-3);cursor:pointer;transition:background .15s,border-color .15s,transform .1s;
+  -webkit-tap-highlight-color:transparent;min-height:46px;word-break:keep-all;overflow-wrap:anywhere;
+}
+.opt:active{transform:scale(.996)}
+.opt:disabled{cursor:default}
+.bub{
+  flex:0 0 24px;width:24px;height:24px;border-radius:50%;
+  border:1.5px solid var(--line-strong);color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:800;margin-top:1px;transition:.15s;line-height:1;
+}
+.opt.is-picked .bub{background:var(--badge-bg);border-color:var(--badge-bg);color:var(--badge-fg)}
+.card[data-state="correct"] .opt.is-answer{background:var(--emerald-soft);border-color:var(--emerald)}
+.card[data-state="correct"] .opt.is-answer .bub{background:var(--emerald);border-color:var(--emerald);color:var(--primary-fg)}
+.card[data-state="wrong"] .opt.is-picked{background:var(--red-soft);border-color:var(--red)}
+.card[data-state="wrong"] .opt.is-picked .bub{background:var(--red);border-color:var(--red);color:#fff}
+.card[data-state="wrong"] .opt.is-answer{background:var(--emerald-soft);border-color:var(--emerald)}
+.card[data-state="wrong"] .opt.is-answer .bub{background:var(--emerald);border-color:var(--emerald);color:var(--primary-fg)}
+
+/* ── 해설 ────────────────────────────────── */
+.ex{margin:11px 0 8px;padding:11px 11px 9px;border-radius:9px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--emerald);animation:reveal .22s ease-out}
+.card[data-state="wrong"] .ex{border-left-color:var(--red)}
+@keyframes reveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.ex[hidden]{display:none}
+.ex-head{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}
+.ex-tag{font-family:'Gaegu',Pretendard,sans-serif;font-size:15px;color:var(--emerald);line-height:1}
+.card[data-state="wrong"] .ex-tag{color:var(--red)}
+.ex-ans{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.ex-ans b{color:var(--ink);font-size:13px;margin-left:2px}
+.ex p{margin:0;font-size:13.5px;line-height:1.72;color:var(--ink-soft);word-break:keep-all;overflow-wrap:anywhere}
+.ex-foot{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line-strong)}
+.tiny{font-size:11px;font-weight:600;color:var(--muted);background:transparent;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tiny:hover{color:var(--ink)}
+.ex-foot .btn{margin-left:auto;padding:5px 11px;font-size:11.5px}
+.list.all .next-btn{display:none}
+
+/* ── 완료 · 푸터 ──────────────────────────── */
+.done{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;padding:11px 12px;border:1px solid var(--emerald);border-radius:10px;background:var(--emerald-soft)}
+.done .txt{font-size:12px;color:var(--ink)}
+.done .txt b{font-family:'Do Hyeon',sans-serif;font-size:17px;font-weight:400;color:var(--emerald);letter-spacing:.02em}
+.done .btn{margin-left:auto}
+.foot{margin-top:24px;border-top:1px dashed var(--line-strong);padding-top:14px;text-align:center}
+.foot-note{font-size:11px;color:var(--muted);letter-spacing:.03em;line-height:1.7}
+.foot-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:11px}
+.foot-actions .btn{padding:8px 12px;font-size:11.5px}
+
+/* ── 성적표 · 확인 ─────────────────────────── */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,14,20,.5)}
+.modal[hidden]{display:none}
+.sheet{
+  width:100%;max-width:560px;max-height:92vh;overflow:auto;
+  background:var(--paper-2);border-radius:20px 20px 0 0;
+  padding:16px 15px calc(16px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px rgba(0,0,0,.28);animation:up .22s ease-out;
+}
+@keyframes up{from{transform:translateY(18px);opacity:.5}to{transform:none;opacity:1}}
+.eyebrow{font-size:9px;letter-spacing:.26em;color:var(--muted);font-weight:700}
+.sheet h2{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:19px;margin:5px 0 0;letter-spacing:.01em}
+.scorebox{display:flex;align-items:flex-end;gap:6px;margin-top:10px}
+.scorebox b{font-family:'Do Hyeon',sans-serif;font-weight:400;font-size:46px;line-height:.95;color:var(--emerald)}
+.scorebox span{font-size:13px;color:var(--muted);padding-bottom:4px}
+.scorebox .pt{margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-soft);padding-bottom:5px}
+.msg{margin:8px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.sstat{display:flex;gap:6px;margin-top:11px}
+.sstat div{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 4px;text-align:center;font-size:10.5px;color:var(--muted)}
+.sstat div b{display:block;font-size:15px;color:var(--ink);line-height:1.3}
+.sstat .ok b{color:var(--emerald)}
+.sstat .no b{color:var(--red)}
+.omr{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:13px 0 6px}
+.cell{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:var(--paper);border:1px solid var(--line);border-radius:7px;
+  padding:5px 1px 4px;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.cell .cn{font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1}
+.dots{display:flex;gap:1.5px}
+.dot{width:5px;height:5px;border-radius:50%;border:1px solid var(--line-strong)}
+.cell.ok{border-color:var(--emerald);background:var(--emerald-soft)}
+.cell.ok .cn{color:var(--emerald)}
+.cell.ok .dot.pick{background:var(--emerald);border-color:var(--emerald)}
+.cell.no{border-color:var(--red);background:var(--red-soft)}
+.cell.no .cn{color:var(--red)}
+.cell.no .dot.pick{background:var(--red);border-color:var(--red)}
+.cell.no .dot.key{border-color:var(--emerald);box-shadow:inset 0 0 0 1px var(--emerald)}
+.cell.cur{outline:2px solid var(--badge-bg);outline-offset:1px}
+.legend{margin:0;font-size:10px;color:var(--muted);text-align:center;letter-spacing:.01em}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+.sheet-actions .btn{padding:11px 6px;font-size:12.5px;border-radius:10px}
+.btn.wide{grid-column:1 / -1}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red);border-color:var(--red);background:transparent}
+.sheet .close{display:block;width:100%;margin-top:8px;padding:11px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer}
+.sheet.small{text-align:center;border-radius:16px;max-width:340px;padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet.small p{font-size:13px;color:var(--ink-soft);margin:10px 0 16px;line-height:1.65}
+@media (min-width:640px){
+  .modal{align-items:center;padding:22px}
+  .sheet{border-radius:16px;max-height:86vh}
+}
+@media (min-width:780px){
+  .wrap{max-width:1020px;padding:26px 24px calc(56px + env(safe-area-inset-bottom))}
+  .cover{padding:26px 30px 20px}
+  .cover h1{font-size:42px}
+  .list.all{grid-template-columns:1fr 1fr;gap:16px}
+  .bar{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}
+}
+</style>
+
+<!-- ── PWA (홈 화면에 추가) ───────────────────────────── -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#182742">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="기술·가정 예상문제">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="cover-top"><span class="school">MAEGOK MIDDLE SCHOOL</span></div>
+    <h1>기술·가정</h1>
+    <p class="sub">1학년 2학기 기말고사 <em>예상문제</em></p>
+    <div class="meta">
+      <span class="m"><b>25</b>문항</span>
+      <span class="m">객관식 5지선다</span>
+      <span class="m">교과서 170~190쪽</span>
+    </div>
+    <p class="unit">Ⅴ. 재료의 활용과 제품 제작</p>
+    <p class="hint">보기를 누르면 바로 채점되고, 해설이 열려요.</p>
+    <span class="seal"><b>매곡중</b><i>기말</i></span>
+  </header>
+
+  <div class="bar" id="bar">
+    <div class="track"><i id="progress"></i></div>
+    <div class="bar-row">
+      <div class="stats">
+        <span class="st">풀이 <b id="solved">0</b>/25</span>
+        <span class="sep">·</span>
+        <span class="ok">정답 <b id="right">0</b></span>
+        <span class="no">오답 <b id="wrong">0</b></span>
+      </div>
+      <div class="bar-actions">
+        <button class="btn" id="openSheet" type="button">성적표</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="control">
+    <div class="seg" role="group" aria-label="보기 방식">
+      <button type="button" id="modeSingle" aria-pressed="true">한 문제씩</button>
+      <button type="button" id="modeAll" aria-pressed="false">전체 보기</button>
+    </div>
+    <button class="linkbtn" id="resetTop" type="button">전체 초기화</button>
+  </div>
+
+  <div class="banner" id="retryBanner" hidden>
+    <span id="retryText">오답 <b>0</b>문항 다시 푸는 중</span>
+    <button class="btn" id="retryQuit" type="button">그만하기</button>
+  </div>
+
+  <div class="done" id="doneStrip" hidden>
+    <span class="txt">채점 완료 · 정답 <b id="doneScore">0</b>/25</span>
+    <button class="btn primary" id="doneSheet" type="button">성적표 보기</button>
+  </div>
+
+  <div class="nav" id="navRow">
+    <button class="btn" id="prevBtn" type="button">← 이전</button>
+    <span class="count"><b id="navCur">1</b> / <span id="navTotal">25</span></span>
+    <button class="btn" id="nextBtn" type="button">다음 →</button>
+  </div>
+
+  <main class="list single" id="list"></main>
+
+  <footer class="foot">
+    <p class="foot-note">교과서 170~190쪽 · Ⅴ. 재료의 활용과 제품 제작<br>매곡중학교 1학년 기술·가정 기말고사 대비</p>
+    <div class="foot-actions">
+      <button class="btn" id="retryFoot" type="button">오답만 다시 풀기</button>
+      <button class="btn" id="resetFoot" type="button">전체 초기화</button>
+      <button class="btn" id="sheetFoot" type="button">성적표</button>
+    </div>
+  </footer>
+</div>
+
+<!-- 성적표 -->
+<div class="modal" id="sheetModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <span class="eyebrow">ANSWER SHEET</span>
+    <h2 id="sheetTitle">성적표</h2>
+    <div class="scorebox">
+      <b id="scoreNum">0</b><span>/ 25</span>
+      <span class="pt" id="scorePt">0점</span>
+    </div>
+    <p class="msg" id="scoreMsg">아직 시작 전이에요.</p>
+    <div class="sstat">
+      <div class="ok">정답<b id="stRight">0</b></div>
+      <div class="no">오답<b id="stWrong">0</b></div>
+      <div>남음<b id="stLeft">25</b></div>
+    </div>
+    <div class="omr" id="omr" aria-label="문항별 답안"></div>
+    <p class="legend">번호를 누르면 그 문제로 이동해요 · 초록 테두리 = 정답</p>
+    <div class="sheet-actions">
+      <button class="btn primary" id="retryBtn" type="button">오답만 다시 풀기</button>
+      <button class="btn danger" id="resetBtn" type="button">전체 초기화</button>
+    </div>
+    <button class="close" id="closeSheet" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- 초기화 확인 -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="sheet small" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <span class="eyebrow">RESET</span>
+    <h2 id="confirmTitle">전체 초기화</h2>
+    <p>25문항에 고른 답을 모두 지울까요?<br>지운 답은 되돌릴 수 없어요.</p>
+    <div class="sheet-actions">
+      <button class="btn ghost" id="cancelReset" type="button">취소</button>
+      <button class="btn danger" id="doReset" type="button">초기화</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var QS = [
+    {n:1,page:'170~171쪽',unit:'재료의 이용',
+     stem:'다음 생활 속 제품과 그에 사용된 재료 및 이유가 바르게 연결되지 <b>않은</b> 것은?',
+     opts:[
+      '알루미늄 캔 - 무게를 가볍게 하고 재활용성을 높이기 위해 알루미늄 사용',
+      '공기를 넣지 않는 타이어 - 모양이 변해도 원래 모양으로 돌아오는 형상 기억 합금 사용',
+      '에펠 탑 - 지진이나 강풍에 견디기 위해 트러스 구조와 강철 사용',
+      '로켓 기체 - 강철보다 가볍고 알루미늄보다 강한 티타늄 합금 사용',
+      '지하철 의자 - 따뜻한 느낌과 아름다운 무늬를 살리기 위해 목재 사용'],
+     ans:5,
+     ex:'지하철 의자는 화재 예방과 내구성 등을 위해 금속을 사용합니다. 따뜻한 느낌과 무늬를 살리기 위해 목재를 사용하는 예는 한옥 등 목조 건축입니다.'},
+
+    {n:2,page:'172쪽',unit:'목재의 특성',
+     stem:'목재의 일반적인 특성에 대한 설명으로 옳지 <b>않은</b> 것은?',
+     opts:[
+      '비교적 가볍고 가공하기 쉽다.',
+      '열과 전기를 잘 전달하지 않는다.',
+      '무늬가 아름답고 감촉이 좋다.',
+      '습기에 강해 썩지 않고 불에 타지 않는다.',
+      '뒤틀리거나 갈라지는 현상이 생길 수 있다.'],
+     ans:4,
+     ex:'목재는 습기에 약해 쉽게 썩고 불에 타기 쉬운 단점이 있습니다.'},
+
+    {n:3,page:'172쪽',unit:'원목의 종류',
+     stem:'다음 설명에 해당하는 원목은?<br><span style="color:var(--ink-soft)">"피톤치드가 많이 나오는 나무로, 건조성이 좋고 항균 및 살균 작용이 뛰어나 욕조, 찜기, 도마, 침대 등에 이용된다."</span>',
+     opts:['소나무','삼나무','편백나무','참나무','호두나무'],
+     ans:3,
+     ex:'편백나무는 피톤치드가 많고 항균·살균 작용이 뛰어나 욕조, 도마, 침대 등에 쓰입니다.'},
+
+    {n:4,page:'172쪽',unit:'원목의 종류',
+     stem:'원목의 종류와 특징이 바르게 짝지어진 것은?',
+     opts:[
+      '소나무 - 옹이가 많아 강도가 약하지만 나뭇결이 뚜렷하다.',
+      '삼나무 - 색이 진하고 내구성이 좋아 습기에 강하다.',
+      '참나무 - 결이 촘촘하고 거친 편이며 공기 정화와 습기 제거에 뛰어나다.',
+      '호두나무 - 뒤틀림과 갈라짐이 적어 우드 크래프트에 주로 쓰인다.',
+      '편백나무 - 고급 가구와 악기에 주로 쓰이는 어두운 색 나무이다.'],
+     ans:3,
+     ex:'①은 삼나무, ②와 ⑤는 호두나무, ④는 소나무에 대한 설명입니다. 참나무는 결이 촘촘하고 거치며 공기 정화·습기 제거에 뛰어납니다.'},
+
+    {n:5,page:'173쪽',unit:'목재 가공재',
+     stem:'원목을 얇은 판으로 만든 다음 나뭇결이 서로 <b>직각</b>이 되도록 교차해 접착하여 재질이 균일하고 변형이 적은 목재 가공재는?',
+     opts:['합판','집성재','파티클 보드','중밀도 섬유판(MDF)','원목'],
+     ans:1,
+     ex:'합판은 얇은 판의 나뭇결을 직각으로 교차해 접착하므로 뒤틀림과 변형이 적습니다. 집성재는 나뭇결 방향으로 모아 접착합니다.'},
+
+    {n:6,page:'173쪽',unit:'목재 가공재',
+     stem:'목재를 갈아서 얻은 목섬유를 접착제와 함께 고온·고압으로 압착해 만들며, 가공성이 좋고 재질이 균일하지만 <b>물에 약한</b> 단점이 있어 장식용 필름을 붙여 옷장이나 문짝에 쓰는 것은?',
+     opts:['소나무 원목','합판','집성재','파티클 보드','중밀도 섬유판(MDF)'],
+     ans:5,
+     ex:'중밀도 섬유판(MDF)은 목섬유를 압착해 만들어 가공성이 좋지만 물에 약해 주로 페인트나 필름을 입혀 실내 가구(옷장, 서랍장, 문짝)에 사용합니다.'},
+
+    {n:7,page:'173쪽',unit:'목재 가공재',
+     stem:'목재를 작은 조각으로 부순 뒤 접착제와 함께 높은 열과 압력을 가해 만들며, 소리를 잘 흡수하여 방음 효과가 뛰어난 가공재는?',
+     opts:['합판','집성재','파티클 보드','중밀도 섬유판(MDF)','편백나무'],
+     ans:3,
+     ex:'파티클 보드는 작은 목재 조각을 압축해 만들어 소리를 잘 흡수하는 방음 효과가 뛰어나 가구·칸막이 등에 쓰입니다.'},
+
+    {n:8,page:'174쪽',unit:'금속의 특성',
+     stem:'금속의 일반적인 성질에 대한 설명으로 옳지 <b>않은</b> 것은?',
+     opts:[
+      '수은을 제외한 모든 금속은 상온에서 고체이다.',
+      '열과 전기를 잘 전달한다.',
+      '전성(얇게 펴지는 성질)과 연성(길게 늘어나는 성질)이 좋아 가공하기 쉽다.',
+      '열처리를 해도 단단함이나 연함의 정도는 변하지 않는다.',
+      '합금하여 이용하면 녹슬지 않고 성질을 개선할 수 있다.'],
+     ans:4,
+     ex:'금속은 열처리를 통해 단단하게 하거나 연하게 만들 수 있습니다.'},
+
+    {n:9,page:'174쪽',unit:'금속의 가공',
+     stem:'회전하는 두 개 이상의 원통(롤러) 사이로 금속 재료를 넣어 얇은 판재 등으로 변형하는 금속 성형 방법은?',
+     opts:['주조','압연','압출','단조','절삭'],
+     ans:2,
+     ex:'롤러 사이로 통과시켜 변형하는 방법은 압연(예: 압연 강판)입니다. 구멍에 밀어 넣어 긴 모양으로 뽑아내는 것은 압출입니다.'},
+
+    {n:10,page:'174쪽',unit:'금속의 가공',
+     stem:'금속 가공 방법과 그 예시가 바르게 연결되지 <b>않은</b> 것은?',
+     opts:[
+      '주조 - 금속을 녹여 틀에 부어 가마솥을 만든다.',
+      '압출 - 특정 모양 구멍에 밀어 넣어 파이프·관을 만든다.',
+      '단조 - 금속을 가열한 뒤 해머로 두드려 철제 문이나 금속 공구를 만든다.',
+      '절삭 - 공작물을 깎아서 자동차 브레이크 부품을 만든다.',
+      '압연 - 금속 공구로 깎아서 정밀한 기어 부품을 만든다.'],
+     ans:5,
+     ex:'금속 공구로 공작물을 깎아서 모양을 내는 것은 절삭입니다. 압연은 롤러 사이로 넣어 판재 등을 만드는 방법입니다.'},
+
+    {n:11,page:'175쪽',unit:'철 금속',
+     stem:'탄소 함유량에 따른 철 금속의 분류 중, 탄소 함유량이 탄소강보다 많아 녹이 잘 슬지 않고 복잡한 모양으로 만들기 쉬우나 <b>충격에 약해</b> 맨홀 뚜껑, 수도관, 솥뚜껑 등에 쓰이는 것은?',
+     opts:['순철','탄소강','주철','황동','청동'],
+     ans:3,
+     ex:'주철은 탄소 함유량이 가장 많아 주조(복잡한 모양 제작)에 유리하지만 충격에 약합니다. 순철은 불순물이 거의 없고, 탄소강은 강도와 경도가 우수합니다.'},
+
+    {n:12,page:'175쪽',unit:'비철 금속과 합금',
+     stem:'다음 비철 금속 및 합금에 대한 설명으로 옳은 것은?',
+     opts:[
+      '황동은 구리와 주석의 합금으로 동상이나 종에 쓰인다.',
+      '청동은 구리와 아연의 합금으로 악기나 메달에 쓰인다.',
+      '구리는 붉은 광택이 나고 열·전기 전도성이 좋아 전선에 쓰인다.',
+      '순철은 강도와 경도가 매우 커서 볼트와 너트, 철근에 쓰인다.',
+      '알루미늄 합금은 무겁지만 녹이 잘 슬어 비행기 몸체에는 못 쓴다.'],
+     ans:3,
+     ex:'황동은 구리+아연(악기·메달), 청동은 구리+주석(동상·종)입니다. 볼트·철근은 탄소강이며, 알루미늄 합금은 가볍고 강도가 커서 자동차·비행기 몸체에 쓰입니다.'},
+
+    {n:13,page:'176쪽',unit:'플라스틱의 구분',
+     stem:'열을 가하면 부드러워져 여러 가지 모양으로 바꿀 수 있고 <b>재가공이 가능한</b> 열가소성 플라스틱끼리만 바르게 묶인 것은?',
+     opts:['페놀 수지, 멜라민 수지','폴리에스테르 수지, 에폭시 수지','PVC, PET, PP','페놀 수지, PVC, PS','에폭시 수지, PP, PET'],
+     ans:3,
+     ex:'열가소성 플라스틱은 PVC(폴리염화 비닐), PS(폴리스티렌), PET(폴리에틸렌 테레프탈레이트), PP(폴리프로필렌)입니다. 페놀·멜라민·폴리에스테르·에폭시는 열경화성 플라스틱입니다.'},
+
+    {n:14,page:'176쪽',unit:'플라스틱의 종류',
+     stem:'다음 설명에 해당하는 플라스틱은?<br><span style="color:var(--ink-soft)">"열에 잘 견디며 전기 절연성이 우수하고, 한번 가열하여 굳어지면 다시 열을 가해도 녹지 않아 전기 플러그나 냄비 손잡이 등에 이용된다."</span>',
+     opts:['페놀 수지','폴리스티렌 수지(PS)','폴리프로필렌 수지(PP)','폴리염화 비닐 수지(PVC)','폴리에틸렌 테레프탈레이트 수지(PET)'],
+     ans:1,
+     ex:'페놀 수지는 대표적인 열경화성 플라스틱으로 내열성과 전기 절연성이 뛰어나 전기 플러그·냄비 손잡이에 사용됩니다.'},
+
+    {n:15,page:'176쪽',unit:'플라스틱의 종류',
+     stem:'플라스틱 중에서 <b>가장 가벼우며</b> 반복되는 휘어짐에 강해 자동차 범퍼, 식품 보관 용기, 3D 프린터 재료 등에 이용되는 것은?',
+     opts:['폴리염화 비닐 수지(PVC)','폴리스티렌 수지(PS)','폴리에틸렌 테레프탈레이트 수지(PET)','폴리프로필렌 수지(PP)','멜라민 수지'],
+     ans:4,
+     ex:'폴리프로필렌 수지(PP)는 플라스틱 중 가장 가볍고 반복되는 휘어짐에 강합니다.'},
+
+    {n:16,page:'177쪽',unit:'신소재',
+     stem:'다음 신소재와 그 특징 및 이용 사례가 바르게 연결된 것은?',
+     opts:[
+      '초전도체 - 강철보다 200배 단단하며 방탄조끼에 쓰인다.',
+      '그래핀 - 초저온에서 전기 저항이 0이 되어 자기 부상 열차에 쓰인다.',
+      '탄소 나노 튜브 - 그래핀을 원통 형태로 말아 만든 소재로 스포츠 장비·반도체 회로에 쓰인다.',
+      '파인 세라믹스 - 모양이 변해도 열을 가하면 원래대로 돌아와 타이어에 쓰인다.',
+      '형상 기억 합금 - 1,500℃ 이상 고온을 견뎌 우주선 단열 타일에 쓰인다.'],
+     ans:3,
+     ex:'방탄조끼는 그래핀, 자기 부상 열차는 초전도체, 우주선 단열 타일은 파인 세라믹스, 원래 모양으로 돌아오는 것은 형상 기억 합금입니다.'},
+
+    {n:17,page:'179~180쪽',unit:'재료의 가공 방법',
+     stem:'재료의 가공 방법에 대한 설명으로 옳지 <b>않은</b> 것은?',
+     opts:[
+      '커터 칼로 자를 때는 칼날이 바닥면과 약 15°를 이루도록 하고 두꺼운 재료는 여러 번 나누어 자른다.',
+      '등대기톱은 목재를 정밀하게 직선 가공할 때, 실톱은 곡선을 자를 때 사용한다.',
+      '나사로 결합할 때는 클램프로 부재를 고정한 뒤 전동 드릴로 예비 구멍을 뚫고 드라이버로 조인다.',
+      '용접은 녹는점이 낮은 땜납을 녹여 전선이나 전자 회로를 연결하는 방법이다.',
+      '글루 건은 고체형 심을 열로 녹여 다양한 소재를 결합하는 데 사용한다.'],
+     ans:4,
+     ex:'녹는점이 낮은 땜납을 녹여 전선이나 전자 회로를 연결하는 것은 납땜입니다. 용접은 두 금속의 맞닿는 부분을 직접 가열·용융시켜 결합하는 방법입니다.'},
+
+    {n:18,page:'181쪽',unit:'실습실 안전 수칙',
+     stem:'기술 실습실에서의 안전 수칙으로 옳지 <b>않은</b> 것은?',
+     opts:[
+      '작업에 적합한 복장과 보안경·방진 마스크를 착용한다.',
+      '모든 작업 시 손을 보호하기 위해 항상 면장갑을 끼고 기계를 다룬다.',
+      '도구나 칼을 전달할 때는 상대방이 손잡이를 잡을 수 있도록 건넨다.',
+      '작업하는 동안 작업자의 몸을 만지거나 말을 걸지 않는다.',
+      '작업이 끝나면 반드시 전원을 끄고 기계 이상 시 선생님께 말씀드린다.'],
+     ans:2,
+     ex:'회전 기계(드릴링 머신 등) 작업 중 장갑이 말려 들어갈 수 있으므로, 장갑 착용이 필요한 작업 외에는 장갑을 착용하지 않습니다.'},
+
+    {n:19,page:'184~185쪽',unit:'제품의 설계와 제작',
+     stem:'제품을 개발하는 기술적 문제 해결 과정(제품의 설계와 제작)의 순서로 바른 것은?',
+     opts:[
+      '요구 사항 정의 → 아이디어 도출 → 제품의 설계 → 시제품 제작 및 평가 → 제품 생산',
+      '아이디어 도출 → 요구 사항 정의 → 시제품 제작 및 평가 → 제품의 설계 → 제품 생산',
+      '요구 사항 정의 → 제품의 설계 → 아이디어 도출 → 제품 생산 → 시제품 제작 및 평가',
+      '제품의 설계 → 요구 사항 정의 → 아이디어 도출 → 시제품 제작 및 평가 → 제품 생산',
+      '아이디어 도출 → 제품의 설계 → 요구 사항 정의 → 시제품 제작 및 평가 → 제품 생산'],
+     ans:1,
+     ex:'제품 개발은 ① 요구 사항 정의 → ② 아이디어 도출 → ③ 제품의 설계 → ④ 시제품 제작 및 평가 → ⑤ 제품 생산 순서로 진행됩니다.'},
+
+    {n:20,page:'187쪽',unit:'도면의 분류',
+     stem:'다음 중 용도에 따른 도면의 분류와 설명이 바르게 연결된 것은?',
+     opts:[
+      '계획도 - 제작자가 실제로 제품을 제작할 때 사용하는 도면',
+      '제작도 - 제품의 구조, 원리, 조립 순서, 사용 방법을 설명한 도면',
+      '설명도 - 설계자의 의도와 계획을 나타낸 도면',
+      '조립도 - 기계나 구조물의 전체적인 조립 상태를 나타낸 도면',
+      '배치도 - 부품의 가공 및 제작에 필요한 정보를 나타낸 도면'],
+     ans:4,
+     ex:'용도에 따른 분류에서 계획도(설계자 의도·계획), 제작도(실제 제작 시 사용), 설명도(사용·설치 방법 설명)이며, 내용에 따른 분류에서 조립도(전체 조립 상태), 부품도(부품 가공 정보), 배치도(건물·기계 설치 위치)입니다.'},
+
+    {n:21,page:'188쪽',unit:'도면의 선',
+     stem:'도면에서 물체의 보이지 않는 부분의 윤곽을 나타내는 선은?',
+     opts:['외형선','숨은선','중심선','가상선','치수선'],
+     ans:2,
+     ex:'물체의 보이는 겉모양은 외형선, 보이지 않는 안쪽·뒤쪽 윤곽은 숨은선(점선/파선), 대칭이나 원의 중심은 중심선으로 나타냅니다.'},
+
+    {n:22,page:'188쪽',unit:'치수 기입 원칙',
+     stem:'도면에 치수를 기입하는 방법 및 유의 사항으로 옳지 <b>않은</b> 것은?',
+     opts:[
+      '치수는 밀리미터(mm) 단위를 사용하며 숫자만 기입하고 단위는 쓰지 않는다.',
+      '치수는 치수선의 중앙에 기입한다.',
+      '세로 방향의 치수는 도면의 오른쪽에서 봤을 때 바르게 보이도록 기입한다.',
+      '치수는 가능한 한 중복하여 여러 곳에 자세히 기입한다.',
+      '치수는 주로 정면도에 기입하며 기준선을 중심으로 기입한다.'],
+     ans:4,
+     ex:'도면에서 치수는 중복 기입을 피해야 합니다. 또한 읽는 사람이 따로 계산할 필요가 없도록 기입합니다.'},
+
+    {n:23,page:'188쪽',unit:'치수 기호',
+     stem:'도면의 치수 기입 시 사용하는 기호와 명칭이 바르게 짝지어진 것은?',
+     opts:['Ø - 반지름','R - 지름','□ - 정사각형','t - 둘레','R - 두께'],
+     ans:3,
+     ex:'Ø는 지름, R은 반지름, □는 정사각형, t는 두께를 나타내는 기호입니다.'},
+
+    {n:24,page:'190쪽',unit:'정투상법',
+     stem:'한국 산업 표준(KS)에서 정투상도를 그릴 때 원칙으로 삼는 투상법과, 도면 배치 시 물체를 정면도 기준 <b>위에서 본</b> 도면의 이름은?',
+     opts:['제1각법 - 평면도','제1각법 - 우측면도','제3각법 - 평면도','제3각법 - 우측면도','제3각법 - 좌측면도'],
+     ans:3,
+     ex:'한국 산업 표준(KS)은 정투상도를 제3각법으로 그리는 것을 원칙으로 하며, 위에서 본 도면은 평면도(정면도 위쪽에 배치)입니다.'},
+
+    {n:25,page:'190쪽',unit:'정투상법',
+     stem:'제3각법으로 물체를 나타낼 때 정면도와 측면도를 선택하는 기준으로 옳은 것은?',
+     opts:[
+      '정면도는 물체의 가장 좁은 면으로 선택한다.',
+      '정면도는 물체의 모양이나 특징이 가장 잘 나타나는 쪽으로 선택한다.',
+      '측면도는 항상 좌측면도와 우측면도를 모두 그려야 한다.',
+      '측면도는 물체의 보이지 않는 부분(숨은선)이 가장 많은 쪽을 고른다.',
+      '정투상도에서 정면도 아래에 우측면도를 배치한다.'],
+     ans:2,
+     ex:'정면도는 물체의 모양이나 특징이 가장 잘 나타나는 쪽을 고르고, 측면도는 보이지 않는 부분이 가장 적은 쪽 하나(보통 우측면도)를 정면도 오른쪽에 그립니다.'}
+  ];
+
+  var KEY = 'maegok_tce.q.';
+  var SKEY_MODE = 'maegok_tce.mode';
+  var SKEY_ACTIVE = 'maegok_tce.active';
+  var SKEY_RETRY = 'maegok_tce.retry';
+  var CIRCLED = ['①','②','③','④','⑤'];
+
+  var byN = {};
+  QS.forEach(function(q){ byN[q.n] = q; });
+
+  var answers = {};
+  var mode = 'single';
+  var active = 1;
+  var retryIds = [];
+
+  var cards = {};
+  var omrCells = {};
+  var $ = function(id){ return document.getElementById(id); };
+  var list = $('list');
+
+  function read(n){
+    var v = null;
+    try { v = localStorage.getItem(KEY + n); } catch(e){ return null; }
+    if(v === null || v === '') return null;
+    var i = parseInt(v, 10);
+    return (i >= 1 && i <= 5) ? i : null;
+  }
+  function save(n, v){
+    try { localStorage.setItem(KEY + n, String(v)); } catch(e){}
+  }
+  function erase(n){
+    try { localStorage.removeItem(KEY + n); } catch(e){}
+  }
+
+  function isCorrect(n){ return answers[n] != null && answers[n] === byN[n].ans; }
+  function counts(){
+    var solved = 0, right = 0;
+    QS.forEach(function(q){
+      if(answers[q.n] != null){ solved++; if(answers[q.n] === q.ans) right++; }
+    });
+    return {solved:solved, right:right, wrong:solved - right, left:25 - solved};
+  }
+
+  /* ── 카드 만들기 ─────────────────────────── */
+  function buildCards(){
+    var frag = document.createDocumentFragment();
+    QS.forEach(function(q){
+      var card = document.createElement('article');
+      card.className = 'card';
+      card.id = 'qcard-' + q.n;
+      card.setAttribute('data-n', q.n);
+      card.setAttribute('data-state', 'empty');
+
+      var top = document.createElement('div');
+      top.className = 'card-top';
+      var no = document.createElement('span');
+      no.className = 'qno';
+      no.textContent = (q.n < 10 ? '0' : '') + q.n;
+      var tp = document.createElement('span');
+      tp.className = 'tagpage';
+      tp.textContent = q.page;
+      var tu = document.createElement('span');
+      tu.className = 'tagunit';
+      tu.textContent = q.unit;
+      var st = document.createElement('span');
+      st.className = 'state';
+      st.textContent = '미풀이';
+      top.appendChild(no); top.appendChild(tp); top.appendChild(tu); top.appendChild(st);
+
+      var stem = document.createElement('p');
+      stem.className = 'stem';
+      stem.innerHTML = q.stem;
+
+      var opts = document.createElement('div');
+      opts.className = 'opts';
+      q.opts.forEach(function(text, idx){
+        var i = idx + 1;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.setAttribute('data-i', i);
+        b.setAttribute('aria-label', CIRCLED[idx] + ' ' + text);
+        var bub = document.createElement('span');
+        bub.className = 'bub';
+        bub.textContent = i;
+        var span = document.createElement('span');
+        span.className = 'opt-text';
+        span.textContent = text;
+        b.appendChild(bub); b.appendChild(span);
+        b.addEventListener('click', function(){ pick(q.n, i); });
+        opts.appendChild(b);
+      });
+
+      var ex = document.createElement('div');
+      ex.className = 'ex';
+      ex.hidden = true;
+      var head = document.createElement('div');
+      head.className = 'ex-head';
+      var tag = document.createElement('span');
+      tag.className = 'ex-tag';
+      tag.textContent = '해설';
+      var ans = document.createElement('span');
+      ans.className = 'ex-ans';
+      ans.innerHTML = '정답 <b>' + CIRCLED[q.ans - 1] + '</b>';
+      head.appendChild(tag); head.appendChild(ans);
+      var body = document.createElement('p');
+      body.textContent = q.ex;
+      var foot = document.createElement('div');
+      foot.className = 'ex-foot';
+      var again = document.createElement('button');
+      again.type = 'button';
+      again.className = 'tiny';
+      again.textContent = '이 문제 다시 풀기';
+      again.addEventListener('click', function(){ clearOne(q.n); });
+      var next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'btn primary next-btn';
+      next.textContent = '다음 문제 →';
+      next.addEventListener('click', function(){ step(1); });
+      foot.appendChild(again); foot.appendChild(next);
+      ex.appendChild(head); ex.appendChild(body); ex.appendChild(foot);
+
+      card.appendChild(top);
+      card.appendChild(stem);
+      card.appendChild(opts);
+      card.appendChild(ex);
+
+      cards[q.n] = {el:card, ex:ex, state:st, next:next};
+      frag.appendChild(card);
+    });
+    list.appendChild(frag);
+  }
+
+  /* ── OMR 성적표 ─────────────────────────── */
+  function buildOmr(){
+    var omr = $('omr');
+    QS.forEach(function(q){
+      var cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = 'cell';
+      cell.setAttribute('data-n', q.n);
+      cell.setAttribute('aria-label', q.n + '번 문항으로 이동');
+      var cn = document.createElement('span');
+      cn.className = 'cn';
+      cn.textContent = (q.n < 10 ? '0' : '') + q.n;
+      var dots = document.createElement('span');
+      dots.className = 'dots';
+      for(var i = 1; i <= 5; i++){
+        var d = document.createElement('span');
+        d.className = 'dot';
+        d.setAttribute('data-i', i);
+        dots.appendChild(d);
+      }
+      cell.appendChild(cn); cell.appendChild(dots);
+      cell.addEventListener('click', function(){
+        closeModal($('sheetModal'));
+        if(retryIds.length && retryIds.indexOf(q.n) === -1) endRetry();
+        active = q.n;
+        setMode('single', true);
+        jump();
+      });
+      omr.appendChild(cell);
+      omrCells[q.n] = cell;
+    });
+  }
+
+  function updateOmr(){
+    QS.forEach(function(q){
+      var cell = omrCells[q.n];
+      var a = answers[q.n];
+      if(!cell) return;
+      cell.classList.remove('ok', 'no', 'empty');
+      var dots = cell.querySelectorAll('.dot');
+      for(var i = 0; i < dots.length; i++){
+        dots[i].classList.remove('pick', 'key');
+      }
+      if(a == null){ cell.classList.add('empty'); }
+      else if(a === q.ans){
+        cell.classList.add('ok');
+        dots[a - 1].classList.add('pick');
+      } else {
+        cell.classList.add('no');
+        dots[a - 1].classList.add('pick');
+        dots[q.ans - 1].classList.add('key');
+      }
+      cell.classList.toggle('cur', mode === 'single' && q.n === active);
+    });
+  }
+
+  /* ── 카드 상태 반영 ─────────────────────── */
+  function paint(n){
+    var q = byN[n], c = cards[n];
+    if(!c) return;
+    var a = answers[n];
+    var state = a == null ? 'empty' : (a === q.ans ? 'correct' : 'wrong');
+    c.el.setAttribute('data-state', state);
+    c.state.textContent = state === 'empty' ? '미풀이' : (state === 'correct' ? '정답' : '오답');
+    var btns = c.el.querySelectorAll('.opt');
+    for(var i = 0; i < btns.length; i++){
+      var idx = i + 1;
+      var b = btns[i];
+      b.classList.toggle('is-answer', a != null && idx === q.ans);
+      b.classList.toggle('is-picked', a != null && idx === a);
+      b.disabled = a != null;
+      b.setAttribute('aria-pressed', a === idx ? 'true' : 'false');
+    }
+    c.ex.hidden = (a == null);
+  }
+
+  function paintAll(){
+    QS.forEach(function(q){ paint(q.n); });
+    updateOmr();
+    toolbar();
+  }
+
+  function toolbar(){
+    var c = counts();
+    $('solved').textContent = c.solved;
+    $('right').textContent = c.right;
+    $('wrong').textContent = c.wrong;
+    $('progress').style.width = (c.solved / 25 * 100) + '%';
+
+    var done = c.solved === 25;
+    $('doneStrip').hidden = !done;
+    if(done){
+      $('doneScore').textContent = c.right;
+    }
+    $('openSheet').classList.toggle('ready', done);
+    $('retryFoot').disabled = c.wrong === 0;
+    $('retryBtn').disabled = c.wrong === 0;
+    $('retryFoot').style.opacity = c.wrong === 0 ? .5 : 1;
+    $('retryBtn').style.opacity = c.wrong === 0 ? .5 : 1;
+
+    // nav
+    var ids = navIds();
+    var idx = ids.indexOf(active);
+    if(idx === -1){ idx = 0; active = ids[0]; }
+    $('navCur').textContent = idx + 1;
+    $('navTotal').textContent = ids.length;
+    $('prevBtn').disabled = idx <= 0;
+    $('nextBtn').disabled = idx >= ids.length - 1;
+    $('prevBtn').style.opacity = idx <= 0 ? .4 : 1;
+    $('nextBtn').style.opacity = idx >= ids.length - 1 ? .4 : 1;
+  }
+
+  /* ── 풀이 ────────────────────────────────── */
+  function pick(n, i){
+    if(answers[n] != null) return;
+    answers[n] = i;
+    save(n, i);
+    paint(n);
+    updateOmr();
+    toolbar();
+    if(retryIds.length) renderBanner();
+    if(mode === 'single'){
+      var c = cards[n];
+      if(c){
+        window.setTimeout(function(){
+          try { c.ex.scrollIntoView({block:'nearest', behavior:'smooth'}); } catch(e){}
+        }, 80);
+      }
+    }
+  }
+
+  function clearOne(n){
+    erase(n);
+    delete answers[n];
+    paint(n);
+    updateOmr();
+    toolbar();
+    if(retryIds.length) renderBanner();
+    if(mode === 'single'){
+      var c = cards[n];
+      if(c){
+        window.setTimeout(function(){
+          try { c.el.scrollIntoView({block:'start', behavior:'smooth'}); } catch(e){}
+        }, 40);
+      }
+    }
+  }
+
+  function clearAll(){
+    QS.forEach(function(q){ erase(q.n); delete answers[q.n]; });
+    endRetry(true);
+    active = 1;
+    sessionStorage.setItem(SKEY_ACTIVE, '1');
+    paintAll();
+    closeModal($('confirmModal'));
+    closeModal($('sheetModal'));
+    goTo(1, true);
+  }
+
+  /* ── 오답 복습 ───────────────────────────── */
+  function startRetry(){
+    var wrong = QS.filter(function(q){
+      return answers[q.n] != null && answers[q.n] !== q.ans;
+    }).map(function(q){ return q.n; });
+    if(!wrong.length) return;
+    wrong.forEach(function(n){ erase(n); delete answers[n]; paint(n); });
+    retryIds = wrong;
+    try { sessionStorage.setItem(SKEY_RETRY, JSON.stringify(wrong)); } catch(e){}
+    closeModal($('sheetModal'));
+    closeModal($('confirmModal'));
+    active = wrong[0];
+    setMode('single', true);
+    updateOmr();
+    toolbar();
+    renderBanner();
+    goTo(active, true);
+    window.setTimeout(function(){
+      try { cards[active].el.scrollIntoView({block:'start', behavior:'smooth'}); } catch(e){}
+    }, 60);
+  }
+
+  function endRetry(silent){
+    retryIds = [];
+    try { sessionStorage.removeItem(SKEY_RETRY); } catch(e){}
+    renderBanner();
+    toolbar();
+    updateOmr();
+    if(!silent) setMode('all', true);
+  }
+
+  function renderBanner(){
+    var b = $('retryBanner');
+    if(!retryIds.length){ b.hidden = true; return; }
+    b.hidden = false;
+    var doneCount = retryIds.filter(function(n){ return answers[n] != null; }).length;
+    var t = $('retryText');
+    if(doneCount === retryIds.length){
+      t.innerHTML = '오답 <b>' + retryIds.length + '</b>문항 복습 완료!';
+      $('retryQuit').textContent = '끝내기';
+    } else {
+      t.innerHTML = '오답 <b>' + retryIds.length + '</b>문항 다시 푸는 중 · ' + doneCount + '개 완료';
+      $('retryQuit').textContent = '그만하기';
+    }
+  }
+
+  /* ── 모드 · 이동 ─────────────────────────── */
+  function navIds(){
+    return retryIds.length ? retryIds.slice() : QS.map(function(q){ return q.n; });
+  }
+
+  function setMode(m, silent){
+    mode = m;
+    try { sessionStorage.setItem(SKEY_MODE, m); } catch(e){}
+    list.className = 'list ' + (m === 'single' ? 'single' : 'all');
+    $('modeSingle').setAttribute('aria-pressed', m === 'single' ? 'true' : 'false');
+    $('modeAll').setAttribute('aria-pressed', m === 'all' ? 'true' : 'false');
+    $('navRow').hidden = (m !== 'single');
+    QS.forEach(function(q){
+      cards[q.n].el.classList.toggle('active', q.n === active);
+    });
+    updateOmr();
+    toolbar();
+    if(m === 'single' && !silent){
+      window.scrollTo({top: Math.max(0, list.offsetTop - $('bar').offsetHeight - 8), behavior:'smooth'});
+    }
+  }
+
+  function goTo(n, instant){
+    if(!byN[n]) return;
+    active = n;
+    try { sessionStorage.setItem(SKEY_ACTIVE, String(n)); } catch(e){}
+    if(mode !== 'single') setMode('single', true);
+    QS.forEach(function(q){
+      cards[q.n].el.classList.toggle('active', q.n === active);
+    });
+    toolbar();
+    updateOmr();
+    if(instant){
+      window.scrollTo({top: Math.max(0, cards[n].el.getBoundingClientRect().top + window.scrollY - $('bar').offsetHeight - 12)});
+    } else {
+      jump();
+    }
+  }
+
+  function jump(){
+    var c = cards[active];
+    if(!c) return;
+    var y = c.el.getBoundingClientRect().top + window.scrollY - $('bar').offsetHeight - 12;
+    window.scrollTo({top: Math.max(0, y), behavior:'smooth'});
+  }
+
+  function step(dir){
+    var ids = navIds();
+    var idx = ids.indexOf(active);
+    if(idx === -1) idx = 0;
+    var ni = idx + dir;
+    if(ni < 0 || ni >= ids.length) return;
+    active = ids[ni];
+    try { sessionStorage.setItem(SKEY_ACTIVE, String(active)); } catch(e){}
+    QS.forEach(function(q){
+      cards[q.n].el.classList.toggle('active', q.n === active);
+    });
+    toolbar();
+    updateOmr();
+    jump();
+  }
+
+  /* ── 성적표 ──────────────────────────────── */
+  function refreshSheet(){
+    var c = counts();
+    var pct = Math.round(c.right / 25 * 100);
+    $('scoreNum').textContent = c.right;
+    $('scorePt').textContent = pct + '점';
+    $('stRight').textContent = c.right;
+    $('stWrong').textContent = c.wrong;
+    $('stLeft').textContent = c.left;
+
+    var msg;
+    if(c.solved === 0) msg = '아직 시작 전이에요. 보기를 누르면 바로 채점돼요.';
+    else if(c.left > 0) msg = c.solved + '문항 풀었어요. ' + c.left + '문항 남았습니다.';
+    else if(c.right === 25) msg = '완벽해요! 이대로면 기말고사는 문제없어요.';
+    else if(c.right >= 21) msg = '아주 좋아요. 틀린 문제만 한 번 더 보면 충분해요.';
+    else if(c.right >= 16) msg = '잘하고 있어요. 오답 해설을 꼭 확인하세요.';
+    else if(c.right >= 11) msg = '기본은 잡혔어요. 틀린 단원을 교과서에서 다시 정리해요.';
+    else msg = '교과서 170~190쪽을 한 번 더 훑고 다시 풀어 봐요.';
+    $('scoreMsg').textContent = msg;
+    updateOmr();
+  }
+
+  function openModal(el){
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(el){
+    el.hidden = true;
+    if($('sheetModal').hidden && $('confirmModal').hidden){
+      document.body.style.overflow = '';
+    }
+  }
+
+  /* ── 이벤트 ──────────────────────────────── */
+  $('prevBtn').addEventListener('click', function(){ step(-1); });
+  $('nextBtn').addEventListener('click', function(){ step(1); });
+  $('modeSingle').addEventListener('click', function(){ setMode('single'); jump(); });
+  $('modeAll').addEventListener('click', function(){
+    setMode('all');
+    window.scrollTo({top: Math.max(0, list.offsetTop - $('bar').offsetHeight - 8), behavior:'smooth'});
+  });
+
+  function askReset(){ closeModal($('sheetModal')); openModal($('confirmModal')); }
+  $('resetTop').addEventListener('click', askReset);
+  $('resetFoot').addEventListener('click', askReset);
+  $('resetBtn').addEventListener('click', askReset);
+  $('cancelReset').addEventListener('click', function(){ closeModal($('confirmModal')); });
+  $('doReset').addEventListener('click', clearAll);
+
+  $('retryFoot').addEventListener('click', startRetry);
+  $('retryBtn').addEventListener('click', startRetry);
+  $('retryQuit').addEventListener('click', function(){ endRetry(false); window.scrollTo({top:0, behavior:'smooth'}); });
+
+  $('openSheet').addEventListener('click', function(){ refreshSheet(); openModal($('sheetModal')); });
+  $('sheetFoot').addEventListener('click', function(){ refreshSheet(); openModal($('sheetModal')); });
+  $('doneSheet').addEventListener('click', function(){ refreshSheet(); openModal($('sheetModal')); });
+  $('closeSheet').addEventListener('click', function(){ closeModal($('sheetModal')); });
+
+  $('sheetModal').addEventListener('click', function(e){ if(e.target === this) closeModal(this); });
+  $('confirmModal').addEventListener('click', function(e){ if(e.target === this) closeModal(this); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeModal($('sheetModal')); closeModal($('confirmModal')); }
+  });
+
+  /* ── 시작 ────────────────────────────────── */
+  buildCards();
+  buildOmr();
+
+  QS.forEach(function(q){
+    var a = read(q.n);
+    if(a != null) answers[q.n] = a;
+  });
+  try {
+    var m = sessionStorage.getItem(SKEY_MODE);
+    if(m === 'all' || m === 'single') mode = m;
+    var ac = parseInt(sessionStorage.getItem(SKEY_ACTIVE), 10);
+    if(ac >= 1 && ac <= 25) active = ac;
+    var r = JSON.parse(sessionStorage.getItem(SKEY_RETRY) || '[]');
+    if(Array.isArray(r)) retryIds = r.filter(function(n){ return byN[n]; });
+  } catch(e){}
+
+  if(retryIds.length && retryIds.indexOf(active) === -1) active = retryIds[0];
+  if(!retryIds.length){
+    var firstEmpty = QS.filter(function(q){ return answers[q.n] == null; })[0];
+    if(answers[active] != null && firstEmpty) active = firstEmpty.n;
+  }
+
+  setMode(mode, true);
+  paintAll();
+  renderBanner();
+  if(mode === 'single'){
+    QS.forEach(function(q){ cards[q.n].el.classList.toggle('active', q.n === active); });
+    updateOmr();
+  }
+})();
+</script>
+
+<script>
+/* Service Worker 등록 — /exam/ 범위 전용, 오프라인에서도 다시 열림 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function(){});
+  });
+}
+</script>
+</body>
+</html>

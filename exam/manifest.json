@@ -1,0 +1,29 @@
+{
+  "name": "매곡중1 기술·가정 기말 예상문제",
+  "short_name": "기술·가정 시험",
+  "description": "매곡중 1학년 기술·가정 2학기 기말고사 예상문제 25문항",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/exam/",
+  "scope": "/exam/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FAF6EC",
+  "theme_color": "#182742",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
