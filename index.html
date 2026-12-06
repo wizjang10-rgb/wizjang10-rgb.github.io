@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="color-scheme" content="dark">
-<title>통합 현황판 · 미국주식 + 할인정보 + 마트카드</title>
+<title>통합 현황판 · 미국주식 + 할인정보 + 마트카드 + 여행정보</title>
 <style>
 /* ===================== 공통 베이스 (통합 셸) ===================== */
 :root {
@@ -44,14 +44,18 @@ body {
 }
 .mode-switch {
   display: flex;
-  gap: 3px;
+  gap: 2px;
+  justify-content: safe center;
+  overflow-x: auto;
+  scrollbar-width: none;
   background: var(--ui-card);
   border: 1px solid var(--ui-border);
   border-radius: 999px;
   padding: 3px;
 }
+.mode-switch::-webkit-scrollbar { display: none; }
 .mode-btn {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   min-width: 0;
   display: flex;
   align-items: center;
@@ -61,15 +65,14 @@ body {
   border: none;
   color: var(--ui-muted);
   font-family: inherit;
-  font-size: clamp(9.8px, 2.9vw, 12.5px);
+  font-size: clamp(10.2px, 2.9vw, 12.4px);
   font-weight: 800;
-  letter-spacing: -0.3px;
-  padding: 8px 1px;
+  letter-spacing: -0.45px;
+  padding: 8px 5px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
   transition: background .18s ease, color .18s ease, box-shadow .18s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -928,6 +931,183 @@ body {
 .view--mart .ms-link:active { background: rgba(124,92,255,0.28); }
 .view--mart footer { text-align: center; font-size: 10px; color: var(--muted); margin-top: 14px; line-height: 1.75; }
 .view--mart .hidden { display: none !important; }
+
+/* ===================== ✈️ 여행정보 (전용 스코프) ===================== */
+.view--travel {
+    --bg: #0b0f17;
+    --card: #131a26;
+    --card-2: #192232;
+    --border: #243045;
+    --text: #eef2f8;
+    --muted: #8b9bb4;
+    --accent: #7c5cff;
+    --violet: #a78bfa;
+    --hot: #ff6b5c;
+    --warn: #ffb020;
+    --ok: #4ade80;
+    --cool: #4d94ff;
+  }
+.view--travel {background: var(--bg);}
+.view--travel {font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; -webkit-text-size-adjust: 100%;}
+.view--travel header { margin-bottom: 12px; }
+.view--travel .brand { font-size: 19px; font-weight: 900; letter-spacing: -0.5px; white-space: nowrap; }
+.view--travel .brand span { color: var(--violet); }
+.view--travel .sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.view--travel .stamp {
+    display: inline-block; margin-top: 7px; font-size: 10px; font-weight: 800;
+    color: #cbd6ea; background: rgba(124,92,255,0.14); border: 1px solid rgba(124,92,255,0.38);
+    border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+  }
+.view--travel .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 12px 11px; margin-bottom: 11px;
+  }
+.view--travel .card-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; font-weight: 800; margin-bottom: 9px;
+  }
+.view--travel .card-title em { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+/* ---------- KPI ---------- */
+.view--travel .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.view--travel .kpi {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 5px; text-align: center; min-width: 0;
+  }
+.view--travel .kpi-k { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--travel .kpi-v { font-size: 14.5px; font-weight: 900; margin-top: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
+.view--travel .kpi-v small { font-size: 9.5px; font-weight: 800; color: var(--muted); margin-left: 1px; }
+.view--travel .kpi.jpy .kpi-v { color: #ffe08a; }
+.view--travel .kpi.air .kpi-v { color: #9ff0b9; }
+/* ---------- 요약 배너 ---------- */
+.view--travel .verdict {
+    background: linear-gradient(135deg, #171e2e 0%, #211a3d 100%);
+    border: 1px solid #3a2f6b;
+  }
+.view--travel .verdict-row { display: flex; align-items: baseline; gap: 7px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.view--travel .verdict-row:last-child { border-bottom: none; }
+.view--travel .verdict-tag {
+    flex-shrink: 0; font-size: 9.5px; font-weight: 900; color: #ffd9a3;
+    background: rgba(255,176,32,0.16); border-radius: 5px; padding: 2px 5px; white-space: nowrap;
+  }
+.view--travel .verdict-txt { flex: 1; min-width: 0; font-size: 11.5px; line-height: 1.4; word-break: keep-all; }
+.view--travel .verdict-txt b { color: #fff; }
+/* ---------- 도시 한눈에 ---------- */
+.view--travel .city {
+    display: flex; align-items: center; gap: 7px; width: 100%; text-align: left;
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 11px;
+    padding: 9px 9px 9px 10px; margin-bottom: 6px; cursor: pointer;
+    font-family: inherit; color: inherit; -webkit-tap-highlight-color: transparent;
+  }
+.view--travel .city:last-child { margin-bottom: 0; }
+.view--travel .city:active { background: #1f2a3d; }
+.view--travel .ct-flag { flex: 0 0 auto; font-size: 15px; line-height: 1; }
+.view--travel .ct-main { flex: 1 1 auto; min-width: 0; }
+.view--travel .ct-top { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.view--travel .ct-name { font-size: 13px; font-weight: 900; letter-spacing: -0.3px; white-space: nowrap; }
+.view--travel .ct-code { font-size: 9.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.view--travel .ct-note { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; word-break: keep-all; }
+.view--travel .ct-fare { flex: 0 0 auto; text-align: right; }
+.view--travel .ct-fare .f1 { display: block; font-size: 12px; font-weight: 900; color: #9ff0b9; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.view--travel .ct-fare .f2 { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.view--travel .ct-more { flex: 0 0 auto; font-size: 9px; color: #6f8099; align-self: flex-start; }
+/* ---------- 특가 목록 ---------- */
+.view--travel .promo {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
+  }
+.view--travel .promo:last-of-type { border-bottom: none; }
+.view--travel .pr-dday {
+    flex: 0 0 auto; font-size: 9px; font-weight: 900; border-radius: 5px; padding: 2px 4px; white-space: nowrap;
+    background: rgba(255,107,92,0.2); color: #ffb0a8;
+  }
+.view--travel .pr-dday.normal { background: rgba(139,155,180,0.16); color: #c3cfe2; }
+.view--travel .pr-body { flex: 1 1 auto; min-width: 0; }
+.view--travel .pr-top { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.view--travel .pr-air { font-size: 12px; font-weight: 900; letter-spacing: -0.2px; white-space: nowrap; }
+.view--travel .pr-route { flex: 1 1 auto; min-width: 0; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--travel .pr-fare { flex: 0 0 auto; font-size: 11.5px; font-weight: 900; color: #ffe08a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.view--travel .pr-sub { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+/* ---------- 이벤트 ---------- */
+.view--travel .ev {
+    display: flex; align-items: center; gap: 7px; padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06); text-decoration: none; color: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+.view--travel .ev:last-of-type { border-bottom: none; }
+.view--travel .ev-body { flex: 1 1 auto; min-width: 0; }
+.view--travel .ev-name { font-size: 12px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--travel .ev-date { font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.view--travel .ev-city {
+    flex: 0 0 auto; font-size: 9px; font-weight: 900; border-radius: 5px; padding: 2px 5px; white-space: nowrap;
+    background: rgba(124,92,255,0.18); color: #cfc4ff;
+  }
+/* ---------- 3인/중학생 요금 ---------- */
+.view--travel .teen {
+    display: flex; align-items: baseline; gap: 7px; padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06); min-width: 0;
+  }
+.view--travel .teen:last-of-type { border-bottom: none; }
+.view--travel .teen-k { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.view--travel .teen-v { flex: 1 1 auto; min-width: 0; font-size: 10.5px; color: #cbd6ea; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.view--travel .teen-v b { color: #9ff0b9; }
+/* ---------- 팁 ---------- */
+.view--travel .tip { display: flex; gap: 7px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.view--travel .tip:last-of-type { border-bottom: none; }
+.view--travel .tip-ico { flex: 0 0 auto; font-size: 12px; line-height: 1.35; }
+.view--travel .tip-body { flex: 1 1 auto; min-width: 0; }
+.view--travel .tip-t { font-size: 11.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view--travel .tip-d { font-size: 10.5px; color: var(--muted); line-height: 1.45; margin-top: 1px; word-break: keep-all; }
+.view--travel .tip-d b { color: #dbe5f5; }
+.view--travel .tip-d a { color: #9cc8ff; text-decoration: none; font-weight: 700; }
+/* ---------- 하단 안내 ---------- */
+.view--travel .foot-note {
+    font-size: 10px; color: var(--muted); line-height: 1.5; text-align: center;
+    padding: 4px 4px 0; word-break: keep-all;
+  }
+/* ---------- 상세 모달 ---------- */
+.view--travel .modal-back {
+    position: fixed; inset: 0; z-index: 200; display: none;
+    background: rgba(4,7,12,0.72); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  }
+.view--travel .modal-back.open { display: flex; align-items: flex-end; justify-content: center; }
+.view--travel .modal-sheet {
+    width: 100%; max-width: 700px; max-height: 86vh; overflow-y: auto;
+    background: #101725; border-top-left-radius: 18px; border-top-right-radius: 18px;
+    border-top: 1px solid var(--border); padding: 14px 14px 22px;
+  }
+.view--travel .ms-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+.view--travel .ms-title { font-size: 16px; font-weight: 900; letter-spacing: -0.4px; }
+.view--travel .ms-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; word-break: keep-all; }
+.view--travel .ms-close {
+    margin-left: auto; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px;
+    background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+    font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+.view--travel .ms-sec { margin-top: 12px; }
+.view--travel .ms-sec h4 {
+    font-size: 11px; font-weight: 900; color: #cfc4ff; letter-spacing: 0.2px;
+    margin-bottom: 5px;
+  }
+.view--travel .ms-sec li {
+    list-style: none; font-size: 11.5px; line-height: 1.5; color: #dbe5f5;
+    padding-left: 8px; position: relative; margin-bottom: 4px; word-break: keep-all;
+  }
+.view--travel .ms-sec li:before { content: "·"; position: absolute; left: 0; color: #6f8099; }
+.view--travel .ms-sec li b { color: #fff; }
+.view--travel .ms-links { margin-top: 13px; display: flex; flex-direction: column; gap: 6px; }
+.view--travel .ms-link {
+    display: flex; align-items: center; gap: 6px; text-decoration: none;
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; font-size: 11.5px; font-weight: 800; color: #9cc8ff;
+    -webkit-tap-highlight-color: transparent;
+  }
+.view--travel .ms-link:active { background: #1f2a3d; }
+.view--travel .ms-link span { margin-left: auto; font-size: 10px; color: #6f8099; font-weight: 700; white-space: nowrap; }
+@media (max-width: 359px) {
+.view--travel .kpi-v { font-size: 12.5px; }
+.view--travel .ct-name { font-size: 12px; }
+}
 </style>
 <!-- pwa:head:start -->
 <link rel="manifest" href="manifest.json">
@@ -948,6 +1128,7 @@ body {
       <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="market" id="modeBtnMarket">📈 미국주식현황판</button>
       <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="discount" id="modeBtnDiscount">🏷️ 할인정보</button>
       <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="mart" id="modeBtnMart">🛒 마트카드할인정보</button>
+      <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="travel" id="modeBtnTravel">✈️ 여행정보</button>
     </div>
     <div class="mode-hint">← 본문을 좌우로 밀면 화면이 바뀝니다 →</div>
   </div>
@@ -1612,6 +1793,289 @@ body {
       <button type="button" class="ms-close" id="mcClose" aria-label="닫기">✕</button>
     </div>
     <div id="mcBody"></div>
+  </div>
+</div>
+  </div>
+
+  <div class="view view--travel" id="viewTravel" data-view="travel" hidden>
+<header>
+  <div class="brand">✈️ <span>일본 여행정보</span></div>
+  <div class="sub">김해(부산) 출발 · 후쿠오카 · 오사카 · 도쿄 · 삿포로</div>
+  <div class="stamp">2026-12-06(일) 11:00 기준 · 3인 가족(성인2+중1) · 100엔 818원</div>
+</header>
+
+<div class="card">
+  <div class="kpi-grid">
+    <div class="kpi jpy"><div class="kpi-k">엔화 100엔</div><div class="kpi-v">818<small>원</small></div></div>
+    <div class="kpi air"><div class="kpi-k">김해발 편도</div><div class="kpi-v">10.3<small>만원~</small></div></div>
+    <div class="kpi"><div class="kpi-k">진행 특가</div><div class="kpi-v">6<small>건</small></div></div>
+    <div class="kpi"><div class="kpi-k">3인 왕복</div><div class="kpi-v">61.5<small>만원~</small></div></div>
+  </div>
+</div>
+
+<div class="card verdict">
+  <div class="card-title">한 줄 결론 <em>12월 6일 기준</em></div>
+  <div class="verdict-row">
+    <span class="verdict-tag">가까운 곳</span>
+    <span class="verdict-txt"><b>후쿠오카</b> — 비행 1시간, 이스타 편도 <b>102,500원~</b>(수하물 15kg 포함, 12/7까지). 3인 왕복 약 <b>61만5천원</b></span>
+  </div>
+  <div class="verdict-row">
+    <span class="verdict-tag">테마파크</span>
+    <span class="verdict-txt"><b>오사카</b> — 이스타 편도 <b>102,500원~</b>, USJ 겨울 이벤트 1/17까지. 중학생은 USJ <b>어른 요금</b>(9,400엔~)</span>
+  </div>
+  <div class="verdict-row">
+    <span class="verdict-tag">겨울 감성</span>
+    <span class="verdict-txt"><b>삿포로</b> — 제주항공 편도 <b>111,700원~</b>, 화이트 일루미네이션 오도리 <b>12/25까지</b>. 예약 <b>12/7 마감</b></span>
+  </div>
+  <div class="verdict-row">
+    <span class="verdict-tag">도시 구경</span>
+    <span class="verdict-txt"><b>도쿄</b> — 제주항공 부산-나리타 편도 <b>117,400원~</b> + 코드 10%, 디즈니 크리스마스 <b>12/25까지</b></span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">도시 한눈에 <em>눌러서 상세·특가·명소</em></div>
+
+  <button type="button" class="city" data-tv="fuk">
+    <span class="ct-flag">🍜</span>
+    <span class="ct-main">
+      <span class="ct-top"><span class="ct-name">후쿠오카</span><span class="ct-code">FUK · 1시간</span></span>
+      <span class="ct-note">하카타 크리스마스 마켓 12/25까지 · 모츠나베</span>
+    </span>
+    <span class="ct-fare"><span class="f1">102,500원~</span><span class="f2">3인 왕복 61.5만</span></span>
+    <span class="ct-more">▾</span>
+  </button>
+
+  <button type="button" class="city" data-tv="osa">
+    <span class="ct-flag">🎢</span>
+    <span class="ct-main">
+      <span class="ct-top"><span class="ct-name">오사카</span><span class="ct-code">KIX · 1시간30분</span></span>
+      <span class="ct-note">USJ 겨울 1/17까지 · 교토 30분 연계</span>
+    </span>
+    <span class="ct-fare"><span class="f1">102,500원~</span><span class="f2">3인 왕복 61.5만</span></span>
+    <span class="ct-more">▾</span>
+  </button>
+
+  <button type="button" class="city" data-tv="tyo">
+    <span class="ct-flag">🏙️</span>
+    <span class="ct-main">
+      <span class="ct-top"><span class="ct-name">도쿄</span><span class="ct-code">NRT · 2시간</span></span>
+      <span class="ct-note">디즈니 크리스마스 12/25까지 · 시부야 스카이</span>
+    </span>
+    <span class="ct-fare"><span class="f1">117,400원~</span><span class="f2">3인 왕복 70.4만</span></span>
+    <span class="ct-more">▾</span>
+  </button>
+
+  <button type="button" class="city" data-tv="cts">
+    <span class="ct-flag">❄️</span>
+    <span class="ct-main">
+      <span class="ct-top"><span class="ct-name">삿포로</span><span class="ct-code">CTS · 2시간20분</span></span>
+      <span class="ct-note">화이트 일루미네이션 · 눈축제는 2월</span>
+    </span>
+    <span class="ct-fare"><span class="f1">111,700원~</span><span class="f2">3인 왕복 67.0만</span></span>
+    <span class="ct-more">▾</span>
+  </button>
+</div>
+
+<div class="card">
+  <div class="card-title">진행 중인 특가 <em>김해 출발 · 12/6 확인</em></div>
+
+  <a class="promo" href="https://flyit.co.kr/destinations/%EC%98%A4%EC%82%AC%EC%B9%B4" target="_blank" rel="noopener">
+    <span class="pr-dday">D-1</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">이스타</span><span class="pr-route">김해→후쿠오카·오사카</span><span class="pr-fare">102,500원~</span></span>
+      <span class="pr-sub">위탁 15kg 포함 · 판매 ~12/7 · 탑승 ~1/31</span>
+    </span>
+  </a>
+
+  <a class="promo" href="https://flyit.co.kr/destinations/%EC%82%BF%ED%8F%AC%EB%A1%9C" target="_blank" rel="noopener">
+    <span class="pr-dday">D-1</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">제주항공</span><span class="pr-route">김해→삿포로</span><span class="pr-fare">111,700원~</span></span>
+      <span class="pr-sub">코드 10% 추가 · 예약 ~12/7 · 출발 ~3/1</span>
+    </span>
+  </a>
+
+  <a class="promo" href="https://flyit.co.kr/events/848" target="_blank" rel="noopener">
+    <span class="pr-dday">D-2</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">제주항공</span><span class="pr-route">김해→도쿄(나리타)</span><span class="pr-fare">117,400원~</span></span>
+      <span class="pr-sub">코드 '도쿄찬스복사' 10% · 예약 ~12/8</span>
+    </span>
+  </a>
+
+  <a class="promo" href="https://flyit.co.kr/events/857" target="_blank" rel="noopener">
+    <span class="pr-dday normal">~12/13</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">진에어</span><span class="pr-route">국제선 전 노선</span><span class="pr-fare">최대 15%↓</span></span>
+      <span class="pr-sub">조회 시 자동 할인 · 카카오페이 최대 3만원</span>
+    </span>
+  </a>
+
+  <a class="promo" href="https://flyit.co.kr/events/837" target="_blank" rel="noopener">
+    <span class="pr-dday normal">~12/13</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">티웨이</span><span class="pr-route">김해→오사카·삿포로·후쿠오카</span><span class="pr-fare">최대 5%↓</span></span>
+      <span class="pr-sub">DEC26 자동 적용 · 쿠폰 1.5만/3만원</span>
+    </span>
+  </a>
+
+  <a class="promo" href="https://flyit.co.kr/events/853" target="_blank" rel="noopener">
+    <span class="pr-dday normal">진행</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">에어부산</span><span class="pr-route">KB국민카드 결제</span><span class="pr-fare">최대 3만원↓</span></span>
+      <span class="pr-sub">후쿠오카·오사카 2만원 · 삿포로 3만원</span>
+    </span>
+  </a>
+
+  <a class="promo" href="https://kr.trip.com/flights/airport-pus-fuk/" target="_blank" rel="noopener">
+    <span class="pr-dday normal">참고</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">최근 최저</span><span class="pr-route">김해→후쿠오카 12/28</span><span class="pr-fare">73,400원</span></span>
+      <span class="pr-sub">트립닷컴 검색 최저 · 12/6 확인</span>
+    </span>
+  </a>
+
+  <a class="promo" href="https://catchfrog.ai/deals/busan-to-osaka" target="_blank" rel="noopener">
+    <span class="pr-dday normal">참고</span>
+    <span class="pr-body">
+      <span class="pr-top"><span class="pr-air">최근 최저</span><span class="pr-route">김해→오사카 12/26</span><span class="pr-fare">69,800원</span></span>
+      <span class="pr-sub">캐치프로그 집계 · 12/5 기준</span>
+    </span>
+  </a>
+</div>
+
+<div class="card">
+  <div class="card-title">12월~겨울 이벤트 <em>중학생과 함께</em></div>
+
+  <a class="ev" href="https://www.sapporo.travel/ko/event/event-list/sapporo_white_illumination/" target="_blank" rel="noopener">
+    <span class="ev-city">삿포로</span>
+    <span class="ev-body">
+      <span class="ev-name">화이트 일루미네이션</span>
+      <span class="ev-date">오도리 11/20~12/25 · 역앞·아카프라 ~2027/3/14 · 16:30~22:00</span>
+    </span>
+  </a>
+
+  <a class="ev" href="https://gofukuoka.jp/ko/events/detail/4da373e0-4f66-471c-a226-a2aef23eedc9" target="_blank" rel="noopener">
+    <span class="ev-city">후쿠오카</span>
+    <span class="ev-body">
+      <span class="ev-name">하카타 크리스마스 마켓</span>
+      <span class="ev-date">11/7~12/25 · JR하카타역 앞 광장 · 무료 · 평일 16시~ 주말 12시~</span>
+    </span>
+  </a>
+
+  <a class="ev" href="https://www.jrhakatacity.com/contents/2026illumination/" target="_blank" rel="noopener">
+    <span class="ev-city">후쿠오카</span>
+    <span class="ev-body">
+      <span class="ev-name">빛의 거리 하카타</span>
+      <span class="ev-date">11/3~2027/1/11 · 17:00~23:00 · 전구 80만개 · 15분마다 쇼</span>
+    </span>
+  </a>
+
+  <a class="ev" href="https://www.usj.co.jp/company/news/2026/0914_2/" target="_blank" rel="noopener">
+    <span class="ev-city">오사카</span>
+    <span class="ev-body">
+      <span class="ev-name">USJ 유니버설 홀리데이 원더스</span>
+      <span class="ev-date">11/13~2027/1/17 · 나이트쇼 11/25~1/11 · 조이 오브 라이츠 부활</span>
+    </span>
+  </a>
+
+  <a class="ev" href="https://www.tokyodisneyresort.jp/kr/topics/event/christmas2026/tdl.html" target="_blank" rel="noopener">
+    <span class="ev-city">도쿄</span>
+    <span class="ev-body">
+      <span class="ev-name">디즈니 크리스마스</span>
+      <span class="ev-date">11/11~12/25 · 랜드·씨 동시 · 토이즈 원더러스 크리스마스 퍼레이드</span>
+    </span>
+  </a>
+
+  <a class="ev" href="https://www.snowfes.com/" target="_blank" rel="noopener">
+    <span class="ev-city">삿포로</span>
+    <span class="ev-body">
+      <span class="ev-name">삿포로 눈축제(2027)</span>
+      <span class="ev-date">2027/2/4~2/11 · 오도리 1~11초메·스스키노·츠도무 · 무료</span>
+    </span>
+  </a>
+</div>
+
+<div class="card">
+  <div class="card-title">3인 · 중학생 요금 <em>여기는 나이 구분 다름</em></div>
+
+  <div class="teen"><span class="teen-k">항공권</span><span class="teen-v">만 12세 이상 <b>성인 운임</b> (3인 모두)</span></div>
+  <div class="teen"><span class="teen-k">USJ</span><span class="teen-v">어른 9,400~11,900엔 · 3인 23~29만</span></div>
+  <div class="teen"><span class="teen-k">디즈니</span><span class="teen-v"><b>청소년</b> 7,400엔~ · 어른 10,900~</span></div>
+  <div class="teen"><span class="teen-k">오사카 주유패스</span><span class="teen-v">어른 3,500엔 · <b>어린이권 없음</b></span></div>
+  <div class="teen"><span class="teen-k">시부야 스카이</span><span class="teen-v">12세 이상 어른 2,700엔(~14:59) / 3,400엔(15시~)</span></div>
+  <div class="teen"><span class="teen-k">지하철 1일권</span><span class="teen-v">후쿠오카 640엔 · 삿포로 830엔</span></div>
+</div>
+
+<div class="card">
+  <div class="card-title">절약 · 실용 팁 <em>12월 기준 바뀐 것</em></div>
+
+  <div class="tip">
+    <span class="tip-ico">💴</span>
+    <span class="tip-body">
+      <span class="tip-t">환율 100엔 = 818원 (12/4 종가)</span>
+      <span class="tip-d">1만엔 <b>81,800원</b> · 3만엔 <b>245,400원</b>. 최근 한 달 8.18~8.44원 사이, 지금이 낮은 편(<a href="https://finance.yahoo.com/quote/JPYKRW%3DX" target="_blank" rel="noopener">차트</a>)</span>
+    </span>
+  </div>
+
+  <div class="tip">
+    <span class="tip-ico">🧾</span>
+    <span class="tip-body">
+      <span class="tip-t">면세가 11/1부터 '출국 환급'으로 변경</span>
+      <span class="tip-d">매장에서 <b>세금 포함 결제</b> → 출국 때 짐 부치기 전 <b>세관 키오스크</b>에서 확인 → 환급. 구매일로부터 90일 안(<a href="https://www.narita-airport.jp/ko/news/refund/" target="_blank" rel="noopener">나리타 안내</a>)</span>
+    </span>
+  </div>
+
+  <div class="tip">
+    <span class="tip-ico">📱</span>
+    <span class="tip-body">
+      <span class="tip-t">Visit Japan Web 미리 등록</span>
+      <span class="tip-d">입국심사·세관신고 QR을 한 번에. 3인 각자 등록하고 동반가족으로 묶으면 한 화면에서 제시(<a href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener">vjw.digital.go.jp</a>)</span>
+    </span>
+  </div>
+
+  <div class="tip">
+    <span class="tip-ico">🛍️</span>
+    <span class="tip-body">
+      <span class="tip-t">돈키호테 5~7% · 빅카메라 7/5/3%</span>
+      <span class="tip-d">돈키호테는 세금 포함 11,000엔↑ 5%·33,000엔↑ 7%, <b>캡처 불가</b>라 매장에서 실시간 화면 제시. 빅카메라는 가전 7%·약/화장품 5%(<a href="https://livejapan.com/ko/article-a0005736/" target="_blank" rel="noopener">쿠폰</a>)</span>
+    </span>
+  </div>
+
+  <div class="tip">
+    <span class="tip-ico">🚇</span>
+    <span class="tip-body">
+      <span class="tip-t">교통패스는 도시마다 다름</span>
+      <span class="tip-d">오사카 주유패스 1day 3,500엔(약 40곳 입장+지하철), 도쿄 지하철 24/48/72시간 1,000/1,500/2,000엔, 후쿠오카 지하철 640엔</span>
+    </span>
+  </div>
+
+  <div class="tip">
+    <span class="tip-ico">📶</span>
+    <span class="tip-body">
+      <span class="tip-t">eSIM은 출발 전 설치·개통 확인</span>
+      <span class="tip-d">한국에서 QR 설치 후 현지 도착 때 켜면 바로 사용. 3인은 <b>각자 eSIM</b> 또는 1명 핫스팟 — 지도·환율·QR 제시가 계속 필요</span>
+    </span>
+  </div>
+</div>
+
+<div class="foot-note">
+  기준 2026-12-06(일) · 환율 12/4 종가 · 에어부산·진에어·제주항공·티웨이·이스타 공식 특가 페이지와 플라잇(flyit.co.kr) 정리본, 각 시설 공식 안내 확인<br>
+  운임은 편도 총액(유류할증료·공항시설사용료 포함) 기준이며 좌석·환율에 따라 달라집니다 · 항목을 누르면 상세와 원문이 열립니다
+</div>
+
+<!-- ===== 상세 모달 ===== -->
+<div class="modal-back" id="tvModal" role="dialog" aria-modal="true" aria-labelledby="tvTitle">
+  <div class="modal-sheet">
+    <div class="ms-head">
+      <div>
+        <div class="ms-title" id="tvTitle">상세</div>
+        <div class="ms-sub" id="tvSub"></div>
+      </div>
+      <button type="button" class="ms-close" id="tvClose" aria-label="닫기">✕</button>
+    </div>
+    <div id="tvBody"></div>
   </div>
 </div>
   </div>
@@ -5432,22 +5896,216 @@ const MC = {
 })();
 </script>
 
+<!-- ===== 여행정보 스크립트 (원본 그대로 + IIFE 격리) ===== -->
+<script>
+/* ===== 여행정보: IIFE로 격리 (전역 오염 없음) ===== */
+(function () {
+const TV = {
+  fuk: {
+    city: "후쿠오카", code: "FUK", tone: "가장 가깝고 저렴",
+    title: "김해 → 후쿠오카 · 1시간",
+    sub: "편도 102,500원~ · 3인 왕복 615,000원",
+    secs: [
+      ["진행 중 특가", [
+        "이스타항공 12~1월 임박특가: 김해-후쿠오카 편도 총액 102,500원~, 위탁수하물 15kg 포함, 판매 12/1 10시~12/7, 탑승 12/1~2027/1/31, 선착순",
+        "에어부산 KB국민카드 결제혜택: 왕복 운임 10만원 이상 결제 시 2만원 할인 (12/3 게시, KB국민카드 보유 시)",
+        "진에어 국제선 최대 15%: 판매 12/3~12/13, 국제선은 조회 시 자동 적용, 카카오페이 결제 최대 3만원 추가",
+        "티웨이 2026 연말 선물전: 할인코드 DEC26, 김해 출발 후쿠오카 약 4%, 예약 ~12/13, 탑승 12/1~2027/2/28(성수기 제외)"
+      ]],
+      ["3인 계산", [
+        "이스타 편도 102,500원 기준 → 1인 왕복 약 205,000원 → 3인 약 615,000원 (전원 성인 운임)",
+        "최근 실제 검색 최저는 73,400원(트립닷컴, 12/28 출발 티웨이)까지 내려옴 — 날짜가 맞으면 이쪽이 더 쌉니다"
+      ]],
+      ["12월 명소·먹거리", [
+        "하카타 크리스마스 마켓 11/7~12/25, JR하카타역 앞 광장, 무료, 평일 16~23시·주말 12~23시",
+        "빛의 거리 하카타 11/3~2027/1/11 17~23시, 전구 80만개, 새 상징물 하카타리움은 15분마다 라이팅 쇼",
+        "모츠나베·하카타 라멘·나카스 야타이 — 중학생과 저녁 한 끼로 무난",
+        "유후인·벳푸 온천은 JR 특급으로 2시간 안팎, 하루 코스로 가능",
+        "캐널시티 하카타(실내 쇼핑·라멘), 다자이후 텐만구, 후쿠오카 공항→하카타역은 지하철 2정거장(약 5분)"
+      ]],
+      ["주의", [
+        "특가 운임은 무료 위탁수하물이 없는 경우가 많습니다. 이스타 이번 특가는 15kg 포함이라 짐 있는 가족 여행에 유리",
+        "연말(12/24~25, 12/31~1/4)은 항공사 쿠폰·할인코드 적용에서 빠지는 구간이 있습니다"
+      ]]
+    ],
+    links: [
+      ["스카이스캐너 김해→후쿠오카 (성인 3인)", "https://www.skyscanner.co.kr/transport/flights/pus/fuk/?adults=3&oym=2612"],
+      ["이스타항공 예약", "https://www.eastarjet.com/"],
+      ["에어부산 이벤트", "https://www.airbusan.com/"],
+      ["하카타 크리스마스 마켓 공식", "https://gofukuoka.jp/ko/events/detail/4da373e0-4f66-471c-a226-a2aef23eedc9"]
+    ]
+  },
+  osa: {
+    city: "오사카", code: "KIX", tone: "테마파크·교토 연계",
+    title: "김해 → 오사카(간사이) · 1시간 30분",
+    sub: "편도 102,500원~ · 3인 왕복 615,000원",
+    secs: [
+      ["진행 중 특가", [
+        "이스타항공: 김해-오사카 편도 총액 102,500원~, 위탁 15kg 포함, 판매 ~12/7, 탑승 ~2027/1/31",
+        "진에어 국제선 최대 15%: 판매 12/3~12/13, 조회 시 자동 할인",
+        "티웨이 DEC26: 김해 출발 오사카 약 5%, 예약 ~12/13, 탑승 ~2027/2/28",
+        "피치·에어부산·제주항공도 김해-간사이 직항 운항 — 시간대 비교용으로 함께 조회"
+      ]],
+      ["3인 계산 + 대표 입장권", [
+        "항공 3인 왕복 약 615,000원 (이스타 편도 102,500원 ×2 ×3인)",
+        "USJ 1일권 12월: 어른(12세 이상) 9,400~11,900엔 → 3인 28,200~35,700엔 = 약 230,676~292,026원",
+        "항공 + USJ 3인 = 약 845,676~907,026원 (숙박·식비 제외)"
+      ]],
+      ["12월 명소·먹거리", [
+        "USJ '유니버설 홀리데이 원더스' 2026/11/13~2027/1/17, 나이트쇼 '라이트 업 더 나이트' 11/25~1/11, '조이 오브 라이츠' 9년 만에 부활 — 중학생과 가장 잘 맞는 일정",
+        "교토는 오사카에서 특급으로 30분 안팎 — 아라시야마·기요미즈데라 당일치기",
+        "도톤보리·신사이바시 먹거리(타코야키·쿠시카츠), 오사카성, 우메다 스카이빌딩 전망대",
+        "오사카 주유패스 1day 3,500엔 / 2day 5,000엔 — 약 40곳 입장 + 지하철·버스 무제한, 어린이권 없음"
+      ]],
+      ["주의", [
+        "USJ는 입장일 지정권이고 인기일은 일찍 매진됩니다. 12/25~30이 가장 비싼 구간",
+        "주유패스는 이용 시작을 오전 3시 이후에 눌러야 그날 하루로 계산됩니다"
+      ]]
+    ],
+    links: [
+      ["스카이스캐너 김해→오사카 (성인 3인)", "https://www.skyscanner.co.kr/transport/flights/pus/kix/?adults=3&oym=2612"],
+      ["USJ 공식 (겨울 이벤트)", "https://www.usj.co.jp/company/news/2026/0914_2/"],
+      ["오사카 주유패스", "https://osaka-amazing-pass.com/kr/howto_about_1day.html"],
+      ["이스타항공 예약", "https://www.eastarjet.com/"]
+    ]
+  },
+  tyo: {
+    city: "도쿄", code: "NRT", tone: "도시·디즈니",
+    title: "김해 → 도쿄(나리타) · 2시간",
+    sub: "편도 117,400원~ · 3인 왕복 704,400원",
+    secs: [
+      ["진행 중 특가", [
+        "제주항공 시즈오카&도쿄 특가: 김해-나리타 편도 총액 117,400원~, 할인코드 '도쿄찬스복사' 최대 10%, 예약 12/2~12/8, 출발 12/7~2027/3/27",
+        "에어부산 KB국민카드: 도쿄(김해 출발) 왕복 10만원 이상 결제 시 2만원 할인",
+        "진에어 국제선 최대 15% (12/3~12/13) — 김해발 도쿄편 운항 여부는 조회로 확인",
+        "티웨이 할인코드는 김해 출발 일본 노선이 오사카·후쿠오카·삿포로만이라 도쿄는 대상 아님"
+      ]],
+      ["3인 계산 + 입장권", [
+        "항공 3인 왕복 약 704,400원 (제주항공 편도 117,400원 ×2 ×3인, 코드 할인 전)",
+        "디즈니 1데이 패스포트 12월: 어른 10,900~12,400엔, 청소년(12~17세) 7,400엔~ — 중학생은 청소년 요금",
+        "시부야 스카이: 어른 2,700엔(14:59까지 입장)·3,400엔(15시 이후)"
+      ]],
+      ["12월 명소·먹거리", [
+        "디즈니 크리스마스 11/11~12/25 (랜드·씨), 퍼레이드 '토이즈 원더러스 크리스마스', 스타브라이트 크리스마스 불꽃",
+        "시부야 스카이 10:00~22:30(최종 입장 21:20), 229m 옥상에서 스크램블 교차로 내려다보기 — 해질 무렵이 인기",
+        "아사쿠사·스카이트리, 하라주쿠·시부야, 아키하바라 — 중학생 관심사로 나눠 반나절씩",
+        "도쿄 지하철 24/48/72시간권 1,000/1,500/2,000엔 (JR·공항철도 제외)"
+      ]],
+      ["주의", [
+        "디즈니 표는 입장일 2개월 전 같은 날 14시부터 판매, 날짜별 가격이 다릅니다",
+        "시부야 스카이는 웹에서 매진되면 현장도 매진 — 2주 전 0시에 예약"
+      ]]
+    ],
+    links: [
+      ["스카이스캐너 김해→나리타 (성인 3인)", "https://www.skyscanner.co.kr/transport/flights/pus/nrt/?adults=3&oym=2612"],
+      ["제주항공 도쿄 특가", "https://flyit.co.kr/events/848"],
+      ["도쿄디즈니 크리스마스 공식", "https://www.tokyodisneyresort.jp/kr/topics/event/christmas2026/tdl.html"],
+      ["시부야 스카이 공식", "https://www.shibuya-scramble-square.com/sky/"],
+      ["도쿄 메트로 패스", "https://www.tokyometro.jp/lang_kr/ticket/value/travel/index.html"]
+    ]
+  },
+  cts: {
+    city: "삿포로", code: "CTS", tone: "눈·일루미네이션",
+    title: "김해 → 삿포로(신치토세) · 2시간 20분",
+    sub: "편도 111,700원~ · 3인 왕복 670,200원",
+    secs: [
+      ["진행 중 특가", [
+        "제주항공 겨울 홋카이도: 김해-삿포로 편도 총액 111,700원~, 할인코드 최대 10%, 예약 11/30~12/7, 출발 12/1~2027/3/1",
+        "이스타항공: 김해-삿포로 편도 총액 162,200원~, 위탁 15kg 포함, 판매 ~12/7, 탑승 ~2027/1/31",
+        "티웨이 DEC26: 김해 출발 삿포로 약 5%, 예약 ~12/13",
+        "에어부산 KB국민카드: 삿포로 왕복 10만원 이상 결제 시 3만원 할인"
+      ]],
+      ["3인 계산", [
+        "항공 3인 왕복 약 670,200원 (제주항공 편도 111,700원 ×2 ×3인, 코드 할인 전)",
+        "이스타 기준으로는 3인 왕복 약 973,200원 — 제주항공 특가가 12/7까지라 먼저 비교"
+      ]],
+      ["12월 명소·먹거리", [
+        "삿포로 화이트 일루미네이션 11/20~ : 오도리 공원 12/25까지, 삿포로역 앞·아카프라 등은 2027/3/14까지, 16:30~22:00(12/23~25는 자정까지)",
+        "오도리 2초메 뮌헨 크리스마스 마켓 11:00~21:00 — 핫와인·소시지, 중학생도 구경 재미",
+        "삿포로 눈축제는 2027/2/4~2/11 예정, 12월에는 아직 열리지 않습니다",
+        "스스키노·라멘 요코초, 니조시장 해산물, 시로이코이비토 파크(체험), 오도리 공원 눈놀이",
+        "삿포로 지하철 1일권 830엔(어린이 420엔), 토·일·공휴일·연말연시는 도니치카 520엔(어린이 260엔)"
+      ]],
+      ["주의", [
+        "12월 삿포로는 영하권 — 방한복·핫팩 필수, 미끄럼 방지 신발이 체감을 바꿉니다",
+        "제주항공 삿포로 할인코드는 다구간(하코다테+삿포로) 구매 시 적용되지 않습니다"
+      ]]
+    ],
+    links: [
+      ["스카이스캐너 김해→삿포로 (성인 3인)", "https://www.skyscanner.co.kr/transport/flights/pus/cts/?adults=3&oym=2612"],
+      ["제주항공 삿포로 특가", "https://flyit.co.kr/events/826"],
+      ["삿포로 화이트 일루미네이션", "https://www.sapporo.travel/ko/event/event-list/sapporo_white_illumination/"],
+      ["삿포로 눈축제 공식", "https://www.snowfes.com/"]
+    ]
+  }
+};
+
+function tvOpen(key) {
+  var d = TV[key];
+  if (!d) return;
+  document.getElementById("tvTitle").textContent = d.title;
+  document.getElementById("tvSub").textContent = d.city + " · " + d.tone + " · " + d.sub;
+  var html = "";
+  d.secs.forEach(function (sec) {
+    html += '<div class="ms-sec"><h4>' + sec[0] + "</h4><ul>";
+    sec[1].forEach(function (line) { html += "<li>" + line + "</li>"; });
+    html += "</ul></div>";
+  });
+  if (d.links && d.links.length) {
+    html += '<div class="ms-links">';
+    d.links.forEach(function (l) {
+      html += '<a class="ms-link" href="' + l[1] + '" target="_blank" rel="noopener">' +
+              l[0] + "<span>열기 ↗</span></a>";
+    });
+    html += "</div>";
+  }
+  document.getElementById("tvBody").innerHTML = html;
+  document.getElementById("tvModal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function tvClose() {
+  document.getElementById("tvModal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+(function () {
+  var btns = document.querySelectorAll("[data-tv]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function () { tvOpen(this.getAttribute("data-tv")); });
+  }
+  document.getElementById("tvClose").addEventListener("click", tvClose);
+  document.getElementById("tvModal").addEventListener("click", function (e) {
+    if (e.target === this) tvClose();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") tvClose();
+  });
+})();
+
+/* 모달 핸들러 노출 */
+window.tvOpen = tvOpen;
+window.tvClose = tvClose;
+})();
+</script>
+
 <!-- ===== 통합 셸 (모드 전환·스와이프) ===== -->
 <script>
 /* ============================================================
-   통합 셸: 상단 3탭 전환 + 좌우 스와이프 + 마지막 화면 기억
+   통합 셸: 상단 4탭 전환 + 좌우 스와이프 + 마지막 화면 기억
    ============================================================ */
 (function () {
   var STORE_KEY = "unified_dashboard_mode_v1";
-  var MODES = ["market", "discount", "mart"];
+  var MODES = ["market", "discount", "mart", "travel"];
   var viewEls = {
     market: document.getElementById("viewMarket"),
     discount: document.getElementById("viewDiscount"),
-    mart: document.getElementById("viewMart")
+    mart: document.getElementById("viewMart"),
+    travel: document.getElementById("viewTravel")
   };
   var buttons = Array.prototype.slice.call(document.querySelectorAll(".mode-btn"));
   var current = "market";
-  var scrollMem = { market: 0, discount: 0, mart: 0 };
+  var scrollMem = { market: 0, discount: 0, mart: 0, travel: 0 };
   var ANIM = ["anim-next", "anim-prev"];
 
   function applyMode(m, opts) {
