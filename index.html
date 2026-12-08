@@ -501,6 +501,26 @@ body {
 .view--market .ocx-gloss.open .ocx-gloss-btn .arw { transform: rotate(180deg); }
 .view--market .ocx-gloss-body { display: none; padding-top: 7px; }
 .view--market .ocx-gloss.open .ocx-gloss-body { display: block; }
+/* 📘 접이식 설명 블록 (평소 접힘 → 버튼 누르면 펼침) */
+.view--market .fold { margin-top: 6px; }
+.view--market .fold-btn {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 9px 11px; color: var(--text); font-family: inherit;
+    font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+.view--market .fold-btn > span:first-child {
+    min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+.view--market .fold-btn .arw { flex: 0 0 auto; color: var(--muted); font-size: 11px; transition: transform .18s ease; }
+.view--market .fold.open .fold-btn .arw { transform: rotate(180deg); }
+.view--market .fold-body { display: none; padding: 8px 10px 2px; }
+.view--market .fold.open .fold-body { display: block; }
+@media (max-width: 400px) {
+.view--market .fold-btn { font-size: 11px; padding: 8px 9px; gap: 6px; letter-spacing: -0.2px; }
+.view--market .fold-btn .arw { font-size: 10px; }
+}
 .view--market .ocx-term {
     background: var(--card-2); border: 1px solid var(--border); border-radius: 9px;
     padding: 8px 10px; margin-top: 6px; font-size: 11.5px; line-height: 1.55;
@@ -1293,16 +1313,22 @@ body {
     <div class="grid-2" id="liqGrid"></div>
     <div class="mini-box" style="margin-top:8px;" id="aiCdsBox"></div>
     <div class="mini-box" style="margin-top:8px;">
-      <div class="mini-name" style="margin-bottom:6px;font-weight:700;color:var(--text);">📘 프로 투자자 핵심 지표 쉬운 설명 &amp; 기준선</div>
-      <ul class="note-list" style="font-size:12px;">
-        <li><strong>미국 M2 통화량 (돈의 총량):</strong> 시중에 풀린 돈의 크기. <strong>전년비(YoY) +4~6% 증가</strong>는 유동성 공급(주식 우호적), 마이너스 전환은 유동성 수축 신호입니다. (최신 10월 <strong>$23.53조</strong> · YoY <strong>+5.90%</strong> · 다음 발표 12/22)</li>
-        <li><strong>연준 순유동성 (총자산 − RRP − TGA):</strong> 실제로 시장에 흘러나온 달러 유동성. <strong>WALCL $6.738조(12/2) − TGA $0.872조(12/4) − RRP $6.9억(12/7) = $5.865조</strong>. 직전 계산(12/3 기준 $5.849조)보다 0.016조 늘었는데, TGA가 $0.888조에서 $0.872조로 줄어든 몫입니다(연준 총자산은 12/2 이후 발표 전). 역레포(RRP)는 6.9억 달러로 사실상 소진 상태입니다.</li>
-        <li><strong class="up">하이일드 스프레드 (부도 위험 프리미엄):</strong> 정크본드 금리 − 국채 금리 차이. <strong>3.0% 이하</strong>면 안심, <strong>3.5~4.0% 이상 확대</strong>되면 자금 경색 경계 구간으로 봅니다. (최신 12/4 <strong>3.55%</strong> · 12/3 3.48%에서 하루 만에 +7bp, 11/25 3.77% 대비로는 −22bp — 이틀 연속 주가가 밀린 뒤라 3.5% 아래로 다시 내려가는지가 관건입니다)</li>
-        <li><strong>CDS 프리미엄 (부도 보험료):</strong> 100bp = 1%로, 수치가 오를수록 해당 국가·기업의 신용 위험이 커진다는 뜻입니다. <strong>국가</strong>는 한국 20~30bp대(최근 확인 12/3 <strong>22.42bp</strong>)·미국 <strong>34.90bp</strong>(11/25)로 안정권. 반면 <strong>AI 자금조달 기업</strong>은 오라클이 <strong>392bp</strong>(12/4, DTCC 5년물 2건)로 주간 +26bp·한 달 +86bp 오르며 확인된 전 구간에서 <strong>사상 최고</strong>를 새로 썼고, 2031년물 8%대 후반·2036년물 8.9%대도 역대 최고 수준입니다. 코어위브는 <strong>1,208bp</strong>(12/4, DTCC 5년물 4건 환산 · 주간 −112bp, 한 달 +100bp)로 최근 128거래일 중 상위 1% — 1,000bp 이상 '디스트레스드(부도 우려)' 구간이고 5년 부도확률은 68%대로 계산됩니다. 무보증 2032년물 수익률은 <strong>약 16%</strong>이고, 12/7에는 주식·채권 일괄등록신고서(shelf)를 내며 주가가 −5.65% 빠졌습니다. 하이일드가 3.55%로 벌어진 것과 함께, AI 자금조달 기업의 신용 경계가 다시 넓어지는지 봐야 합니다.</li>
-        <li><strong>10년 실질금리 (TIPS):</strong> 명목금리에서 기대인플레를 뺀 진짜 금리 부담. <strong>2.0% 이상 고착</strong> 시 나스닥·반도체 밸류에이션(PER)에 하방 압력을 줍니다. (12/4 <strong>2.90%</strong> = 명목 5.01%(美 재무부 10년 · 야후 ^TNX 종가 5.022%) − 기대인플레 2.11%. FRED DFII10 12/4 확정치도 2.90%로 같은 방식과 일치합니다.)</li>
-        <li><strong>10년 기대인플레 (T10YIE):</strong> 시장이 보는 향후 10년 물가 상승률. 실질금리와 짝으로 봅니다. (최신 12/7 <strong>2.12%</strong> · 12/4 2.11% · 12/3 2.13% · 12/2 2.16% — 2.1%대에서 횡보)</li>
-        <li><strong>시장 폭 (S&amp;P500 동일가중 RSP):</strong> 소수 빅테크만 오르는지, 시장 전체 종목이 고르게 오르는지 확인하는 지표입니다. (12/7 <strong>217.78</strong> · 1개월 <strong>+0.4%</strong> vs SPY −1.6% → 지수가 빠져도 동일가중은 1개월 플러스, 순환매 성격 유지)</li>
-      </ul>
+      <div class="fold" id="liqGloss">
+        <button type="button" class="fold-btn" id="liqGlossBtn" onclick="toggleFold('liqGloss')" aria-expanded="false" aria-controls="liqGlossBody">
+          <span>📘 프로 투자자 핵심 지표 쉬운 설명 &amp; 기준선</span><span class="arw">▾</span>
+        </button>
+        <div class="fold-body" id="liqGlossBody">
+          <ul class="note-list" style="font-size:12px;">
+            <li><strong>미국 M2 통화량 (돈의 총량):</strong> 시중에 풀린 돈의 크기. <strong>전년비(YoY) +4~6% 증가</strong>는 유동성 공급(주식 우호적), 마이너스 전환은 유동성 수축 신호입니다. (최신 10월 <strong>$23.53조</strong> · YoY <strong>+5.90%</strong> · 다음 발표 12/22)</li>
+            <li><strong>연준 순유동성 (총자산 − RRP − TGA):</strong> 실제로 시장에 흘러나온 달러 유동성. <strong>WALCL $6.738조(12/2) − TGA $0.872조(12/4) − RRP $6.9억(12/7) = $5.865조</strong>. 직전 계산(12/3 기준 $5.849조)보다 0.016조 늘었는데, TGA가 $0.888조에서 $0.872조로 줄어든 몫입니다(연준 총자산은 12/2 이후 발표 전). 역레포(RRP)는 6.9억 달러로 사실상 소진 상태입니다.</li>
+            <li><strong class="up">하이일드 스프레드 (부도 위험 프리미엄):</strong> 정크본드 금리 − 국채 금리 차이. <strong>3.0% 이하</strong>면 안심, <strong>3.5~4.0% 이상 확대</strong>되면 자금 경색 경계 구간으로 봅니다. (최신 12/4 <strong>3.55%</strong> · 12/3 3.48%에서 하루 만에 +7bp, 11/25 3.77% 대비로는 −22bp — 이틀 연속 주가가 밀린 뒤라 3.5% 아래로 다시 내려가는지가 관건입니다)</li>
+            <li><strong>CDS 프리미엄 (부도 보험료):</strong> 100bp = 1%로, 수치가 오를수록 해당 국가·기업의 신용 위험이 커진다는 뜻입니다. <strong>국가</strong>는 한국 20~30bp대(최근 확인 12/3 <strong>22.42bp</strong>)·미국 <strong>34.90bp</strong>(11/25)로 안정권. 반면 <strong>AI 자금조달 기업</strong>은 오라클이 <strong>392bp</strong>(12/4, DTCC 5년물 2건)로 주간 +26bp·한 달 +86bp 오르며 확인된 전 구간에서 <strong>사상 최고</strong>를 새로 썼고, 2031년물 8%대 후반·2036년물 8.9%대도 역대 최고 수준입니다. 코어위브는 <strong>1,208bp</strong>(12/4, DTCC 5년물 4건 환산 · 주간 −112bp, 한 달 +100bp)로 최근 128거래일 중 상위 1% — 1,000bp 이상 '디스트레스드(부도 우려)' 구간이고 5년 부도확률은 68%대로 계산됩니다. 무보증 2032년물 수익률은 <strong>약 16%</strong>이고, 12/7에는 주식·채권 일괄등록신고서(shelf)를 내며 주가가 −5.65% 빠졌습니다. 하이일드가 3.55%로 벌어진 것과 함께, AI 자금조달 기업의 신용 경계가 다시 넓어지는지 봐야 합니다.</li>
+            <li><strong>10년 실질금리 (TIPS):</strong> 명목금리에서 기대인플레를 뺀 진짜 금리 부담. <strong>2.0% 이상 고착</strong> 시 나스닥·반도체 밸류에이션(PER)에 하방 압력을 줍니다. (12/4 <strong>2.90%</strong> = 명목 5.01%(美 재무부 10년 · 야후 ^TNX 종가 5.022%) − 기대인플레 2.11%. FRED DFII10 12/4 확정치도 2.90%로 같은 방식과 일치합니다.)</li>
+            <li><strong>10년 기대인플레 (T10YIE):</strong> 시장이 보는 향후 10년 물가 상승률. 실질금리와 짝으로 봅니다. (최신 12/7 <strong>2.12%</strong> · 12/4 2.11% · 12/3 2.13% · 12/2 2.16% — 2.1%대에서 횡보)</li>
+            <li><strong>시장 폭 (S&amp;P500 동일가중 RSP):</strong> 소수 빅테크만 오르는지, 시장 전체 종목이 고르게 오르는지 확인하는 지표입니다. (12/7 <strong>217.78</strong> · 1개월 <strong>+0.4%</strong> vs SPY −1.6% → 지수가 빠져도 동일가중은 1개월 플러스, 순환매 성격 유지)</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1407,18 +1433,25 @@ body {
       </table>
     </div>
 
-    <div class="opt-guide-grid">
-      <div class="opt-guide-item">
-        <strong class="down">🛡️ 풋월 (Put Wall · 단기 바닥 참고):</strong> 풋옵션 미결제약정(OI)이 가장 두껍게 쌓인 가격대예요. 주가가 내려오면 풋을 판 딜러가 헤지 차원에서 주식을 사들여 <strong>지지·반등</strong>이 나오기 쉽습니다. 단, <strong>숏감마 구간</strong>에서는 풋월 아래로 강하게 밀릴 때 하락 속도가 빨라질 수 있어 분할 매수 기준선으로만 보세요.
-      </div>
-      <div class="opt-guide-item">
-        <strong class="up">🧱 콜월 (Call Wall · 단기 천장 참고):</strong> 콜옵션 OI가 가장 몰린 가격대예요. 주가가 올라갈수록 차익 실현과 딜러의 매도 헤지가 겹쳐 <strong>단기 저항선(분할 익절 참고)</strong> 역할을 합니다.
-      </div>
-      <div class="opt-guide-item">
-        <strong class="warn">🧲 맥스페인 (Max Pain) &amp; 감마플립 (Gamma Flip):</strong> 맥스페인은 만기일에 옵션 매수자들이 가장 손해를 보는(매도자인 기관·딜러가 가장 유리한) 가격대로, 만기(금요일)가 가까워질수록 가격이 그쪽으로 끌리는 경향이 있어요. <strong>감마플립</strong> 위에서는 변동성이 눌리고(장중 급락 후 회복), 아래로 내려가면 등락폭이 커집니다.
-      </div>
-      <div class="opt-guide-item">
-        <strong>📊 거래량(Volume) vs 미결제약정(OI) 보는 법:</strong> <strong>거래량</strong>은 오늘 하루 새로 사고판 단타·당일 세력이고, <strong>미결제약정(OI)</strong>은 장 마감까지 청산되지 않고 남아 있는 진짜 포지션(세력의 진지)이에요. 가격 벽은 <strong>OI</strong>로 보고, 당일 방향 전환 신호는 <strong>거래량 급증 행사가</strong>로 봅니다.
+    <div class="fold" id="optGuideGloss">
+      <button type="button" class="fold-btn" id="optGuideGlossBtn" onclick="toggleFold('optGuideGloss')" aria-expanded="false" aria-controls="optGuideGlossBody">
+        <span>📘 옵션 지표 4가지 설명 (눌러서 펼치기)</span><span class="arw">▾</span>
+      </button>
+      <div class="fold-body" id="optGuideGlossBody" style="padding:8px 0 0;">
+        <div class="opt-guide-grid">
+          <div class="opt-guide-item">
+            <strong class="down">🛡️ 풋월 (Put Wall · 단기 바닥 참고):</strong> 풋옵션 미결제약정(OI)이 가장 두껍게 쌓인 가격대예요. 주가가 내려오면 풋을 판 딜러가 헤지 차원에서 주식을 사들여 <strong>지지·반등</strong>이 나오기 쉽습니다. 단, <strong>숏감마 구간</strong>에서는 풋월 아래로 강하게 밀릴 때 하락 속도가 빨라질 수 있어 분할 매수 기준선으로만 보세요.
+          </div>
+          <div class="opt-guide-item">
+            <strong class="up">🧱 콜월 (Call Wall · 단기 천장 참고):</strong> 콜옵션 OI가 가장 몰린 가격대예요. 주가가 올라갈수록 차익 실현과 딜러의 매도 헤지가 겹쳐 <strong>단기 저항선(분할 익절 참고)</strong> 역할을 합니다.
+          </div>
+          <div class="opt-guide-item">
+            <strong class="warn">🧲 맥스페인 (Max Pain) &amp; 감마플립 (Gamma Flip):</strong> 맥스페인은 만기일에 옵션 매수자들이 가장 손해를 보는(매도자인 기관·딜러가 가장 유리한) 가격대로, 만기(금요일)가 가까워질수록 가격이 그쪽으로 끌리는 경향이 있어요. <strong>감마플립</strong> 위에서는 변동성이 눌리고(장중 급락 후 회복), 아래로 내려가면 등락폭이 커집니다.
+          </div>
+          <div class="opt-guide-item">
+            <strong>📊 거래량(Volume) vs 미결제약정(OI) 보는 법:</strong> <strong>거래량</strong>은 오늘 하루 새로 사고판 단타·당일 세력이고, <strong>미결제약정(OI)</strong>은 장 마감까지 청산되지 않고 남아 있는 진짜 포지션(세력의 진지)이에요. 가격 벽은 <strong>OI</strong>로 보고, 당일 방향 전환 신호는 <strong>거래량 급증 행사가</strong>로 봅니다.
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -3737,6 +3770,16 @@ function toggleOcxGloss() {
   if (!box) return;
   const open = !box.classList.contains("open");
   box.classList.toggle("open", open);
+  if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+/* 📘 설명 블록 접이식 토글 (버튼 누르면 펼침/접힘) */
+function toggleFold(id) {
+  const box = document.getElementById(id);
+  if (!box) return;
+  const open = !box.classList.contains("open");
+  box.classList.toggle("open", open);
+  const btn = box.querySelector(".fold-btn");
   if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
