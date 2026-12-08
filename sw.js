@@ -1,7 +1,7 @@
 /* 미국주식현황판 · 할인정보 — Service Worker (Network-first)
    평소에는 항상 네트워크에서 최신 파일을 먼저 받아(매일 갱신되는 시황·할인정보가 바로 보이도록)
    오프라인일 때만 캐시로 대신 응답합니다. 캐시 이름의 BUILD 값은 배포 스크립트가 갱신합니다. */
-const BUILD = 'd0c14e39e952';
+const BUILD = '41d6e5fde397';
 const CACHE = 'dashboard-' + BUILD;
 const CORE = [
   './',
