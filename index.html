@@ -1320,7 +1320,7 @@ body {
         <div class="fold-body" id="liqGlossBody">
           <ul class="note-list" style="font-size:12px;">
             <li><strong>미국 M2 통화량 (돈의 총량):</strong> 시중에 풀린 돈의 크기. <strong>전년비(YoY) +4~6% 증가</strong>는 유동성 공급(주식 우호적), 마이너스 전환은 유동성 수축 신호입니다. (최신 10월 <strong>$23.53조</strong> · YoY <strong>+5.89%</strong> · 다음 발표 12/22)</li>
-            <li><strong>연준 순유동성 (총자산 − RRP − TGA):</strong> 실제로 시장에 흘러나온 달러 유동성. <strong>WALCL $6.738조(12/2) − TGA $0.963조(12/2) − RRP $2.8억(12/9) = $5.775조</strong>. 직전 계산(12/2 기준 $5.865조)보다 0.090조 줄었는데, TGA가 $0.902조에서 $0.963조로 늘어난 몫입니다(분기말 국채 발행). 역레포(RRP)는 12/9 2.81억 달러로 사실상 소진 상태입니다.</li>
+            <li><strong>연준 순유동성 (총자산 − RRP − TGA):</strong> 실제로 시장에 흘러나온 달러 유동성. <strong>WALCL $6.738조(12/2) − TGA $0.963조(12/2) − RRP $2.81억(12/9) = $5.775조</strong>. 직전 계산(12/2 기준 $5.865조)보다 0.090조 줄었는데, TGA가 $0.902조에서 $0.963조로 늘어난 몫입니다(분기말 국채 발행). 역레포(RRP)는 12/9 2.81억 달러로 사실상 소진 상태입니다.</li>
             <li><strong class="up">하이일드 스프레드 (부도 위험 프리미엄):</strong> 정크본드 금리 − 국채 금리 차이. <strong>3.0% 이하</strong>면 안심, <strong>3.5~4.0% 이상 확대</strong>되면 자금 경색 경계 구간으로 봅니다. (최신 12/8 <strong>3.60%</strong> · 12/7 3.63%에서 −3bp, 11/25 3.77% 대비 −17bp — 주가 반등과 신용이 같은 방향으로 움직인 첫날입니다)</li>
             <li><strong>CDS 프리미엄 (부도 보험료):</strong> 100bp = 1%로, 수치가 오를수록 해당 국가·기업의 신용 위험이 커진다는 뜻입니다.  <strong>국가</strong>는 한국 20~30bp대(12/8 <strong>22.56bp</strong>)·미국 <strong>33.03bp</strong>(12/7)로 안정권입니다. 반면 <strong>AI 자금조달 기업</strong>은 오라클이 <strong>379bp</strong>(12/8, ICE Clear Credit 결제가)로 사상 최고였던 392bp(12/4, DTCC 5년물 2건·391.5bp)에서 −13bp 내렸고, 코어위브는 <strong>1,095bp</strong>(12/8, ICE)로 12/4 1,208bp에서 −113bp 내렸습니다(DTCC 공개거래 중간값은 1,132bp, 주간 −35bp). 1,000bp 이상은 '디스트레스드(부도 우려)' 구간이고 5년 부도확률은 <strong>63.2%</strong>입니다. 9.75% 2031-10-01 만기 회사채 수익률은 <strong>15.73%</strong>(12/7)입니다.</li>
             <li><strong>10년 실질금리 (TIPS):</strong> 명목금리에서 기대인플레를 뺀 진짜 금리 부담. <strong>2.0% 이상 고착</strong> 시 나스닥·반도체 밸류에이션(PER)에 하방 압력을 줍니다. (12/9 <strong>2.81%</strong> = 명목 4.92%(美 재무부 10년 · ^TNX 종가 4.94%) − 기대인플레 2.11%. 美 재무부 실질금리 12/9 확정치도 2.81%로 일치하고, FRED DFII10은 12/8 <strong>2.88%</strong>(= 5.01 − 2.13)까지 나와 있습니다.)</li>
@@ -2314,7 +2314,7 @@ const SNAPSHOTS = [
     liqBadge: "하이일드 3.60% · AI 신용은 완화",
     liq: [
       { name: "미국 M2 통화량 (10월)", val: "$23.53조", sub: "YoY +5.89% · 다음 발표 12/22", cls: "up" },
-      { name: "연준 순유동성", val: "$5.775조", sub: "WALCL 12/2 · TGA 12/2 · RRP 12/9", cls: "flat" },
+      { name: "연준 순유동성", val: "$5.775조", sub: "WALCL 12/2 · TGA 12/2 · RRP 2.81억(12/9)", cls: "flat" },
       { name: "미국 하이일드 OAS (12/8)", val: "3.60%", sub: "12/7 3.63%에서 −3bp (11/25 3.77% 대비 −17bp)", cls: "down" },
       { name: "한국·미국 5년 CDS", val: "22.6 / 33.0bp", sub: "한국 22.56bp(12/8) · 미국 33.03bp(12/7) 확인치", cls: "down" },
       { name: "오라클 5년 CDS (12/8)", val: "379bp", sub: "12/4 사상 최고 392bp에서 −13bp · ICE 결제가 기준", cls: "down" },
@@ -3968,7 +3968,7 @@ function openItemDetail(cat, i) {
       { key: "기대인플레", desc: "<strong>10년 기대인플레(T10YIE):</strong> 시장이 보는 향후 10년 물가 상승률입니다. 실질금리는 명목금리에서 이 값을 뺀 것이므로 두 카드는 항상 짝으로 봅니다.", url: "https://fred.stlouisfed.org/series/T10YIE", label: "FRED 기대인플레 보기 ↗" },
       { key: "RSP", desc: "<strong>시장 폭:</strong> S&amp;P500을 동일가중으로 담은 RSP가 시총가중(SPY)보다 강하면 소수 빅테크 밖으로 온기가 퍼진다는 뜻입니다. 1개월 수익률을 SPY와 비교해 보세요.", url: "https://finance.yahoo.com/quote/RSP/", label: "Yahoo RSP 시세 보기 ↗" },
       { key: "M2", desc: "시중에 풀린 총 통화량입니다. 전년 대비 +4~6% 확장은 장기적으로 주식시장 유동성에 우호적입니다. FRED 월별(M2SL) 기준입니다.", url: "https://fred.stlouisfed.org/series/M2SL", label: "FRED M2 보기 ↗" },
-      { key: "순유동성", desc: "연준 총자산에서 역레포(RRP)와 재무부 계좌(TGA)를 뺀 실제 시장 유동성입니다. <strong>WALCL $6.738조(12/2) − TGA $0.963조(12/2) − RRP $2.8억(12/9) = $5.775조</strong>. 직전 계산(12/2 기준 5.865조)보다 0.090조 줄었고 거의 전부 TGA 증가분(분기말 국채 발행)입니다. RRP는 12/9 2.81억 달러로 바닥나 완충 여력이 거의 없습니다.", url: "https://fred.stlouisfed.org/series/WALCL", label: "FRED 연준 총자산 보기 ↗" }
+      { key: "순유동성", desc: "연준 총자산에서 역레포(RRP)와 재무부 계좌(TGA)를 뺀 실제 시장 유동성입니다. <strong>WALCL $6.738조(12/2) − TGA $0.963조(12/2) − RRP $2.81억(12/9) = $5.775조</strong>. 직전 계산(12/2 기준 5.865조)보다 0.090조 줄었고 거의 전부 TGA 증가분(분기말 국채 발행)입니다. RRP는 12/9 2.81억 달러로 바닥나 완충 여력이 거의 없습니다.", url: "https://fred.stlouisfed.org/series/WALCL", label: "FRED 연준 총자산 보기 ↗" }
     ];
     const guide = guides.find(g => x.name.indexOf(g.key) >= 0) || { desc: "유동성·신용 지표입니다.", url: "https://fred.stlouisfed.org/", label: "FRED 공식 데이터 보기 ↗" };
     return openDetail("유동성 · 신용", x.name, [{ l: "수치", v: x.val }, { l: "변동 · 상태", v: x.sub }], `<p>${guide.desc}</p>`, guide.url, guide.label);
