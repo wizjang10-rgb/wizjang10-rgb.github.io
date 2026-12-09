@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중1 사회 기말고사 예상문제</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f1ebdd;
+  --paper:#fffdf7;
+  --paper2:#f8f2e4;
+  --opt:#fbf6ea;
+  --ink:#1f2f47;
+  --ink2:#5d6b7e;
+  --ink3:#8a93a2;
+  --line:#e6dbc6;
+  --line2:#d5c6a9;
+  --navy:#1d3a5c;
+  --navy-soft:#e9eef6;
+  --on:#fffdf7;
+  --green:#0c7459;
+  --green-soft:#e2f2eb;
+  --red:#ad382b;
+  --red-soft:#fbe8e4;
+  --gold:#a97b28;
+  --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 10px 26px -20px rgba(31,47,71,.55);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1318;
+    --paper:#181d25;
+    --paper2:#1e252e;
+    --opt:#212934;
+    --ink:#eae3d4;
+    --ink2:#a3adba;
+    --ink3:#7d8795;
+    --line:#2a323d;
+    --line2:#3b4553;
+    --navy:#9cc2ef;
+    --navy-soft:#1c2a3b;
+    --on:#10151b;
+    --green:#54d6af;
+    --green-soft:#123029;
+    --red:#f0917e;
+    --red-soft:#38201c;
+    --gold:#e2b768;
+    --shadow:0 10px 26px -18px #000;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html{background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15.5px;
+  line-height:1.55;
+  -webkit-text-size-adjust:100%;
+  padding:0 0 calc(24px + env(safe-area-inset-bottom));
+}
+body.has-bar{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.wrap{max-width:600px;margin:0 auto;padding:0 14px}
+button{font-family:inherit}
+.masthead{padding:16px 2px 10px;border-bottom:1px dashed var(--line2);margin-bottom:13px}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.13em;font-weight:700;color:var(--ink2)}
+.masthead h1{font-family:Hahmlet,serif;font-weight:800;font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:6px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:11.5px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:2px 9px;background:var(--paper)}
+.meta span.dot{border-style:dashed}
+
+/* dashboard */
+.dash{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.score-row{display:flex;align-items:center;gap:12px}
+.ring-wrap{position:relative;flex:none;width:78px;height:78px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;width:78px;height:78px}
+.rbg{fill:none;stroke:var(--line);stroke-width:7}
+.rfg{fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;stroke-dasharray:188.5;stroke-dashoffset:188.5;transition:stroke-dashoffset .45s ease}
+.ring-label{position:relative;text-align:center;line-height:1.05}
+.ring-label b{font-family:Hahmlet,serif;font-size:22px;font-weight:800}
+.ring-label span{display:block;font-size:10px;color:var(--ink2);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;flex:1;min-width:0}
+.kpi{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center;min-width:0}
+.kpi .k{display:block;font-size:10px;color:var(--ink2);letter-spacing:-.01em;white-space:nowrap}
+.kpi b{font-family:Hahmlet,serif;font-size:16px;font-weight:800;display:block;margin-top:1px}
+
+.omr-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 0}
+.omr-head span:first-child{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--ink2)}
+.omr-head span:last-child{font-size:10.5px;color:var(--ink3)}
+.omr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:7px}
+.bub{aspect-ratio:1/1;min-width:0;border-radius:50%;border:1.5px solid var(--line2);background:transparent;color:var(--ink2);font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.bub.filled{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.bub.ok{background:var(--green);border-color:var(--green);color:var(--on)}
+.bub.no{background:var(--red);border-color:var(--red);color:#fff}
+
+.mode{margin-top:14px}
+.mode-label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--ink2);margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper2);border:1px solid var(--line);border-radius:13px;padding:3px}
+.seg button{font-size:13px;font-weight:600;padding:9px 4px;border:0;border-radius:10px;background:transparent;color:var(--ink2);cursor:pointer;transition:background .15s,color .15s}
+.seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 5px rgba(20,30,50,.12)}
+.mode-note{margin:7px 0 0;font-size:11.8px;line-height:1.5;color:var(--ink2)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px;min-width:0}
+.tab{font-size:12px;padding:5px 9px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:.15s}
+.tab.on{background:var(--navy);border-color:var(--navy);color:var(--on);font-weight:700}
+
+.scope{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}
+.scope summary{font-size:12px;color:var(--ink2);cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;font-weight:600}
+.scope summary::-webkit-details-marker{display:none}
+.scope summary::after{content:"▾";font-size:10px;margin-left:auto;color:var(--ink3)}
+.scope[open] summary::after{content:"▴"}
+.scope ul{margin:8px 0 0;padding:0 0 0 2px;list-style:none;display:grid;gap:5px}
+.scope li{font-size:11.8px;line-height:1.5;color:var(--ink2);padding-left:12px;position:relative;word-break:keep-all}
+.scope li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--line2)}
+
+/* list */
+.listhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 2px 8px}
+.listhead b{font-size:12.5px;letter-spacing:.04em;color:var(--ink2)}
+.listhead span{font-size:11.5px;color:var(--ink3)}
+.card.q{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:var(--shadow);scroll-margin-top:12px;transition:box-shadow .3s,border-color .3s}
+.card.q.flash{border-color:var(--green);box-shadow:0 0 0 2px var(--green-soft),var(--shadow)}
+.q-top{display:flex;align-items:center;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--ink2);min-width:0}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dotc,var(--line2));flex:none}
+.badge.u-VIII{--dotc:#c08a2e}
+.badge.u-IX{--dotc:#3f76b0}
+.badge.u-X{--dotc:#17876f}
+.badge.u-XII{--dotc:#a7526d}
+.star{margin-left:auto;flex:none;width:32px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink3);cursor:pointer;border-radius:50%}
+.star svg{width:19px;height:19px}
+.star.on{color:var(--gold)}
+.star.on svg path{fill:currentColor;fill-opacity:.18}
+.q-head{display:flex;align-items:center;gap:8px;margin-top:9px}
+.q-no{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);display:grid;place-items:center;font-size:13.5px;font-weight:800;font-family:Hahmlet,serif}
+.q-tag{font-size:11.5px;color:var(--ink2);min-width:0;word-break:keep-all}
+.stamp{margin-left:auto;flex:none;border:2px solid currentColor;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:800;letter-spacing:.08em;transform:rotate(-6deg);color:var(--green)}
+.stamp.no{color:var(--red)}
+
+.passage{margin:10px 0 0;padding:10px 12px 10px 13px;background:var(--paper2);border-left:3px solid var(--line2);border-radius:0 12px 12px 0;font-size:14.2px;line-height:1.62;color:var(--ink);min-width:0}
+.passage p{margin:0}
+.p-lead{margin:0 0 6px !important;color:var(--ink2);font-size:13.2px}
+.dlg p{display:flex;gap:7px;margin:0 0 6px;min-width:0}
+.dlg p:last-child{margin-bottom:0}
+.dlg b{flex:none;color:var(--navy);font-weight:700;font-size:13.4px;padding-top:1px}
+.dlg span{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.quote{margin:0;font-family:Hahmlet,Pretendard,serif;font-size:14.3px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.quote cite{display:block;margin-top:5px;font-style:normal;font-size:11px;color:var(--ink2);font-family:Pretendard,sans-serif;text-align:right}
+.pitems{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pitems li{font-size:13.8px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.ptable{border:1px solid var(--line2);border-radius:10px;overflow:hidden;font-size:13px;background:var(--paper)}
+.prow{display:grid;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow>*{padding:6px 8px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.prow>*+*{border-left:1px solid var(--line)}
+.prow.head{background:var(--navy-soft);font-weight:700;font-size:11.8px;color:var(--ink)}
+
+.stem{margin:11px 0 0;font-size:15.2px;font-weight:700;line-height:1.5;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.opts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.opt{width:100%;display:flex;gap:8px;align-items:flex-start;text-align:left;background:var(--opt);border:1px solid var(--line);border-radius:12px;padding:10px 11px;font-size:14.4px;line-height:1.5;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s;flex-wrap:nowrap}
+.opt:active{transform:scale(.995)}
+.opt .num{flex:none;font-weight:700;color:var(--ink2);font-size:13.5px}
+.opt .otxt{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.opt.sel{border-color:var(--navy);background:var(--navy-soft)}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.dim{opacity:.6}
+.opt[disabled]{cursor:default}
+.opt .tick{flex:none;color:var(--green);font-weight:800}
+.opt .cross{flex:none;color:var(--red);font-weight:800}
+
+.q-foot{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ghost{font-size:12px;padding:6px 10px;border-radius:9px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer}
+.ans-mark{margin-left:auto;font-size:11.5px;color:var(--ink2)}
+.ans-mark b{color:var(--green)}
+.explain{margin-top:11px;border-top:1px dashed var(--line2);padding-top:10px}
+.ex-head{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink3);margin-bottom:7px}
+.ex-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ex-list li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px;align-items:start;font-size:13px;line-height:1.52;color:var(--ink2)}
+.ex-list li.a{color:var(--ink)}
+.ex-n{font-weight:700}
+.ex-mark{display:inline-block;min-width:23px;text-align:center;font-weight:800;font-size:9.5px;line-height:1.5;border:1px solid transparent;border-radius:4px;padding:0 3px;color:var(--green);letter-spacing:-.02em}
+.ex-mark.o{background:var(--green-soft);border-color:var(--green)}
+.ex-t{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.concept{margin-top:9px;display:flex;gap:8px;background:var(--navy-soft);border-radius:10px;padding:8px 10px;font-size:12.8px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.concept b{flex:none;font-size:10px;letter-spacing:.04em;color:var(--navy);border:1px solid currentColor;border-radius:4px;padding:0 4px;height:fit-content;margin-top:2px}
+
+.empty{background:var(--paper);border:1px dashed var(--line2);border-radius:16px;padding:22px 16px;text-align:center;color:var(--ink2);font-size:13.5px;line-height:1.6}
+.empty b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.empty button{margin-top:12px}
+
+/* result */
+.result{background:var(--paper);border:1px solid var(--line2);border-radius:18px;padding:16px 15px;margin-bottom:14px;box-shadow:var(--shadow)}
+.result-top{display:flex;align-items:flex-end;gap:12px}
+.result .big{font-family:Hahmlet,serif;font-size:38px;line-height:.95;font-weight:800;letter-spacing:-.02em;margin:0}
+.result .big small{font-size:15px;font-weight:700;color:var(--ink2)}
+.result-sub{font-size:12px;color:var(--ink2);line-height:1.5;padding-bottom:2px}
+.result-title{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gold);margin:0 0 8px}
+.ubars{display:grid;gap:7px;margin-top:13px}
+.ubar{display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:11.5px;color:var(--ink2)}
+.ubar>span:first-child{white-space:nowrap;font-size:11px;letter-spacing:-.02em}
+.ubar .track{display:block;height:7px;border-radius:99px;background:var(--paper2);border:1px solid var(--line);overflow:hidden;min-width:0}
+.ubar .fill{display:block;height:100%;background:var(--green);border-radius:99px}
+.ubar .val{font-variant-numeric:tabular-nums}
+.wronglist{margin-top:13px;border-top:1px dashed var(--line2);padding-top:11px}
+.wronglist>span{font-size:11.5px;font-weight:700;color:var(--ink2);display:block;margin-bottom:7px}
+.result-foot{margin-top:12px;border-top:1px dashed var(--line2);padding-top:11px}
+.ghost.wide{display:block;width:100%;text-align:center;padding:10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--red);color:var(--red);background:transparent;cursor:pointer}
+
+/* submit bar */
+.submitbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 55%,transparent);pointer-events:none}
+.sbinner{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:9px 10px 9px 14px;box-shadow:0 -2px 20px -8px rgba(20,30,50,.25);pointer-events:auto}
+.sb-left{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.sb-left b{font-family:Hahmlet,serif;font-size:16px}
+.sb-left span{font-size:10.5px;color:var(--ink2)}
+.sb-msg{font-size:12px;line-height:1.4;color:var(--ink2);flex:1;min-width:0}
+.primary{margin-left:auto;flex:none;font-size:14px;font-weight:700;padding:11px 18px;border-radius:12px;border:0;background:var(--navy);color:var(--on);cursor:pointer}
+.primary:disabled{opacity:.5}
+.mini{flex:none;font-size:12.5px;padding:10px 12px;border-radius:11px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer}
+
+/* setup */
+.setup{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px;box-shadow:var(--shadow)}
+.setup h2{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink2);margin:0 0 10px}
+.rbtn{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;margin-bottom:8px}
+.rbtn span{font-size:11px;font-weight:400;color:var(--ink2)}
+.rconfirm{background:var(--red-soft);border:1px solid var(--red);border-radius:12px;padding:10px 12px;margin:-2px 0 10px}
+.rconfirm p{margin:0 0 8px;font-size:12.5px;color:var(--ink);line-height:1.45}
+.rrow{display:flex;gap:7px}
+.danger{font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:9px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.rrow .ghost{background:var(--paper)}
+
+.footnote{margin:14px 2px 0;font-size:11px;line-height:1.6;color:var(--ink3);text-align:center;word-break:keep-all}
+
+@media (min-width:860px){
+  .wrap{max-width:1060px;padding:0 22px}
+  .cols{display:grid;grid-template-columns:minmax(0,336px) minmax(0,1fr);gap:20px;align-items:start}
+  .col-left{position:sticky;top:14px;min-width:0}
+  .col-right{min-width:0}
+  .masthead h1{font-size:29px}
+  .sbinner{max-width:1060px}
+  .submitbar{padding-left:22px;padding-right:22px}
+  .listhead{margin-top:2px}
+  .q{padding:16px 18px 14px}
+  .stem{font-size:15.8px}
+  .opt{font-size:14.8px}
+}
+@media (max-width:352px){
+  .wrap{padding:0 11px}
+  .q{padding:12px 11px 11px}
+  .kpi .k{font-size:9.5px}
+  .bub{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">매곡중 1학년 · 2학기 2차 정기고사</p>
+    <h1>중1 사회 기말고사</h1>
+    <div class="meta">
+      <span>12월 17일(목) 3교시</span>
+      <span class="dot">50분</span>
+      <span class="dot">32문항</span>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="col-left">
+      <section class="dash" aria-label="학습 현황">
+        <div class="score-row">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
+              <circle class="rbg" cx="36" cy="36" r="30"></circle>
+              <circle class="rfg" id="ringFg" cx="36" cy="36" r="30" transform="rotate(-90 36 36)"></circle>
+            </svg>
+            <div class="ring-label"><b id="progressNum">0</b><span>/ 32</span></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><span class="k">정답률</span><b id="rateNum">—</b></div>
+            <div class="kpi"><span class="k">오답</span><b id="wrongNum">0</b></div>
+            <div class="kpi"><span class="k">별표</span><b id="markNum">0</b></div>
+          </div>
+        </div>
+
+        <div class="omr-head"><span>답안지</span><span>번호를 누르면 이동</span></div>
+        <div class="omr" id="omr" aria-label="답안지 이동"></div>
+
+        <div class="mode">
+          <span class="mode-label">풀이 방식</span>
+          <div class="seg" role="group" aria-label="풀이 방식">
+            <button type="button" data-mode="practice">바로 채점</button>
+            <button type="button" data-mode="exam">실전 시험</button>
+          </div>
+          <p class="mode-note" id="modeNote"></p>
+        </div>
+
+        <div class="tabs" id="tabs" role="group" aria-label="단원 필터"></div>
+
+        <details class="scope">
+          <summary>시험 범위 보기</summary>
+          <ul>
+            <li>Ⅷ 다양한 문화의 이해 1~3 (150~165쪽)</li>
+            <li>Ⅸ 민주주의와 시민 2 (175~176쪽)</li>
+            <li>Ⅹ 정치과정과 시민 참여 1~2 (186~191쪽)</li>
+            <li>Ⅻ 인권과 기본권 1~3 (222~237쪽)</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+
+    <div class="col-right">
+      <div id="resultBox" hidden></div>
+      <div class="listhead"><b id="listTitle">전체 문제</b><span id="listCount"></span></div>
+      <main id="list"></main>
+
+      <section class="setup">
+        <h2>정리하기</h2>
+        <button type="button" class="rbtn" id="againBtn">다시 풀기<span>답안과 채점 기록만 지웁니다</span></button>
+        <div class="rconfirm" id="againConfirm" hidden>
+          <p>32문항의 답안과 채점 결과를 모두 지울까요? 별표는 그대로 남습니다.</p>
+          <div class="rrow"><button type="button" class="danger" data-confirm="again">지우기</button><button type="button" class="ghost" data-cancel="again">취소</button></div>
+        </div>
+        <button type="button" class="rbtn" id="wipeBtn">전체 초기화<span>답안·별표·풀이 방식까지 처음 상태로</span></button>
+        <div class="rconfirm" id="wipeConfirm" hidden>
+          <p>답안, 별표, 채점 기록, 풀이 방식을 모두 처음 상태로 되돌립니다.</p>
+          <div class="rrow"><button type="button" class="danger" data-confirm="wipe">모두 지우기</button><button type="button" class="ghost" data-cancel="wipe">취소</button></div>
+        </div>
+      </section>
+
+      <p class="footnote">예상문제 32문항 · 시험 범위에 맞춘 5지선다<br>틀린 문제는 별표를 눌러 모아 두세요</p>
+    </div>
+  </div>
+</div>
+
+<div class="submitbar" id="submitBar" hidden></div>
+
+<script>
+"use strict";
+
+/* ---------- data ---------- */
+var QUESTIONS = [
+/* Ⅷ 다양한 문화의 이해 */
+{
+  n:1, unit:"VIII", tag:"문화의 의미",
+  passage:{lead:"교실에서 나눈 대화이다.", dlg:[
+    ["민준","지훈아, 우리 반에서 말하는 ‘문화’는 대체 무슨 뜻일까?"],
+    ["지훈","미술관에서 그림을 감상하는 거? 아니면 음악회에 가는 거?"],
+    ["민준","그건 좁은 의미의 문화야. 인류가 자연 상태를 벗어나 살아가면서 만들어 낸 모든 생활 양식을 넓은 의미의 문화라고 해."]
+  ]},
+  stem:"민준이가 말한 ‘넓은 의미의 문화’에 해당하지 않는 것은?",
+  options:[
+    "마을 사람들이 함께 준비하는 동네 축제",
+    "어른께 공손하게 인사하는 생활 예절",
+    "우리나라의 전통 혼례 풍습",
+    "지하철에서 줄을 서서 기다리는 질서",
+    "산기슭에 저절로 피어난 들꽃"
+  ],
+  answer:4,
+  why:[
+    "사람들이 함께 만들어 낸 생활 양식이므로 넓은 의미의 문화에 해당한다.",
+    "사회 구성원이 오랫동안 지켜 온 생활 양식이므로 문화에 포함된다.",
+    "세대를 거쳐 전해 내려온 생활 양식이므로 문화에 포함된다.",
+    "공동생활을 유지하려고 만든 규칙도 넓은 의미의 문화에 들어간다.",
+    "사람이 만든 것이 아니라 자연 그대로 존재하는 것이므로 문화가 아니다."
+  ],
+  concept:"문화는 인간이 자연 상태를 벗어나 만들어 낸 모든 생활 양식이다. 자연 그대로의 것은 문화가 아니다."
+},
+{
+  n:2, unit:"VIII", tag:"문화의 특징",
+  passage:{lead:"문화의 특징을 보여 주는 사례이다.", items:[
+    "<b>(가)</b> 대한민국 사람이라면 태극기를 보면 자연스럽게 나라를 떠올린다.",
+    "<b>(나)</b> 한국에서 자란 외국인 가정의 아이도 한국말과 예절을 익힌다.",
+    "<b>(다)</b> 조선 시대의 저고리가 오늘날에는 편하게 입는 생활한복으로 달라졌다.",
+    "<b>(라)</b> 오랜 세월 이어져 온 판소리가 오늘날에도 공연되고 있다."
+  ]},
+  stem:"(가)~(라)에 나타난 문화의 특징을 순서대로 옳게 연결한 것은?",
+  options:[
+    "학습성 - 공유성 - 축적성 - 변동성",
+    "공유성 - 학습성 - 변동성 - 축적성",
+    "공유성 - 변동성 - 학습성 - 축적성",
+    "상징성 - 학습성 - 변동성 - 전체성",
+    "공유성 - 상징성 - 축적성 - 변동성"
+  ],
+  answer:1,
+  why:[
+    "(가)는 구성원이 함께 지니는 공유성인데 학습성으로 보았고, (나)의 학습성과 자리가 뒤바뀌었다.",
+    "(가)는 구성원이 함께 지니는 공유성, (나)는 후천적으로 익히는 학습성, (다)는 변화하는 변동성, (라)는 쌓여 전해지는 축적성이다.",
+    "(다)는 배우는 모습이 아니라 달라지는 모습이므로 학습성으로 볼 수 없다.",
+    "(가)는 약속된 의미를 담은 상징이 아니라 구성원이 함께 지니는 모습이다.",
+    "(나)는 태극기처럼 뜻을 담은 상징이 아니고, (라)는 변동성이 아니라 축적성이다."
+  ],
+  concept:"공유성·학습성·상징성·전체성·변동성·축적성은 문화의 대표적인 특징이다."
+},
+{
+  n:3, unit:"VIII", tag:"문화의 상징성",
+  passage:{lead:"다음 글을 읽고 물음에 답하시오.", quote:"빨간 신호등 앞에서 사람들은 걸음을 멈춘다. 빨간색이 ‘멈춤’이라는 약속된 의미를 담고 있기 때문이다. 이처럼 문화는 언어, 문자, 그림, 색깔 같은 상징을 통해 뜻을 주고받는다."},
+  stem:"위 글에서 설명한 문화의 특징을 가장 잘 보여 주는 사례는?",
+  options:[
+    "문화가 세대를 거치면서 더욱 풍부해졌다.",
+    "한 사회의 구성원 대부분이 같은 풍습을 지킨다.",
+    "다른 나라의 문물이 들어와 생활 모습이 달라졌다.",
+    "한 사회의 문화 요소들이 서로 연결되어 하나로 작동한다.",
+    "언어와 문자를 사용해 생각을 표현하고 다른 사람에게 전달한다."
+  ],
+  answer:4,
+  why:[
+    "세대를 거치며 풍부해지는 것은 축적성에 해당한다.",
+    "같은 풍습을 함께 지니는 모습은 공유성에 해당한다.",
+    "생활 모습이 달라지는 것은 변동성에 해당한다.",
+    "문화 요소가 서로 연결되어 작동하는 것은 전체성에 해당한다.",
+    "언어와 문자는 뜻을 담은 대표적인 상징이므로 상징성을 보여 준다."
+  ],
+  concept:"상징성은 언어·문자·그림·색깔 등 약속된 상징으로 뜻을 표현하고 전달하는 문화의 특징이다."
+},
+{
+  n:4, unit:"VIII", tag:"자문화 중심주의",
+  passage:{dlg:[
+    ["지훈","우리 음식이 제일 맛있어. 다른 나라 음식은 냄새부터 이상해서 못 먹겠어."],
+    ["민준","그렇게 말하면 다른 문화를 제대로 이해하기는 어렵지 않을까?"],
+    ["지훈","아니야. 우리 문화가 가장 훌륭하니까 그걸 기준으로 보면 되는 거야."]
+  ]},
+  stem:"지훈이의 태도에 대한 설명으로 가장 적절한 것은?",
+  options:[
+    "그 문화가 생겨난 배경을 먼저 이해하려는 문화 상대주의이다.",
+    "다른 문화를 무조건 우월하다고 여기는 문화 사대주의이다.",
+    "자기 문화를 기준으로 다른 문화를 낮추어 보는 자문화 중심주의이다.",
+    "어떤 문화에 대해서도 옳고 그름을 판단하지 않으려는 태도이다.",
+    "우리 문화의 가치를 스스로 낮추어 보는 태도이다."
+  ],
+  answer:2,
+  why:[
+    "문화 상대주의는 그 문화의 입장에서 이해하려는 태도로, 지훈이의 태도와 반대이다.",
+    "문화 사대주의는 반대로 다른 문화를 우월하다고 여기며 우리 문화를 낮춘다.",
+    "우리 문화를 기준으로 삼아 다른 문화를 열등하다고 보므로 자문화 중심주의이다.",
+    "문화 상대주의를 지나치게 적용한 태도이며, 지훈이는 오히려 판단을 내리고 있다.",
+    "지훈이는 우리 문화를 가장 훌륭하다고 여기고 있으므로 반대 설명이다."
+  ],
+  concept:"자문화 중심주의는 우리 문화의 정체성을 지키는 데는 도움이 되지만, 다른 문화를 편견 없이 이해하는 데 걸림돌이 된다."
+},
+{
+  n:5, unit:"VIII", tag:"문화 사대주의",
+  passage:{dlg:[
+    ["수민","외국 브랜드 제품이 무조건 더 좋아. 우리나라 전통 공예품은 촌스러워서 볼 수가 없어."],
+    ["아빠","외국 문화를 좋아하는 것과 우리 문화를 낮추어 보는 것은 다른 문제란다."]
+  ]},
+  stem:"수민이의 태도와, 그런 태도가 이어질 때 나타날 수 있는 문제를 바르게 연결한 것은?",
+  options:[
+    "문화 사대주의 - 우리 문화의 우수성을 세계에 널리 알리게 된다.",
+    "자문화 중심주의 - 다른 문화에 대한 편견과 오해가 생긴다.",
+    "문화 상대주의 - 우리 문화의 특수성을 깊이 이해하게 된다.",
+    "문화 사대주의 - 우리 문화의 정체성을 잃고 문화를 발전시킬 동력을 잃을 수 있다.",
+    "세계화 - 각국의 문화가 하나로 통일되어 갈등이 사라진다."
+  ],
+  answer:3,
+  why:[
+    "문화 사대주의는 우리 문화의 가치를 인정하지 않으므로 우수성을 알리기 어렵다.",
+    "우리 문화를 낮추는 태도는 자문화 중심주의가 아니라 문화 사대주의이다.",
+    "문화 상대주의는 각 문화를 그 입장에서 이해하는 태도로, 수민이의 태도와 다르다.",
+    "다른 문화를 우월하다고 여기고 우리 문화를 낮추는 태도는 문화 사대주의이며, 정체성 상실로 이어진다.",
+    "세계화는 문화가 서로 영향을 주고받는 현상일 뿐, 문화 사대주의를 설명하지 못한다."
+  ],
+  concept:"문화 사대주의는 자기 문화의 정체성을 잃게 하고 문화 창조의 힘을 약하게 만든다."
+},
+{
+  n:6, unit:"VIII", tag:"문화 상대주의의 한계",
+  passage:{lead:"다음 글을 읽고 물음에 답하시오.", quote:"어느 나라에서는 여성의 몸을 상처 입히는 관습이 오래전부터 이어져 왔다. 그런데도 “그들의 문화이므로 함부로 판단해서는 안 된다”며 이 관습을 그대로 인정해야 한다고 주장하는 사람이 있다."},
+  stem:"위 글에서 문제가 되는 주장의 잘못을 지적한 것으로 가장 적절한 것은?",
+  options:[
+    "문화에는 옳고 그름이 전혀 없으므로 어떤 평가도 해서는 안 된다.",
+    "문화의 다양성을 인정하되, 인간의 존엄과 인권을 침해하는 관행은 보편적 가치에 비추어 비판할 수 있다.",
+    "모든 문화는 우리 문화보다 뒤떨어져 있으므로 우리 방식으로 고쳐야 한다.",
+    "다른 문화는 그 문화의 방식으로만 이해해야 하므로 어떤 비판도 할 수 없다.",
+    "힘이 강한 나라의 문화가 옳은 문화이므로 그 기준에 맞추어야 한다."
+  ],
+  answer:1,
+  why:[
+    "문화의 다양성을 인정하더라도 인간의 존엄과 같은 보편적 가치는 지켜져야 한다.",
+    "문화 상대주의의 한계를 넘어, 인권 침해는 보편적 가치에 비추어 비판할 수 있다는 설명이다.",
+    "모든 문화를 우리 기준으로 고쳐야 한다는 것은 자문화 중심주의이다.",
+    "무조건 인정하자는 태도는 앞의 주장과 같아 비판이 되지 못한다.",
+    "힘의 우열로 문화의 옳고 그름을 정할 수는 없다."
+  ],
+  concept:"문화 상대주의는 문화의 다양성을 인정하는 바람직한 태도이지만, 인권 침해를 무조건 옹호하는 극단으로 흐르지 않도록 주의해야 한다."
+},
+{
+  n:7, unit:"VIII", tag:"바람직한 문화 이해",
+  passage:{lead:"여행 중 겪은 일이다.", dlg:[
+    ["민준","이 음식은 향이 너무 강해서 나는 도저히 못 먹겠어."],
+    ["현지 안내자","이 지방 사람들은 오래전부터 이 향이 몸을 따뜻하게 하고 병을 막아 준다고 여겨 왔어요. 그래서 명절에도 꼭 만들어 먹는 음식이지요."]
+  ]},
+  stem:"위 상황에서 민준이가 보일 수 있는 가장 바람직한 태도는?",
+  options:[
+    "향이 강한 음식이라며 그 지방 사람들을 무시한다.",
+    "우리 음식만 옳은 기준이라 생각하고 그 음식과 비교해 평가한다.",
+    "그 음식이 생겨난 배경과 그 지역 사람들의 생활을 먼저 이해하려고 노력한다.",
+    "외국 문화는 모두 우리 문화보다 뛰어나다고 생각하고 무조건 따른다.",
+    "그 음식 하나만 보고 그 지역의 문화 전체를 판단한다."
+  ],
+  answer:2,
+  why:[
+    "낯설다는 이유로 다른 문화를 무시하는 것은 자문화 중심주의이다.",
+    "우리 기준으로만 비교하면 그 문화의 의미를 이해할 수 없다.",
+    "문화 상대주의 태도로 배경과 맥락을 이해하려는 것이 바람직하다.",
+    "다른 문화를 무조건 우월하다고 여기는 문화 사대주의이다.",
+    "일부만 보고 전체를 판단하면 편견이 생긴다."
+  ],
+  concept:"문화를 이해하는 바람직한 태도는 그 문화가 생겨난 배경과 맥락을 그 문화의 입장에서 이해하는 문화 상대주의이다."
+},
+{
+  n:8, unit:"VIII", tag:"바람직한 태도 종합",
+  passage:{lead:"다음은 문화를 이해하는 태도에 관한 설명이다."},
+  stem:"문화를 이해하는 바람직한 태도로 옳지 않은 것은?",
+  options:[
+    "문화를 그 문화의 입장에서 이해하려고 노력한다.",
+    "우리 문화에 대한 자부심을 지니면서 다른 문화를 존중한다.",
+    "문화적 차이를 편견 없이 바라보고 그 이유를 살펴본다.",
+    "인권을 침해하는 관행도 그 나라의 문화이므로 무조건 인정한다.",
+    "다른 문화의 장점을 기꺼이 받아들여 우리 문화를 발전시킨다."
+  ],
+  answer:3,
+  why:[
+    "문화 상대주의 태도로 그 문화의 입장에서 이해하는 것은 바람직하다.",
+    "자부심과 존중을 함께 지니는 태도는 바람직하다.",
+    "편견 없이 차이를 살펴보는 태도는 바람직하다.",
+    "인권 침해는 보편적 가치에 비추어 비판해야 하므로 무조건 인정하는 것은 바람직하지 않다.",
+    "다른 문화의 장점을 받아들이는 것은 우리 문화를 발전시키는 바람직한 태도이다."
+  ],
+  concept:"바람직한 태도는 문화 상대주의를 바탕으로 하되, 인간의 존엄을 해치는 관행은 보편적 가치에 비추어 비판하는 것이다."
+},
+/* Ⅸ 민주주의와 시민 */
+{
+  n:9, unit:"IX", tag:"민주주의의 이념",
+  passage:{lead:"민주주의가 지향하는 가치를 설명한 것이다.", items:[
+    "<b>(가)</b> 하고 싶은 일을 스스로 선택하고 결정하며, 다른 사람의 부당한 간섭 없이 살아가게 한다.",
+    "<b>(나)</b> 성별, 신분, 재산 등에 관계없이 모든 사람을 동등하게 대우한다.",
+    "<b>(다)</b> 모든 사람을 차별 없이 아끼고 사랑하며 더불어 살아가려는 정신이다."
+  ]},
+  stem:"(가)~(다)에 해당하는 민주주의의 이념을 순서대로 묶은 것은?",
+  options:[
+    "자유 - 평등 - 박애",
+    "평등 - 자유 - 박애",
+    "박애 - 평등 - 자유",
+    "자유 - 박애 - 평등",
+    "평등 - 박애 - 자유"
+  ],
+  answer:0,
+  why:[
+    "스스로 선택하고 간섭받지 않는 것은 자유, 동등한 대우는 평등, 아끼고 사랑하는 것은 박애이다.",
+    "스스로 결정하는 모습은 평등이 아니라 자유이다.",
+    "차별 없이 아끼는 것은 박애이지만 첫 설명은 박애가 아니다.",
+    "동등하게 대우하는 것은 박애가 아니라 평등이다.",
+    "스스로 결정하는 첫 설명이 평등이 아니므로 순서가 바르지 않다."
+  ],
+  concept:"민주주의의 이념은 자유, 평등, 박애이며, 이는 프랑스 혁명의 정신에서 비롯되었다."
+},
+{
+  n:10, unit:"IX", tag:"국민 주권",
+  passage:{quote:"대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다.", src:"대한민국 헌법 제1조 ②"},
+  stem:"위 조문에 나타난 민주주의의 기본 원리와 그 실현 방안을 바르게 연결한 것은?",
+  options:[
+    "법치주의 - 모든 국민과 국가 기관이 법에 따라 행동하도록 한다.",
+    "권력 분립 - 국회, 정부, 법원이 권한을 나누어 행사하도록 한다.",
+    "국민 주권 - 18세 이상 국민이 선거로 대표자를 뽑아 국민의 뜻이 정치에 반영되도록 한다.",
+    "기본권 보장 - 헌법에 국민의 권리를 빠짐없이 적어 둔다.",
+    "다수결의 원리 - 회의에서 다수 의견에 따라 결정하도록 한다."
+  ],
+  answer:2,
+  why:[
+    "법치주의는 법에 따라 다스린다는 원리로, 주권의 소재를 밝힌 조문과는 다르다.",
+    "권력 분립은 권력을 나누어 견제하게 하는 원리로, 이 조문의 내용과 다르다.",
+    "국가 권력이 국민에게서 나온다는 것은 국민 주권의 원리이며, 선거로 이를 실현한다.",
+    "기본권 보장은 국민의 권리를 지키는 원리로, 주권의 소재와 직접 연결되지 않는다.",
+    "다수결은 의사를 결정하는 방법이지 국가 권력의 출처를 밝힌 원리가 아니다."
+  ],
+  concept:"국민 주권의 원리는 국가 권력의 근원이 국민에 있음을 뜻하며, 선거와 정치 참여로 실현된다."
+},
+{
+  n:11, unit:"IX", tag:"권력 분립",
+  passage:{lead:"우리나라 국가 기관의 역할을 정리한 것이다.", table:{head:["기관","하는 일"], rows:[
+    ["(가)","국민이 뽑은 사람들이 모여 법을 만든다."],
+    ["(나)","법에 따라 나라 살림을 맡아 정책을 집행한다."],
+    ["(다)","법에 따라 재판을 하여 분쟁을 해결하고 정의를 실현한다."]
+  ]}},
+  stem:"(가)~(다) 기관과 그에 반영된 민주주의의 기본 원리를 옳게 설명한 것은?",
+  options:[
+    "국회 - 법원 - 정부 / 권력 분립의 원리로 권력을 견제한다.",
+    "국회 - 정부 - 법원 / 권력 분립의 원리로 권력의 독점과 남용을 막는다.",
+    "정부 - 국회 - 법원 / 국민 주권의 원리로 국민이 직접 다스린다.",
+    "법원 - 국회 - 정부 / 법치주의의 원리로 법을 만들고 집행한다.",
+    "국회 - 정부 - 법원 / 다수결의 원리로 소수의 의견을 배제한다."
+  ],
+  answer:1,
+  why:[
+    "법을 만드는 기관은 국회, 재판하는 기관은 법원이므로 (나)(다)의 순서가 바뀌었다.",
+    "법을 만드는 국회, 정책을 집행하는 정부, 재판하는 법원이며, 권력을 나누어 남용을 막는 권력 분립의 원리이다.",
+    "법을 만드는 기관은 정부가 아니라 국회이다.",
+    "(가)는 법원이 아니라 국회이며, 권력 분립을 법치주의로만 설명할 수 없다.",
+    "기관은 맞지만 다수결의 원리로 권력 분립을 설명할 수 없다."
+  ],
+  concept:"권력 분립은 입법권(국회)·행정권(정부)·사법권(법원)을 나누어 서로 견제하게 함으로써 권력 남용을 막는 원리이다."
+},
+{
+  n:12, unit:"IX", tag:"법치주의",
+  passage:{lead:"민주주의의 기본 원리 가운데 법치주의에 대한 설명이다."},
+  stem:"법치주의에 대한 설명으로 옳지 않은 것은?",
+  options:[
+    "국민의 대표가 만든 법에 따라 국민의 권리와 의무가 규율된다.",
+    "국가 권력을 가진 사람도 법 아래에 놓인다.",
+    "권력의 자의적인 행사와 남용을 막아 국민의 자유를 지킨다.",
+    "권력을 가진 사람의 판단이면 법에 어긋나도 그대로 인정된다.",
+    "법의 내용이 부당하면 국민의 요구와 정해진 절차를 통해 바꿀 수 있다."
+  ],
+  answer:3,
+  why:[
+    "법에 따라 권리와 의무가 정해지는 것이 법치주의의 핵심이다.",
+    "법치주의에서는 누구도 법 위에 설 수 없다.",
+    "권력 남용을 막아 국민의 자유를 지키는 것이 법치주의의 목적이다.",
+    "법에 어긋난 권력 행사를 인정하는 것은 법치주의가 아니라 자의적인 통치이다.",
+    "법을 바꾸는 절차가 열려 있어야 법치주의가 유지된다."
+  ],
+  concept:"법치주의는 나라를 다스리는 힘도 법에 근거해야 하며, 그 법은 국민의 대표가 만든다는 원리이다."
+},
+{
+  n:13, unit:"IX", tag:"이념과 원리 종합",
+  passage:{lead:"민주주의의 이념과 기본 원리에 대한 설명이다.", items:[
+    "<b>(가)</b> 국가의 권력은 국민으로부터 나온다.",
+    "<b>(나)</b> 한 기관에 권력이 몰리지 않도록 입법·행정·사법을 나눈다.",
+    "<b>(다)</b> 법에 근거하지 않은 권력 행사는 인정되지 않는다.",
+    "<b>(라)</b> 자유는 국가가 정한 대로만 생각하고 행동해야 하는 상태를 뜻한다.",
+    "<b>(마)</b> 어려운 사람을 돕고 더불어 살아가려는 박애의 정신도 민주주의가 지향하는 가치이다."
+  ]},
+  stem:"위 설명 중 옳은 것을 모두 고른 것은?",
+  options:[
+    "(가)(나)(다)",
+    "(가)(나)(다)(마)",
+    "(가)(다)(마)",
+    "(나)(다)(라)",
+    "(가)(나)(라)(마)"
+  ],
+  answer:1,
+  why:[
+    "(마)의 박애에 대한 설명도 옳으므로 (가)(나)(다)만 고르면 빠진다.",
+    "국민 주권, 권력 분립, 법치주의, 박애에 대한 설명이 모두 옳다.",
+    "(나)의 권력 분립에 대한 설명도 옳으므로 빠져서는 안 된다.",
+    "(라)는 자유를 국가가 정한 대로 행동하는 것으로 잘못 설명하였다.",
+    "(라)가 잘못된 설명이므로 함께 고를 수 없다."
+  ],
+  concept:"민주주의는 자유·평등·박애를 이념으로 하며, 국민 주권·권력 분립·법치주의와 기본권 보장을 원리로 한다."
+},
+{
+  n:14, unit:"IX", tag:"헌법 조문 종합",
+  passage:{lead:"대한민국 헌법의 조문이다.", items:[
+    "<b>㉠</b> 대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다.",
+    "<b>㉡</b> 입법권은 국회에 속한다.",
+    "<b>㉢</b> 국민의 자유와 권리는 국가 안전 보장·질서 유지 또는 공공복리를 위하여 필요한 경우에 한하여 법률로써 제한할 수 있다."
+  ]},
+  stem:"㉠~㉢에 공통으로 나타난 민주주의의 기본 원리를 가장 잘 설명한 것은?",
+  options:[
+    "오래된 전통과 관습을 기준으로 나라를 다스리는 원리이다.",
+    "다수 국민이 원한다면 개인의 권리도 얼마든지 빼앗을 수 있다는 원리이다.",
+    "국가 권력을 한 기관에 모아 빠르게 결정하도록 하는 원리이다.",
+    "권력이 국민에게서 나오고 기관별로 나뉘며, 법에 근거해서만 행사되어 국민의 권리를 지키도록 하는 원리이다.",
+    "종교의 가르침에 따라 국민의 생활을 규율하는 원리이다."
+  ],
+  answer:3,
+  why:[
+    "전통이나 관습이 아니라 국민이 만든 법이 기준이다.",
+    "민주주의는 다수결로도 개인의 기본권을 함부로 침해하지 못한다.",
+    "권력을 한 곳에 모으는 것은 권력 분립과 반대된다.",
+    "국민 주권, 권력 분립, 법치주의가 함께 담겨 있어 권력의 출처와 행사 방식을 법으로 제한한다.",
+    "민주주의는 특정 종교의 가르침이 아니라 국민의 의사에 따라 운영된다."
+  ],
+  concept:"헌법 조문에는 국민 주권, 권력 분립, 법치주의가 함께 담겨 있으며, 이는 모두 국민의 자유와 권리를 지키기 위한 장치이다."
+},
+/* Ⅹ 정치과정과 시민 참여 */
+{
+  n:15, unit:"X", tag:"선거의 기능",
+  passage:{dlg:[
+    ["아빠","선거는 국민이 나라의 주인이라는 것을 실제로 보여 주는 일이란다."],
+    ["민준","그럼 선거만 잘하면 민주주의는 저절로 잘 돌아가는 거네요?"],
+    ["아빠","선거가 무슨 일을 하는지 하나씩 생각해 보면 답이 나온단다."]
+  ]},
+  stem:"선거의 기능으로 옳지 않은 것은?",
+  options:[
+    "공직자의 자리를 가족에게 물려주는 세습 절차이다.",
+    "권력을 지닌 대표자를 평화적으로 교체할 수 있게 한다.",
+    "국민이 뽑은 대표자를 통해 통치의 정당성을 확보한다.",
+    "시민이 정치에 참여하는 기회가 되고 대표자를 통제하게 한다.",
+    "국민의 의사를 대표자를 통해 정치에 반영한다."
+  ],
+  answer:0,
+  why:[
+    "선거는 세습을 막고 국민이 대표자를 선택하는 절차이다.",
+    "선거는 폭력이 아니라 투표로 정권을 바꿀 수 있게 한다.",
+    "국민이 선택한 대표자이므로 통치의 정당성이 생긴다.",
+    "선거는 참여의 기회이며, 다음 선거로 대표자를 심판할 수 있다.",
+    "선거는 국민의 의사를 대표자에게 전달하는 통로이다."
+  ],
+  concept:"선거는 국민의 의사를 반영하고, 정권을 평화적으로 교체하며, 통치의 정당성을 부여하고, 시민의 정치 참여 기회를 넓힌다."
+},
+{
+  n:16, unit:"X", tag:"선거의 기본 원칙",
+  passage:{lead:"민주적인 선거가 지켜야 할 원칙을 사례로 나타낸 것이다.", items:[
+    "<b>(가)</b> 만 18세 이상의 모든 국민에게 투표할 수 있는 권리가 주어진다.",
+    "<b>(나)</b> 한 사람은 한 표씩 행사하며, 어느 표도 다른 표보다 더 큰 효력을 갖지 않는다.",
+    "<b>(다)</b> 유권자가 후보자를 직접 골라 투표용지에 기표한다.",
+    "<b>(라)</b> 누구를 뽑았는지 다른 사람이 알 수 없도록 투표용지를 봉투에 넣어 낸다."
+  ]},
+  stem:"(가)~(라)에 해당하는 선거의 원칙을 순서대로 옳게 연결한 것은?",
+  options:[
+    "보통선거 - 평등선거 - 비밀선거 - 직접선거",
+    "평등선거 - 보통선거 - 비밀선거 - 직접선거",
+    "보통선거 - 직접선거 - 평등선거 - 비밀선거",
+    "비밀선거 - 평등선거 - 보통선거 - 직접선거",
+    "보통선거 - 평등선거 - 직접선거 - 비밀선거"
+  ],
+  answer:4,
+  why:[
+    "(다)는 직접선거이고 (라)는 비밀선거이므로 마지막 두 개가 뒤바뀌었다.",
+    "(가)는 모든 성인에게 권리를 주는 보통선거이므로 평등선거가 아니다.",
+    "(나)는 표의 가치가 같다는 평등선거이므로 직접선거가 아니다.",
+    "(가)는 비밀선거가 아니라 보통선거이다.",
+    "모든 국민에게 투표권을 주는 보통선거, 표의 가치가 같은 평등선거, 유권자가 직접 뽑는 직접선거, 비밀이 지켜지는 비밀선거이다."
+  ],
+  concept:"민주적인 선거는 보통선거·평등선거·직접선거·비밀선거의 원칙 위에 이루어지며, 자유로운 투표가 보장되어야 한다."
+},
+{
+  n:17, unit:"X", tag:"선거 과정",
+  passage:{lead:"선거가 치러지는 과정의 일부 단계를 모은 것이다.", items:[
+    "<b>㉠</b> 후보자 등록",
+    "<b>㉡</b> 선거 공고",
+    "<b>㉢</b> 투표",
+    "<b>㉣</b> 선거인 명부 작성",
+    "<b>㉤</b> 개표 및 당선인 결정"
+  ]},
+  stem:"선거 과정을 순서대로 옳게 배열한 것은?",
+  options:[
+    "㉡ - ㉠ - ㉣ - ㉢ - ㉤",
+    "㉣ - ㉡ - ㉠ - ㉢ - ㉤",
+    "㉡ - ㉣ - ㉠ - ㉢ - ㉤",
+    "㉠ - ㉡ - ㉣ - ㉢ - ㉤",
+    "㉡ - ㉣ - ㉢ - ㉠ - ㉤"
+  ],
+  answer:2,
+  why:[
+    "후보자 등록은 선거인 명부 작성 뒤에 이루어진다.",
+    "선거 공고가 먼저 있어야 유권자 명부를 작성할 수 있다.",
+    "선거를 알리고, 명부를 만들고, 후보자를 등록한 뒤 투표와 개표가 이루어진다.",
+    "선거 공고 없이 후보자 등록부터 시작할 수 없다.",
+    "투표는 후보자 등록 뒤에 이루어져야 한다."
+  ],
+  concept:"선거 과정은 선거 공고 → 선거인 명부 작성 → 후보자 등록 → 선거 운동 → 투표 → 개표 및 당선인 결정 → 당선인 공고 순서로 진행된다."
+},
+{
+  n:18, unit:"X", tag:"선거권과 피선거권",
+  passage:{lead:"공직선거법에 규정된 내용이다.", table:{head:["구분","내용"], rows:[
+    ["선거권","만 18세 이상의 국민"],
+    ["대통령 피선거권","만 40세 이상의 국민"]
+  ]}},
+  stem:"위 내용에 대한 설명으로 옳은 것은?",
+  options:[
+    "피선거권이 없는 사람은 투표도 할 수 없다.",
+    "선거권은 만 20세 이상의 국민에게 주어진다.",
+    "대통령은 만 30세 이상이면 누구나 출마할 수 있다.",
+    "선거권은 만 18세 이상의 국민에게 주어진다.",
+    "선거권은 재산이 있는 사람에게만 주어진다."
+  ],
+  answer:3,
+  why:[
+    "선거권과 피선거권은 별개의 권리로, 피선거권이 없어도 투표는 할 수 있다.",
+    "선거권 나이는 만 20세가 아니라 만 18세이다.",
+    "대통령 피선거권은 만 40세 이상이다.",
+    "우리나라는 만 18세 이상의 국민에게 선거권을 준다.",
+    "재산이나 신분에 따라 선거권을 제한할 수 없다."
+  ],
+  concept:"선거권은 만 18세 이상 국민에게 주어지며, 피선거권은 직책에 따라 나이가 다르다(대통령 만 40세 이상)."
+},
+{
+  n:19, unit:"X", tag:"정치의 의미",
+  passage:{lead:"일상에서 볼 수 있는 여러 장면이다.", items:[
+    "학급 회의에서 수학여행 장소를 정하기 위해 의견을 모으고 투표로 결정하였다.",
+    "아파트 주민들이 주차 문제로 갈등을 겪다가 대화를 거쳐 규칙을 정하였다.",
+    "동네 사람들이 가로등 설치를 시청에 요청하였다.",
+    "친구와 다툰 일을 대화로 풀어 서로의 입장을 이해하였다."
+  ]},
+  stem:"‘넓은 의미의 정치’에 해당하지 않는 것은?",
+  options:[
+    "학급 회의에서 다수결로 수학여행 장소를 정한다.",
+    "혼자 산책하다가 예쁜 노을을 보고 기분이 좋아진다.",
+    "동네 사람들이 가로등 설치를 시청에 요청한다.",
+    "친구와 다툰 일을 대화로 풀어 서로를 이해한다.",
+    "아파트 주민들이 주차 갈등을 해결하기 위해 규칙을 만든다."
+  ],
+  answer:1,
+  why:[
+    "여러 사람이 의견을 모아 공동의 일을 결정하는 활동이므로 정치이다.",
+    "개인의 감정 변화일 뿐, 공동의 문제를 결정하거나 갈등을 해결하는 활동이 아니다.",
+    "공동체의 문제를 해결하려는 활동이므로 정치이다.",
+    "사람 사이의 갈등을 대화로 해결하는 활동도 넓은 의미의 정치이다.",
+    "주민 사이의 갈등을 해결하는 활동이므로 넓은 의미의 정치이다."
+  ],
+  concept:"좁은 의미의 정치는 국가 운영에 관한 활동이고, 넓은 의미의 정치는 사회 구성원 사이의 갈등을 해결하고 공동의 이익을 실현하는 활동이다."
+},
+{
+  n:20, unit:"X", tag:"정치 주체",
+  passage:{lead:"정치에 참여하는 여러 주체를 설명한 것이다.", items:[
+    "<b>(가)</b> 시민들이 스스로 모여 만든 단체로, 환경 보호나 소비자 권리처럼 공공의 이익을 위해 활동한다.",
+    "<b>(나)</b> 노동조합이나 의사회처럼 구성원의 특정 이익을 위해 국회와 정부에 영향을 준다.",
+    "<b>(다)</b> 법을 만드는 국회, 정책을 집행하는 정부, 재판을 하는 법원이 여기에 속한다."
+  ]},
+  stem:"(가)~(다)에 해당하는 정치 주체를 옳게 묶은 것은?",
+  options:[
+    "(가) 언론 - (나) 이익 집단 - (다) 정당",
+    "(가) 이익 집단 - (나) 시민 단체 - (다) 정당",
+    "(가) 정당 - (나) 시민 단체 - (다) 언론",
+    "(가) 시민 단체 - (나) 정당 - (다) 국가 기관",
+    "(가) 시민 단체 - (나) 이익 집단 - (다) 국가 기관"
+  ],
+  answer:4,
+  why:[
+    "(가)는 보도를 목적으로 하지 않으므로 언론이 아니다.",
+    "(가)는 공공의 이익을 추구하므로 이익 집단이 아니라 시민 단체이다.",
+    "(가)는 선거와 정권을 목표로 하지 않으므로 정당이 아니다.",
+    "(나)는 구성원의 특정 이익을 대변하므로 정당이 아니라 이익 집단이다.",
+    "공공의 이익을 위해 활동하는 시민 단체, 특정 이익을 대변하는 이익 집단, 국회·정부·법원은 국가 기관이다."
+  ],
+  concept:"정치 주체에는 국가 기관, 정당, 이익 집단, 시민 단체, 언론, 그리고 개별 시민이 있다."
+},
+{
+  n:21, unit:"X", tag:"정당의 기능",
+  passage:{quote:"“우리 당은 청년 일자리와 주거 문제를 반드시 해결하겠습니다.” 선거를 앞둔 정당은 여러 사람의 요구를 모아 정책으로 정리해 유권자에게 호소한다. 또 당 안의 인물을 국회의원 후보로 내세우고, 국회에서 법안을 심의한다."},
+  stem:"위에서 설명하는 정치 주체의 기능으로 옳지 않은 것은?",
+  options:[
+    "특정 기업의 이익만을 위해 비밀리에 로비를 벌인다.",
+    "선거에서 후보자를 공천하고 정치 지도자를 배출한다.",
+    "여론을 형성하고 국민의 정치에 대한 관심을 높인다.",
+    "국회에서 법안을 심의하고 정책 결정에 참여한다.",
+    "여러 사람의 요구와 이익을 모아 정책으로 종합한다."
+  ],
+  answer:0,
+  why:[
+    "특정 기업의 이익만 대변하는 것은 정당의 기능이 아니며, 공익을 해치는 행위이다.",
+    "정당은 선거에 후보자를 내고 지도자를 길러 낸다.",
+    "정당은 쟁점에 대한 입장을 밝혀 여론 형성에 기여한다.",
+    "정당 소속 의원들은 국회에서 법안을 심의하고 표결한다.",
+    "정당은 흩어진 이익을 모아 정책으로 만드는 이익 집약 기능을 한다."
+  ],
+  concept:"정당은 이익 집약, 여론 형성, 정치 지도자 충원, 정권 획득, 정책 결정과 집행 참여의 기능을 한다."
+},
+{
+  n:22, unit:"X", tag:"정치 과정",
+  passage:{lead:"미세먼지 대책이 마련되는 과정을 단계별로 정리한 것이다.", items:[
+    "<b>(가)</b> 시민들이 미세먼지 대책을 요구하는 글을 온라인에 올리고 여론이 커진다.",
+    "<b>(나)</b> 정당과 환경 단체가 여러 요구를 모아 구체적인 정책 대안으로 정리한다.",
+    "<b>(다)</b> 국회가 관련 법안을 심의하여 통과시킨다.",
+    "<b>(라)</b> 정부가 예산과 인력을 투입해 대책을 시행한다.",
+    "<b>(마)</b> 시민과 언론이 시행 결과를 지켜보고 문제점을 지적한다."
+  ]},
+  stem:"(가)~(마)를 정치 과정의 단계로 옳게 연결한 것은?",
+  options:[
+    "여론 형성 - 정책 결정 - 이익 집약 - 정책 집행 - 정책 평가",
+    "여론 형성 - 이익 집약 - 정책 결정 - 정책 집행 - 정책 평가",
+    "이익 집약 - 여론 형성 - 정책 결정 - 정책 평가 - 정책 집행",
+    "여론 형성 - 이익 집약 - 정책 집행 - 정책 결정 - 정책 평가",
+    "정책 결정 - 여론 형성 - 이익 집약 - 정책 집행 - 정책 평가"
+  ],
+  answer:1,
+  why:[
+    "여러 요구를 정책으로 모으는 (나)가 정책 결정보다 먼저이다.",
+    "여론이 만들어지고, 이익이 모아져 정책이 정해지고, 집행된 뒤 평가로 이어진다.",
+    "여론 형성은 (가)에서 먼저 나타나므로 첫 단계가 될 수 없다.",
+    "법안이 통과되는 (다)가 집행인 (라)보다 먼저이다.",
+    "정책 결정은 여론 형성과 이익 집약 뒤에 이루어진다."
+  ],
+  concept:"정치 과정은 여론 형성 → 이익 집약 → 정책 결정 → 정책 집행 → 정책 평가의 단계로 이루어진다."
+},
+{
+  n:23, unit:"X", tag:"시민의 정치 참여",
+  passage:{dlg:[
+    ["민준","선생님, 중학생도 정치에 참여할 수 있나요?"],
+    ["선생님","투표는 아직 어렵지만, 참여할 수 있는 방법은 여러 가지란다. 관심을 갖는 것부터가 시작이지."]
+  ]},
+  stem:"시민이 정치에 참여하는 방법으로 옳지 않은 것은?",
+  options:[
+    "선거에서 자신의 의사를 투표로 표현한다.",
+    "정당에 가입하여 정책을 만들고 활동한다.",
+    "정치에 관심을 두지 않고 모든 일을 정치인에게 맡긴다.",
+    "정책에 대한 서명 운동과 집회에 참여한다.",
+    "시민 단체에서 자원봉사를 하며 공익을 위해 일한다."
+  ],
+  answer:2,
+  why:[
+    "투표는 가장 기본적인 정치 참여 방법이다.",
+    "정당 가입과 활동도 중요한 참여 방법이다.",
+    "정치에 무관심한 것은 참여가 아니라 민주주의를 약하게 만드는 태도이다.",
+    "서명 운동과 집회는 여론을 모아 정책에 영향을 주는 참여 방법이다.",
+    "시민 단체 활동은 공동체의 문제 해결에 참여하는 방법이다."
+  ],
+  concept:"시민은 투표, 정당·시민 단체 활동, 서명 운동, 집회, 여론 형성 등으로 정치에 참여하며, 관심과 감시도 중요한 참여이다."
+},
+/* Ⅻ 인권과 기본권 */
+{
+  n:24, unit:"XII", tag:"인권의 의미",
+  passage:{quote:"모든 사람은 태어날 때부터 자유로우며 그 존엄과 권리에 있어 동등하다.", src:"세계 인권 선언 제1조"},
+  stem:"위 글에 나타난 인권의 특징을 가장 잘 설명한 것은?",
+  options:[
+    "성인이 되어야 비로소 가지게 되는 권리이다.",
+    "국가가 법으로 허락해 주어야만 비로소 생기는 권리이다.",
+    "재산과 지위가 높을수록 더 많이 누릴 수 있는 권리이다.",
+    "사람이 사람이기 때문에 누구나 가지는 권리로, 다른 사람이나 국가가 함부로 빼앗을 수 없다.",
+    "특정 국가의 국민에게만 주어지는 권리이다."
+  ],
+  answer:3,
+  why:[
+    "인권은 태어날 때부터 가지는 권리이므로 성인이 되어 생기는 것이 아니다.",
+    "인권은 국가가 만들어 준 것이 아니라 사람이기 때문에 당연히 가지는 권리이다.",
+    "인권은 신분이나 재산과 관계없이 모든 사람에게 똑같이 주어진다.",
+    "태어날 때부터 모든 사람이 가지는 보편적 권리이며, 함부로 침해할 수 없다.",
+    "인권은 국적과 관계없이 모든 사람에게 주어진다."
+  ],
+  concept:"인권은 사람이 사람답게 살기 위해 누려야 할 기본적 권리로, 천부적이고 보편적이며 함부로 빼앗을 수 없다."
+},
+{
+  n:25, unit:"XII", tag:"인권 보장의 역사",
+  passage:{lead:"인권 보장이 발전해 온 과정을 정리한 표이다.", table:{head:["문서","내용"], rows:[
+    ["1215년 마그나 카르타(영국)","귀족의 권리를 문서로 확인하고 왕권을 제한하였다."],
+    ["1689년 권리 장전(영국)","국민의 자유와 권리를 보장하고 왕권을 제한하였다."],
+    ["1789년 프랑스 인권 선언","인간의 자유와 평등을 선언하였다."],
+    ["1948년 세계 인권 선언","모든 사람이 누려야 할 인권을 국제 사회에 선언하였다."]
+  ]}},
+  stem:"위 표에 대한 설명으로 옳지 않은 것은?",
+  options:[
+    "위 문서들은 모두 대한민국 정부가 제정한 법률이다.",
+    "1215년 문서는 귀족의 권리를 확인하고 왕권을 제한하였다.",
+    "1789년 문서는 프랑스 혁명 과정에서 자유와 평등을 선언하였다.",
+    "1948년 문서는 국제 연합이 채택한 세계 인권 선언이다.",
+    "인권 보장은 시민 혁명 등을 거치면서 점차 발전해 왔다."
+  ],
+  answer:0,
+  why:[
+    "위 문서들은 영국, 프랑스, 국제 연합 등에서 만들어진 것으로 대한민국 정부의 법률이 아니다.",
+    "마그나 카르타는 귀족의 권리를 확인하고 왕권을 제한한 문서이다.",
+    "프랑스 인권 선언은 혁명 과정에서 자유와 평등을 선포하였다.",
+    "세계 인권 선언은 1948년 국제 연합이 채택하였다.",
+    "영국의 명예혁명, 프랑스 혁명 등을 거치며 인권 보장이 확대되었다."
+  ],
+  concept:"인권 보장은 마그나 카르타 → 권리 장전 → 프랑스 인권 선언 → 세계 인권 선언으로 발전해 왔으며, 시민 혁명이 중요한 계기가 되었다."
+},
+{
+  n:26, unit:"XII", tag:"기본권의 종류",
+  passage:{lead:"기본권을 성격에 따라 나누어 설명한 것이다.", items:[
+    "<b>(가)</b> 국가 권력의 간섭을 받지 않고 자유롭게 활동할 수 있는 권리",
+    "<b>(나)</b> 국민이 국가의 정치에 참여할 수 있는 권리",
+    "<b>(다)</b> 인간다운 생활을 누릴 수 있도록 국가에 요구하는 권리",
+    "<b>(라)</b> 국가의 행위로 권리를 침해받았을 때 구제를 요청하는 권리"
+  ]},
+  stem:"(가)~(라)에 대한 설명으로 옳지 않은 것은?",
+  options:[
+    "(가)에는 신체의 자유, 종교의 자유, 직업 선택의 자유 등이 있다.",
+    "(라)에 환경권이 포함되므로 공해로 피해를 입으면 청구권으로만 구제받는다.",
+    "(다)에는 인간다운 생활을 할 권리, 교육받을 권리 등이 있다.",
+    "(라)에는 청원권, 재판청구권, 국가배상청구권 등이 있다.",
+    "(나)에는 선거권, 국민 투표권, 공무 담임권 등이 있다."
+  ],
+  answer:1,
+  why:[
+    "국가의 간섭을 배제하는 자유권에 해당한다.",
+    "환경권은 사회권에 속하므로 (라)의 설명이 옳지 않다.",
+    "생활을 보장해 달라고 요구하는 사회권에 해당한다.",
+    "침해를 구제받기 위해 요청하는 청구권적 기본권에 해당한다.",
+    "국정에 참여하는 참정권에 해당한다."
+  ],
+  concept:"기본권은 자유권, 참정권, 사회권, 청구권적 기본권, 평등권 등으로 나뉘며, 환경권은 사회권에 속한다."
+},
+{
+  n:27, unit:"XII", tag:"사회권",
+  passage:{lead:"다음 사례를 읽고 물음에 답하시오.", items:[
+    "생활이 어려운 사람에게 국가가 기초 생활 보장을 해 주지 않으면 최소한의 생활도 유지하기 어렵다.",
+    "형편이 어려운 학생에게 국가가 장학금과 급식을 지원한다.",
+    "장애가 있는 사람이 일할 수 있도록 직업 훈련을 지원한다."
+  ]},
+  stem:"위 사례에서 공통으로 찾을 수 있는 기본권으로 가장 적절한 것은?",
+  options:[
+    "인간다운 생활을 할 권리",
+    "국민 투표권",
+    "청구권적 기본권",
+    "평등권",
+    "신체의 자유"
+  ],
+  answer:0,
+  why:[
+    "국가에 최소한의 생활 보장을 요구할 수 있는 사회권, 곧 인간다운 생활을 할 권리이다.",
+    "국민 투표권은 정치에 참여하는 참정권으로 사례와 관계없다.",
+    "청구권은 침해를 구제받기 위한 권리로, 생활 보장과는 다르다.",
+    "평등권은 차별받지 않을 권리로, 사례의 핵심과 거리가 있다.",
+    "신체의 자유는 자유권으로, 국가의 간섭을 배제하는 권리이다."
+  ],
+  concept:"사회권은 국가에 적극적인 역할을 요구하여 인간다운 생활을 보장받는 권리로, 인간다운 생활을 할 권리·교육받을 권리·근로의 권리 등이 있다."
+},
+{
+  n:28, unit:"XII", tag:"청구권적 기본권",
+  passage:{lead:"기본권을 침해받은 사람들이 한 행동이다.", items:[
+    "<b>(가)</b> 도로가 파손되어 다친 사람이 국가에 치료비를 청구하였다.",
+    "<b>(나)</b> 재판에서 억울하게 처벌을 받았다가 무죄가 밝혀져 보상을 받았다.",
+    "<b>(다)</b> 국회에 교통 문제를 해결해 달라는 글을 제출하였다."
+  ]},
+  stem:"(가)~(다)에 해당하는 기본권을 순서대로 옳게 연결한 것은?",
+  options:[
+    "국가배상청구권 - 형사보상청구권 - 청원권",
+    "국가배상청구권 - 청원권 - 형사보상청구권",
+    "청원권 - 국가배상청구권 - 형사보상청구권",
+    "재판청구권 - 국가배상청구권 - 청원권",
+    "형사보상청구권 - 청원권 - 국가배상청구권"
+  ],
+  answer:0,
+  why:[
+    "국가의 잘못으로 입은 피해는 국가배상청구권, 억울한 처벌 뒤의 보상은 형사보상청구권, 기관에 의견을 내는 것은 청원권이다.",
+    "억울한 처벌에 대한 보상은 청원권이 아니라 형사보상청구권이다.",
+    "(가)는 국가에 손해 배상을 청구한 것이므로 청원권이 아니다.",
+    "재판을 요구한 것이 아니라 손해 배상을 청구하였으므로 재판청구권이 아니다.",
+    "(가)는 형사보상이 아니라 국가배상에 해당한다."
+  ],
+  concept:"청구권적 기본권에는 청원권, 재판청구권, 국가배상청구권, 형사보상청구권, 범죄피해자 구조청구권이 있다."
+},
+{
+  n:29, unit:"XII", tag:"기본권의 제한",
+  passage:{quote:"국민의 모든 자유와 권리는 국가 안전 보장·질서 유지 또는 공공복리를 위하여 필요한 경우에 한하여 법률로써 제한할 수 있으며, 제한하는 경우에도 자유와 권리의 본질적인 내용은 침해할 수 없다.", src:"대한민국 헌법 제37조 ②"},
+  stem:"위 조문에 대한 설명으로 옳지 않은 것은?",
+  options:[
+    "기본권은 국가 안전 보장 등을 위해 필요한 경우 제한될 수 있다.",
+    "기본권의 제한은 법률로써만 할 수 있다.",
+    "제한하는 경우에도 권리의 본질적인 내용은 침해할 수 없다.",
+    "필요하다면 법률 없이 행정 기관의 판단만으로도 제한할 수 있다.",
+    "기본권을 제한할 때는 목적을 이루는 데 필요한 최소한으로 해야 한다."
+  ],
+  answer:3,
+  why:[
+    "국가 안전 보장·질서 유지·공공복리를 위해 제한할 수 있다.",
+    "법률로써만 제한할 수 있다는 점이 조문에 분명히 밝혀져 있다.",
+    "본질적인 내용은 침해할 수 없다는 것이 조문의 핵심이다.",
+    "법률 없이 행정 기관의 판단만으로 제한하는 것은 조문에 어긋난다.",
+    "필요한 최소한으로 제한해야 한다는 것은 이 조문의 해석 원리이다."
+  ],
+  concept:"기본권은 국가 안전 보장·질서 유지·공공복리를 위해 법률로 최소한만 제한할 수 있고, 본질적 내용은 침해할 수 없다."
+},
+{
+  n:30, unit:"XII", tag:"인권 침해와 구제",
+  passage:{lead:"다음 사례를 읽고 물음에 답하시오.", quote:"공장에서 흘린 폐수로 마을 앞 하천이 오염되어 주민들이 농사를 망쳤다. 주민들은 회사를 상대로 손해 배상을 청구했고, 국가 기관에도 피해 사실을 알렸다."},
+  stem:"이처럼 인권을 침해받았을 때 구제를 받는 방법으로 옳지 않은 것은?",
+  options:[
+    "법원에 소송을 내어 피해를 배상받는다.",
+    "국가 인권 위원회에 진정을 제출한다.",
+    "피해 사실을 숨기고 아무에게도 알리지 않는다.",
+    "언론과 시민 단체에 알려 문제를 공론화한다.",
+    "공권력으로 기본권을 침해받았을 때 헌법 재판소에 헌법 소원을 낸다."
+  ],
+  answer:2,
+  why:[
+    "법원의 재판을 통해 손해 배상을 받는 것은 대표적인 구제 방법이다.",
+    "국가 인권 위원회는 인권 침해를 조사하고 구제를 권고한다.",
+    "침해 사실을 숨기면 구제받을 수 없으므로 옳지 않다.",
+    "언론과 시민 단체의 관심은 문제 해결을 위한 압력이 된다.",
+    "공권력으로 기본권을 침해받았을 때 헌법 소원을 낼 수 있다."
+  ],
+  concept:"인권 침해는 법원 소송, 국가 인권 위원회 진정, 헌법 소원, 청원, 언론과 시민 단체의 도움 등으로 구제받을 수 있다."
+},
+{
+  n:31, unit:"XII", tag:"근로 3권",
+  passage:{lead:"근로자들이 권리를 지키기 위해 한 행동이다.", items:[
+    "<b>(가)</b> 근로자들이 노동조합을 만들어 가입하고 활동한다.",
+    "<b>(나)</b> 근로자 대표가 사용자와 만나 임금과 근로 조건을 협의해 협약을 맺는다.",
+    "<b>(다)</b> 요구가 받아들여지지 않자 근로자들이 파업을 한다."
+  ]},
+  stem:"(가)~(다)에 해당하는 권리를 순서대로 옳게 연결한 것은?",
+  options:[
+    "근로의 권리 - 단결권 - 단체교섭권",
+    "단체교섭권 - 단결권 - 단체행동권",
+    "단결권 - 단체행동권 - 단체교섭권",
+    "단체행동권 - 단체교섭권 - 단결권",
+    "단결권 - 단체교섭권 - 단체행동권"
+  ],
+  answer:4,
+  why:[
+    "노동조합을 만드는 것은 근로의 권리가 아니라 단결권이다.",
+    "노동조합을 만드는 것은 단체교섭이 아니라 단결권이다.",
+    "(나)는 협의이므로 단체행동권이 아니라 단체교섭권이다.",
+    "파업은 마지막 단계이며 첫 행동이 아니다.",
+    "노동조합을 만드는 단결권, 사용자와 협의하는 단체교섭권, 파업하는 단체행동권이다."
+  ],
+  concept:"헌법이 보장하는 근로 3권은 단결권, 단체교섭권, 단체행동권이다."
+},
+{
+  n:32, unit:"XII", tag:"근로기준법과 근로자 보호",
+  passage:{lead:"아르바이트를 하는 누나가 겪은 일이다.", dlg:[
+    ["누나","최저임금보다 적은 시급을 받았어. 주 40시간을 넘겨 일했는데 추가 수당도 없었고, 갑자기 그만두라고 통보받았어."],
+    ["민준","그건 근로자의 권리를 침해한 거 아니야?"]
+  ]},
+  stem:"위 사례에서 침해되었을 수 있는 근로자의 권리를 보호하는 내용으로 옳지 않은 것은?",
+  options:[
+    "회사의 사정이 어려우면 근로자의 동의 없이 임금을 깎을 수 있다.",
+    "연장 근로에 대해 가산 수당을 받을 권리 - 근로기준법으로 보장한다.",
+    "부당하게 해고되었을 때 구제를 신청할 권리 - 노동위원회에 신청할 수 있다.",
+    "산업재해를 입었을 때 보상을 받을 권리 - 산업재해 보상 보험으로 보장한다.",
+    "최저임금 이상의 임금을 받을 권리 - 최저임금법으로 보장한다."
+  ],
+  answer:0,
+  why:[
+    "임금은 근로자의 동의 없이 함부로 깎을 수 없으며, 이는 근로자의 권리를 침해한다.",
+    "근로기준법은 연장·야간·휴일 근로에 가산 수당을 지급하도록 정하고 있다.",
+    "부당 해고를 당하면 노동위원회에 구제를 신청할 수 있다.",
+    "산업재해를 입은 근로자는 산업재해 보상 보험으로 치료와 보상을 받는다.",
+    "최저임금법은 모든 근로자에게 최저임금 이상을 지급하도록 정하고 있다."
+  ],
+  concept:"근로자의 권리는 최저임금법, 근로기준법, 산업재해 보상 보험법 등으로 보장되며, 임금·근로 시간·해고에 관한 보호를 받는다."
+}
+];
+
+var UNITS = {
+  VIII:{roman:"Ⅷ", name:"문화", short:"Ⅷ 문화"},
+  IX:{roman:"Ⅸ", name:"민주주의", short:"Ⅸ 민주주의"},
+  X:{roman:"Ⅹ", name:"정치과정", short:"Ⅹ 정치과정"},
+  XII:{roman:"Ⅻ", name:"인권·근로자", short:"Ⅻ 인권·근로"}
+};
+var CIRCLED = ["①","②","③","④","⑤"];
+var BY_N = {};
+QUESTIONS.forEach(function(q){ BY_N[q.n] = q; });
+
+var K_MODE = "social_g1_mode";
+var K_SUB = "social_g1_exam_submitted";
+var K_SUBAT = "social_g1_exam_submitted_at";
+var K_FILTER = "social_g1_filter";
+function K_ANS(n){ return "social_g1_ans_" + n; }
+function K_BM(n){ return "social_g1_bm_" + n; }
+
+var store = { ans:{}, bm:{}, mode:"practice", submitted:false, subAt:null, filter:"all" };
+var openExplain = {};
+var submitStage = "idle";
+var resultConfirm = false;
+
+function lsGet(k){
+  try { return localStorage.getItem(k); } catch(e){ return null; }
+}
+function lsSet(k,v){
+  try { localStorage.setItem(k,v); } catch(e){}
+}
+function lsDel(k){
+  try { localStorage.removeItem(k); } catch(e){}
+}
+
+function loadState(){
+  QUESTIONS.forEach(function(q){
+    var a = lsGet(K_ANS(q.n));
+    if (a !== null && a !== undefined && a !== "") {
+      var v = parseInt(a,10);
+      if (v >= 0 && v < 5) store.ans[q.n] = v;
+    }
+    if (lsGet(K_BM(q.n)) === "1") store.bm[q.n] = true;
+  });
+  var m = lsGet(K_MODE);
+  if (m === "exam" || m === "practice") store.mode = m;
+  store.submitted = lsGet(K_SUB) === "1";
+  store.subAt = lsGet(K_SUBAT);
+  try {
+    var f = sessionStorage.getItem(K_FILTER);
+    if (f) store.filter = f;
+  } catch(e){}
+}
+
+function answeredCount(){
+  return QUESTIONS.filter(function(q){ return store.ans[q.n] !== undefined; }).length;
+}
+function isGraded(q){
+  if (store.ans[q.n] === undefined) return false;
+  if (store.mode === "exam" && !store.submitted) return false;
+  return true;
+}
+function isCorrect(q){
+  return store.ans[q.n] === q.answer;
+}
+function gradedList(){
+  return QUESTIONS.filter(isGraded);
+}
+function markCount(){
+  return Object.keys(store.bm).filter(function(k){ return store.bm[k]; }).length;
+}
+
+/* ---------- render helpers ---------- */
+function el(id){ return document.getElementById(id); }
+
+function passageHTML(p){
+  if (!p) return "";
+  var out = [];
+  if (p.lead) out.push('<p class="p-lead">' + p.lead + '</p>');
+  if (p.dlg) {
+    out.push('<div class="dlg">' + p.dlg.map(function(l){
+      return '<p><b>' + l[0] + '</b><span>' + l[1] + '</span></p>';
+    }).join('') + '</div>');
+  }
+  if (p.quote) {
+    out.push('<blockquote class="quote">' + p.quote + (p.src ? '<cite>' + p.src + '</cite>' : '') + '</blockquote>');
+  }
+  if (p.items) {
+    out.push('<ul class="pitems">' + p.items.map(function(it){ return '<li>' + it + '</li>'; }).join('') + '</ul>');
+  }
+  if (p.table) {
+    var t = p.table;
+    out.push('<div class="ptable">' + [t.head].concat(t.rows).map(function(row, ri){
+      var cls = ri === 0 ? "prow head" : "prow";
+      return '<div class="' + cls + '" style="grid-template-columns:84px minmax(0,1fr)">' +
+        row.map(function(c){ return '<span>' + c + '</span>'; }).join('') + '</div>';
+    }).join('') + '</div>');
+  }
+  if (!out.length) return "";
+  return '<div class="passage">' + out.join('') + '</div>';
+}
+
+function optHTML(q, i){
+  var sel = store.ans[q.n];
+  var graded = isGraded(q);
+  var cls = "opt";
+  if (sel === i) cls += " sel";
+  if (graded) {
+    if (i === q.answer) cls += " right";
+    else if (sel === i) cls += " wrong";
+    else cls += " dim";
+  }
+  var locked = (store.mode === "exam" && store.submitted);
+  var tail = "";
+  if (graded && i === q.answer) tail = '<span class="tick">✓</span>';
+  else if (graded && sel === i) tail = '<span class="cross">✕</span>';
+  return '<li><button type="button" class="' + cls + '" data-act="opt" data-opt="' + i + '"' +
+    (locked ? ' disabled' : '') + ' aria-pressed="' + (sel === i) + '">' +
+    '<span class="num">' + CIRCLED[i] + '</span>' +
+    '<span class="otxt">' + q.options[i] + '</span>' + tail + '</button></li>';
+}
+
+function explainHTML(q){
+  var rows = q.options.map(function(_, i){
+    var isA = (i === q.answer);
+    return '<li class="' + (isA ? 'a' : '') + '">' +
+      '<span class="ex-n">' + CIRCLED[i] + '</span>' +
+      '<span class="ex-mark ' + (isA ? 'o' : 'none') + '">' + (isA ? '정답' : '') + '</span>' +
+      '<span class="ex-t">' + q.why[i] + '</span></li>';
+  }).join('');
+  return '<div class="ex-head">해설 · 선지별 이유</div><ul class="ex-list">' + rows + '</ul>' +
+    '<div class="concept"><b>핵심</b><span>' + q.concept + '</span></div>';
+}
+
+function cardHTML(q){
+  var graded = isGraded(q);
+  var correct = graded && isCorrect(q);
+  var isOpen = !!openExplain[q.n];
+  var canExplain = !(store.mode === "exam" && !store.submitted);
+  var sel = store.ans[q.n];
+
+  var foot = '<div class="q-foot">';
+  if (canExplain) foot += '<button type="button" class="ghost" data-act="ex">' + (isOpen ? "해설 접기" : "해설 보기") + '</button>';
+  if (graded) foot += '<span class="ans-mark">정답 <b>' + CIRCLED[q.answer] + '</b>' + (correct ? '' : ' · 내 답 ' + CIRCLED[sel]) + '</span>';
+  foot += '</div>';
+
+  return '<article class="card q" id="q-' + q.n + '" data-n="' + q.n + '">' +
+    '<div class="q-top">' +
+      '<span class="badge u-' + q.unit + '">' + UNITS[q.unit].short + '</span>' +
+      '<button type="button" class="star' + (store.bm[q.n] ? ' on' : '') + '" data-act="bm" aria-pressed="' + !!store.bm[q.n] + '" aria-label="' + q.n + '번 별표">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 17l-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>' +
+      '</button>' +
+    '</div>' +
+    '<div class="q-head">' +
+      '<span class="q-no">' + q.n + '</span>' +
+      '<span class="q-tag">' + q.tag + '</span>' +
+      (graded ? '<span class="stamp ' + (correct ? '' : 'no') + '">' + (correct ? '정답' : '오답') + '</span>' : '') +
+    '</div>' +
+    passageHTML(q.passage) +
+    '<p class="stem">' + q.stem + '</p>' +
+    '<ul class="opts">' + q.options.map(function(_, i){ return optHTML(q, i); }).join('') + '</ul>' +
+    foot +
+    '<div class="explain"' + (isOpen && canExplain ? '' : ' hidden') + '>' + explainHTML(q) + '</div>' +
+  '</article>';
+}
+
+var TABS = [
+  {k:"all", label:"전체"},
+  {k:"VIII", label:"Ⅷ 문화"},
+  {k:"IX", label:"Ⅸ 민주주의"},
+  {k:"X", label:"Ⅹ 정치과정"},
+  {k:"XII", label:"Ⅻ 인권·근로자"},
+  {k:"wrong", label:"오답만"},
+  {k:"mark", label:"별표만"}
+];
+
+function renderTabs(){
+  el("tabs").innerHTML = TABS.map(function(t){
+    return '<button type="button" class="tab' + (store.filter === t.k ? ' on' : '') + '" data-tab="' + t.k + '">' + t.label + '</button>';
+  }).join('');
+}
+
+function renderOMR(){
+  el("omr").innerHTML = QUESTIONS.map(function(q){
+    var a = store.ans[q.n];
+    var g = isGraded(q);
+    var cls = "bub";
+    if (g) cls += isCorrect(q) ? " ok" : " no";
+    else if (a !== undefined) cls += " filled";
+    return '<button type="button" class="' + cls + '" data-jump="' + q.n + '" aria-label="' + q.n + '번 문제로 이동">' + q.n + '</button>';
+  }).join('');
+}
+
+function renderDash(){
+  var answered = answeredCount();
+  var gl = gradedList();
+  var right = gl.filter(isCorrect).length;
+  el("progressNum").textContent = answered;
+  var p = answered / QUESTIONS.length;
+  el("ringFg").style.strokeDashoffset = (188.5 * (1 - p)).toFixed(2);
+  el("rateNum").textContent = gl.length ? Math.round(right / gl.length * 100) + "%" : "—";
+  el("wrongNum").textContent = gl.length - right;
+  el("markNum").textContent = markCount();
+
+  var note = el("modeNote");
+  if (store.mode === "practice") note.textContent = "연습 모드 · 선지를 누르면 바로 채점되고 해설이 열립니다.";
+  else if (!store.submitted) note.textContent = "실전 모드 · 답안을 고른 뒤 아래 ‘채점하기’를 누르면 한꺼번에 채점됩니다.";
+  else note.textContent = "실전 모드 · 채점이 끝났습니다. 결과 카드의 ‘다시 풀기’로 다시 시작할 수 있습니다.";
+
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+    b.classList.toggle("on", b.getAttribute("data-mode") === store.mode);
+  });
+}
+
+function filtered(){
+  var f = store.filter;
+  return QUESTIONS.filter(function(q){
+    if (f === "wrong") return isGraded(q) && !isCorrect(q);
+    if (f === "mark") return !!store.bm[q.n];
+    if (f === "all") return true;
+    return q.unit === f;
+  });
+}
+
+function emptyHTML(){
+  if (store.filter === "wrong") {
+    if (store.mode === "exam" && !store.submitted) {
+      return '<div class="empty"><b>채점 전입니다</b>실전 모드에서는 ’채점하기’를 누른 뒤 오답을 모아 볼 수 있어요.</div>';
+    }
+    return '<div class="empty"><b>아직 오답이 없습니다</b>문제를 풀면 틀린 문제만 모아 볼 수 있어요.<br><button type="button" class="ghost" data-tab="all">전체 문제 보기</button></div>';
+  }
+  if (store.filter === "mark") {
+    return '<div class="empty"><b>별표한 문제가 없습니다</b>문제 오른쪽 위 별을 누르면 여기에 모입니다.<br><button type="button" class="ghost" data-tab="all">전체 문제 보기</button></div>';
+  }
+  return '<div class="empty"><b>문제가 없습니다</b>다른 단원을 골라 보세요.</div>';
+}
+
+function renderList(){
+  var items = filtered();
+  var label = "전체 문제";
+  for (var i = 0; i < TABS.length; i++) if (TABS[i].k === store.filter) label = TABS[i].label;
+  if (store.filter === "wrong") label = "오답만";
+  if (store.filter === "mark") label = "별표한 문제";
+  el("listTitle").textContent = label;
+  el("listCount").textContent = items.length + "문항";
+  el("list").innerHTML = items.length ? items.map(cardHTML).join("") : emptyHTML();
+}
+
+function unitStats(){
+  return Object.keys(UNITS).map(function(u){
+    var qs = QUESTIONS.filter(function(q){ return q.unit === u; });
+    var gl = qs.filter(isGraded);
+    var right = gl.filter(isCorrect).length;
+    return {u:u, total:qs.length, graded:gl.length, right:right};
+  });
+}
+
+function renderResult(){
+  var box = el("resultBox");
+  if (!(store.mode === "exam" && store.submitted)) {
+    box.hidden = true; box.innerHTML = ""; return;
+  }
+  var correct = QUESTIONS.filter(isCorrect).length;
+  var score = Math.round(correct / QUESTIONS.length * 100);
+  var wrongs = QUESTIONS.filter(function(q){ return !isCorrect(q); });
+  var ubars = unitStats().map(function(s){
+    var pct = Math.round(s.right / s.total * 100);
+    return '<div class="ubar"><span>' + UNITS[s.u].short + '</span>' +
+      '<span class="track"><span class="fill" style="width:' + pct + '%"></span></span>' +
+      '<span class="val">' + s.right + '/' + s.total + '</span></div>';
+  }).join("");
+  var chips = wrongs.length
+    ? '<div class="wronglist"><span>틀린 문항 ' + wrongs.length + '개 · 눌러서 확인</span><div class="chips">' +
+      wrongs.map(function(q){ return '<button type="button" class="chip" data-jump="' + q.n + '">' + q.n + '번</button>'; }).join('') +
+      '</div></div>'
+    : '<div class="wronglist"><span>틀린 문항이 없습니다. 전 범위 만점입니다.</span></div>';
+
+  box.hidden = false;
+  box.className = "result";
+  box.innerHTML = '<p class="result-title">채점 결과</p>' +
+    '<div class="result-top"><p class="big">' + score + '<small>점</small></p>' +
+    '<div class="result-sub">32문항 중 <b>' + correct + '</b>문항 정답<br>100점 환산 ' + score + '점</div></div>' +
+    '<div class="ubars">' + ubars + '</div>' + chips +
+    '<div class="result-foot">' +
+      (resultConfirm
+        ? '<div class="rconfirm" style="margin:0"><p>답안과 채점 결과를 지우고 처음부터 풀까요?</p><div class="rrow"><button type="button" class="danger" data-result="yes">지우고 다시 풀기</button><button type="button" class="ghost" data-result="cancel">취소</button></div></div>'
+        : '<button type="button" class="ghost wide" data-result="again">다시 풀기</button>') +
+    '</div>';
+}
+
+function renderBar(){
+  var bar = el("submitBar");
+  var show = (store.mode === "exam" && !store.submitted);
+  bar.hidden = !show;
+  document.body.classList.toggle("has-bar", show);
+  if (!show) { submitStage = "idle"; bar.innerHTML = ""; return; }
+
+  var un = QUESTIONS.filter(function(q){ return store.ans[q.n] === undefined; }).length;
+  if (submitStage === "confirm") {
+    bar.innerHTML = '<div class="sbinner"><span class="sb-msg">' + un + '문항이 비어 있습니다. 그래도 채점할까요?</span>' +
+      '<button type="button" class="mini" data-sb="back">돌아가기</button>' +
+      '<button type="button" class="primary" data-sb="yes">채점</button></div>';
+  } else {
+    bar.innerHTML = '<div class="sbinner"><div class="sb-left"><b>' + (QUESTIONS.length - un) + '/' + QUESTIONS.length + '</b><span>문항 선택</span></div>' +
+      '<button type="button" class="primary" data-sb="submit">채점하기</button></div>';
+  }
+}
+
+function renderAll(){
+  renderTabs();
+  renderDash();
+  renderOMR();
+  renderList();
+  renderResult();
+  renderBar();
+}
+
+/* ---------- interactions ---------- */
+function saveAnswer(n, v){
+  if (v === undefined) lsDel(K_ANS(n));
+  else lsSet(K_ANS(n), String(v));
+}
+
+function syncAfterAnswer(n){
+  renderDash();
+  renderOMR();
+  renderBar();
+  var stillThere = filtered().some(function(q){ return q.n === n; });
+  if (!stillThere) { renderList(); return; }
+  var node = document.getElementById("q-" + n);
+  if (node) {
+    var tmp = document.createElement("div");
+    tmp.innerHTML = cardHTML(BY_N[n]);
+    node.replaceWith(tmp.firstElementChild);
+  }
+}
+
+function jumpTo(n){
+  var inFilter = filtered().some(function(q){ return q.n === n; });
+  if (!inFilter) {
+    store.filter = "all";
+    try { sessionStorage.setItem(K_FILTER, "all"); } catch(e){}
+    renderTabs(); renderList();
+  }
+  var node = document.getElementById("q-" + n);
+  if (!node) return;
+  node.scrollIntoView({ behavior:"smooth", block:"start" });
+  node.classList.add("flash");
+  setTimeout(function(){ node.classList.remove("flash"); }, 1400);
+}
+
+el("list").addEventListener("click", function(e){
+  var tabBtn = e.target.closest("[data-tab]");
+  if (tabBtn) { setFilter(tabBtn.getAttribute("data-tab")); return; }
+  var btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  var card = btn.closest(".q");
+  if (!card) return;
+  var n = parseInt(card.getAttribute("data-n"), 10);
+  var q = BY_N[n];
+  if (!q) return;
+  var act = btn.getAttribute("data-act");
+
+  if (act === "opt") {
+    if (store.mode === "exam" && store.submitted) return;
+    var i = parseInt(btn.getAttribute("data-opt"), 10);
+    if (store.ans[n] === i) { delete store.ans[n]; saveAnswer(n, undefined); }
+    else { store.ans[n] = i; saveAnswer(n, i); }
+    if (store.mode === "practice" && store.ans[n] !== undefined) openExplain[n] = true;
+    syncAfterAnswer(n);
+  } else if (act === "bm") {
+    if (store.bm[n]) { delete store.bm[n]; lsDel(K_BM(n)); }
+    else { store.bm[n] = true; lsSet(K_BM(n), "1"); }
+    renderDash();
+    if (store.filter === "mark") renderList();
+    else {
+      var node = document.getElementById("q-" + n);
+      if (node) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = cardHTML(q);
+        node.replaceWith(tmp.firstElementChild);
+      }
+    }
+  } else if (act === "ex") {
+    openExplain[n] = !openExplain[n];
+    var c2 = document.getElementById("q-" + n);
+    if (c2) {
+      var tmp2 = document.createElement("div");
+      tmp2.innerHTML = cardHTML(q);
+      c2.replaceWith(tmp2.firstElementChild);
+    }
+  }
+});
+
+el("omr").addEventListener("click", function(e){
+  var b = e.target.closest("[data-jump]");
+  if (b) jumpTo(parseInt(b.getAttribute("data-jump"), 10));
+});
+
+el("resultBox").addEventListener("click", function(e){
+  var b = e.target.closest("[data-jump]");
+  if (b) jumpTo(parseInt(b.getAttribute("data-jump"), 10));
+});
+
+function setFilter(k){
+  store.filter = k;
+  try { sessionStorage.setItem(K_FILTER, k); } catch(e){}
+  renderTabs();
+  renderList();
+}
+
+el("tabs").addEventListener("click", function(e){
+  var b = e.target.closest("[data-tab]");
+  if (b) setFilter(b.getAttribute("data-tab"));
+});
+
+Array.prototype.forEach.call(document.querySelectorAll(".seg button"), function(b){
+  b.addEventListener("click", function(){
+    var m = b.getAttribute("data-mode");
+    if (m === store.mode) return;
+    store.mode = m;
+    lsSet(K_MODE, m);
+    submitStage = "idle";
+    renderAll();
+    if (m === "exam" && !store.submitted) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+});
+
+function doSubmit(){
+  store.submitted = true;
+  lsSet(K_SUB, "1");
+  var at = new Date().toISOString();
+  lsSet(K_SUBAT, at);
+  store.subAt = at;
+  submitStage = "idle";
+  QUESTIONS.forEach(function(q){
+    if (store.ans[q.n] !== undefined && !isCorrect(q)) openExplain[q.n] = true;
+  });
+  renderAll();
+  var box = el("resultBox");
+  if (box) box.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+
+el("submitBar").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-sb]");
+  if (!b) return;
+  var a = b.getAttribute("data-sb");
+  if (a === "submit") {
+    var un = QUESTIONS.filter(function(q){ return store.ans[q.n] === undefined; }).length;
+    if (un > 0) { submitStage = "confirm"; renderBar(); return; }
+    doSubmit();
+  } else if (a === "yes") {
+    doSubmit();
+  } else if (a === "back") {
+    submitStage = "idle"; renderBar();
+  }
+});
+
+/* reset */
+function resetAnswers(){
+  QUESTIONS.forEach(function(q){
+    if (store.ans[q.n] !== undefined) { delete store.ans[q.n]; lsDel(K_ANS(q.n)); }
+  });
+  store.submitted = false;
+  store.subAt = null;
+  lsDel(K_SUB); lsDel(K_SUBAT);
+  openExplain = {};
+  resultConfirm = false;
+  submitStage = "idle";
+}
+
+function resetAll(){
+  QUESTIONS.forEach(function(q){
+    if (store.ans[q.n] !== undefined) { delete store.ans[q.n]; lsDel(K_ANS(q.n)); }
+    if (store.bm[q.n]) { delete store.bm[q.n]; lsDel(K_BM(q.n)); }
+  });
+  store.submitted = false;
+  store.subAt = null;
+  store.mode = "practice";
+  lsDel(K_SUB); lsDel(K_SUBAT); lsDel(K_MODE);
+  openExplain = {};
+  resultConfirm = false;
+  submitStage = "idle";
+}
+
+el("againBtn").addEventListener("click", function(){
+  el("againConfirm").hidden = false;
+  el("wipeConfirm").hidden = true;
+});
+el("wipeBtn").addEventListener("click", function(){
+  el("wipeConfirm").hidden = false;
+  el("againConfirm").hidden = true;
+});
+document.addEventListener("click", function(e){
+  var r = e.target.closest("[data-result]");
+  if (r) {
+    var ra = r.getAttribute("data-result");
+    if (ra === "again") { resultConfirm = true; renderResult(); }
+    else if (ra === "cancel") { resultConfirm = false; renderResult(); }
+    else if (ra === "yes") { resetAnswers(); renderAll(); window.scrollTo({ top:0, behavior:"smooth" }); }
+    return;
+  }
+  var c = e.target.closest("[data-cancel]");
+  if (c) {
+    var k = c.getAttribute("data-cancel");
+    el(k + "Confirm").hidden = true;
+    return;
+  }
+  var d = e.target.closest("[data-confirm]");
+  if (!d) return;
+  var kind = d.getAttribute("data-confirm");
+  if (kind === "again") {
+    resetAnswers();
+    el("againConfirm").hidden = true;
+  } else {
+    resetAll();
+    el("wipeConfirm").hidden = true;
+  }
+  submitStage = "idle";
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+/* init: read only, never write defaults */
+loadState();
+renderAll();
+</script>
+</body>
+</html>
