@@ -254,6 +254,19 @@ button{font-family:inherit}
   .bub{font-size:11px}
 }
 </style>
+
+<!-- ── PWA (홈 화면에 추가) ───────────────────────────── -->
+<link rel="manifest" href="/social-exam/manifest.json">
+<meta name="theme-color" content="#1b365d">
+<meta name="theme-color" content="#f1ebdd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="중1 사회">
+<link rel="apple-touch-icon" href="/social-exam/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/social-exam/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/social-exam/icon-512.png">
 </head>
 <body>
 <div class="wrap">
@@ -1643,6 +1656,15 @@ document.addEventListener("click", function(e){
 /* init: read only, never write defaults */
 loadState();
 renderAll();
+</script>
+
+<script>
+/* Service Worker 등록 — /social-exam/ 범위 전용, 오프라인에서도 다시 열림 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('/social-exam/sw.js', { scope: '/social-exam/' }).catch(function(){});
+  });
+}
 </script>
 </body>
 </html>
