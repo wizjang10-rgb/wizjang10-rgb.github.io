@@ -3695,19 +3695,50 @@ const SNAPSHOTS = [
   }
 ];
 
-const SCHEDULE = [
+/* ── 📅 주요 일정 정렬 (2026-12-13 사용자 지적: 12/10 CPI가 12/18 아래에 붙어 있었음) ──
+   화면에는 항상 KST 날짜·시간 순으로 나간다. date 문자열 규칙은 "MM/DD(요일) HH:MM".
+   시각이 없는 항목은 그날 안에서의 위치를 아래처럼 정한다.
+     · "(미국장전)"      → 22:00 (미장 개장 직전)
+     · "미 동부"·"(미국)" → 23:59 (미장 중 이벤트 = 그날 맨 뒤)
+     · 날짜만(휴장 등)    → 12:00
+   배열 어디에 새 일정을 붙여도 schedSort가 다시 세우므로 순서가 깨지지 않는다.
+   (시황 스크립트·템플릿에서 일정을 추가할 때도 이 배열에 넣기만 하면 된다.) */
+function schedSortKey(s) {
+  const txt = String((s && s.date) || "");
+  const md = /^(\d{1,2})\/(\d{1,2})/.exec(txt);
+  if (!md) return Number.MAX_SAFE_INTEGER;              // 형식이 다르면 맨 뒤
+  const now = new Date();
+  const at = (y) => new Date(y, (+md[1]) - 1, +md[2]).getTime();
+  let day = at(now.getFullYear());
+  if (day < now.getTime() - 183 * 86400000) day = at(now.getFullYear() + 1);  // 12월 → 1·2월 넘김
+  const hm = /(\d{1,2}):(\d{2})/.exec(txt);
+  let mins;
+  if (hm) mins = (+hm[1]) * 60 + (+hm[2]);
+  else if (/장전/.test(txt)) mins = 22 * 60;
+  else if (/(미\s*동부|미국)/.test(txt)) mins = 23 * 60 + 59;
+  else mins = 12 * 60;
+  return day + mins * 60000;
+}
+function schedSort(list) {
+  return list
+    .map((s, i) => ({ s, i }))                          // 같은 시각이면 원래 순서 유지(안정 정렬)
+    .sort((a, b) => (schedSortKey(a.s) - schedSortKey(b.s)) || (a.i - b.i))
+    .map((x) => x.s);
+}
+
+const SCHEDULE = schedSort([
   { date: "12/09(수) 미 동부", title: "엔비디아(NVDA) 10-Q 제출 법정 기한 · 마이크론 자사주 매입 개시(보도)", tag: "공시", status: "확정", hot: true },
   { date: "12/10(목) 04:00", title: "FOMC 금리결정 + 점도표(SEP) (25bp 인상 확률 95.2%)", tag: "FOMC", status: "확정", hot: true },
   { date: "12/10(목) 06:00", title: "브로드컴(AVGO) FY26 Q4 실적발표", tag: "어닝", status: "확정", hot: true },
-  { date: "12/10(목) 미 동부", title: "황 젠슨 CEO 하원 정보위원회 비공개 청문회", tag: "청문회", status: "확정", hot: true },
-  { date: "12/15(화) 06:30", title: "오라클(ORCL) FY27 Q2 실적발표 (5년 CDS 372.8bp 최고권 시험대)", tag: "어닝", status: "확정", hot: true },
-  { date: "12/15(화) 22:30", title: "미국 11월 PPI (생산자물가)", tag: "물가", status: "확정", hot: true },
-  { date: "12/15(화) (미국장전)", title: "앤트로픽(ANT) 3억300만 주 보호예수 해제", tag: "수급", status: "확정", hot: true },
-  { date: "12/16(수) 22:30", title: "미국 11월 소매판매", tag: "소비", status: "확정", hot: true },
-  { date: "12/18(금) (미국)", title: "쿼드러플 위칭 · S&P500 리밸런스", tag: "수급", status: "확정", hot: true },
   { date: "12/10(목) 22:30", title: "미국 11월 CPI (소비자물가)", tag: "물가", status: "확정", hot: true },
+  { date: "12/10(목) 미 동부", title: "황 젠슨 CEO 하원 정보위원회 비공개 청문회", tag: "청문회", status: "확정", hot: true },
   { date: "12/11(금) 06:00", title: "코스트코(COST) 1Q27 실적발표", tag: "어닝", status: "확정", hot: false },
+  { date: "12/15(화) 06:30", title: "오라클(ORCL) FY27 Q2 실적발표 (5년 CDS 372.8bp 최고권 시험대)", tag: "어닝", status: "확정", hot: true },
+  { date: "12/15(화) (미국장전)", title: "앤트로픽(ANT) 3억300만 주 보호예수 해제", tag: "수급", status: "확정", hot: true },
+  { date: "12/15(화) 22:30", title: "미국 11월 PPI (생산자물가)", tag: "물가", status: "확정", hot: true },
+  { date: "12/16(수) 22:30", title: "미국 11월 소매판매", tag: "소비", status: "확정", hot: true },
   { date: "12/18(금) 06:30", title: "마이크론(MU) FY27 Q1 실적발표", tag: "어닝", status: "확정", hot: true },
+  { date: "12/18(금) (미국)", title: "쿼드러플 위칭 · S&P500 리밸런스", tag: "수급", status: "확정", hot: true },
   { date: "12/23(수) 22:30", title: "미국 11월 PCE 물가 · 3Q GDP 확정", tag: "물가", status: "확정", hot: true },
   { date: "12/25(금)", title: "크리스마스 휴장 (전일 03:00 조기폐장)", tag: "휴장", status: "확정", hot: false },
   { date: "01/01(금)", title: "신정 휴장", tag: "휴장", status: "확정", hot: false },
@@ -3718,7 +3749,7 @@ const SCHEDULE = [
   { date: "01/28(목) 04:00", title: "1월 FOMC 금리결정", tag: "FOMC", status: "잠정", hot: true },
   { date: "02/02(화)", title: "AMD 4Q26 실적발표 (예상)", tag: "어닝", status: "예상", hot: false },
   { date: "02/24(수)", title: "엔비디아(NVDA) FY27 Q4 실적발표 (예상)", tag: "어닝", status: "예상", hot: true }
-];
+]);
 
 let curIdx = 0;
 
