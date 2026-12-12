@@ -3698,7 +3698,7 @@ const SNAPSHOTS = [
 /* ── 📅 주요 일정 정렬 (2026-12-13 사용자 지적: 12/10 CPI가 12/18 아래에 붙어 있었음) ──
    화면에는 항상 KST 날짜·시간 순으로 나간다. date 문자열 규칙은 "MM/DD(요일) HH:MM".
    시각이 없는 항목은 그날 안에서의 위치를 아래처럼 정한다.
-     · "(미국장전)"      → 22:00 (미장 개장 직전)
+     · "(미국장전)"      → 23:00 (미장 개장 23:30 KST 직전 → 그날 지표 발표 뒤)
      · "미 동부"·"(미국)" → 23:59 (미장 중 이벤트 = 그날 맨 뒤)
      · 날짜만(휴장 등)    → 12:00
    배열 어디에 새 일정을 붙여도 schedSort가 다시 세우므로 순서가 깨지지 않는다.
@@ -3714,7 +3714,7 @@ function schedSortKey(s) {
   const hm = /(\d{1,2}):(\d{2})/.exec(txt);
   let mins;
   if (hm) mins = (+hm[1]) * 60 + (+hm[2]);
-  else if (/장전/.test(txt)) mins = 22 * 60;
+  else if (/장전/.test(txt)) mins = 23 * 60;            // 미장 개장(23:30 KST) 직전
   else if (/(미\s*동부|미국)/.test(txt)) mins = 23 * 60 + 59;
   else mins = 12 * 60;
   return day + mins * 60000;
@@ -3734,8 +3734,8 @@ const SCHEDULE = schedSort([
   { date: "12/10(목) 미 동부", title: "황 젠슨 CEO 하원 정보위원회 비공개 청문회", tag: "청문회", status: "확정", hot: true },
   { date: "12/11(금) 06:00", title: "코스트코(COST) 1Q27 실적발표", tag: "어닝", status: "확정", hot: false },
   { date: "12/15(화) 06:30", title: "오라클(ORCL) FY27 Q2 실적발표 (5년 CDS 372.8bp 최고권 시험대)", tag: "어닝", status: "확정", hot: true },
-  { date: "12/15(화) (미국장전)", title: "앤트로픽(ANT) 3억300만 주 보호예수 해제", tag: "수급", status: "확정", hot: true },
   { date: "12/15(화) 22:30", title: "미국 11월 PPI (생산자물가)", tag: "물가", status: "확정", hot: true },
+  { date: "12/15(화) (미국장전)", title: "앤트로픽(ANT) 3억300만 주 보호예수 해제", tag: "수급", status: "확정", hot: true },
   { date: "12/16(수) 22:30", title: "미국 11월 소매판매", tag: "소비", status: "확정", hot: true },
   { date: "12/18(금) 06:30", title: "마이크론(MU) FY27 Q1 실적발표", tag: "어닝", status: "확정", hot: true },
   { date: "12/18(금) (미국)", title: "쿼드러플 위칭 · S&P500 리밸런스", tag: "수급", status: "확정", hot: true },
