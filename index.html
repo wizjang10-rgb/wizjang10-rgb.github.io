@@ -448,10 +448,23 @@ body {
     background: var(--card-2); border: 1px solid var(--border); border-radius: 10px;
     padding: 8px 10px 7px; margin-bottom: 8px;
   }
+.view--market .ocx-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
 .view--market .ocx-base {
     font-size: 10.5px; color: var(--muted); font-weight: 600;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+.view--market .ocx-sub-note {
+    font-size: 10px; color: var(--muted); opacity: 0.85; margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+.view--market .ocx-refresh {
+    font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.07);
+    color: var(--text); cursor: pointer; flex-shrink: 0; line-height: 1.2;
+  }
+.view--market .ocx-refresh:active { transform: scale(0.96); }
 .view--market .ocx-score {
     display: inline-block; margin: 5px 0 5px; padding: 2px 9px; border-radius: 6px;
     font-size: 11.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap;
@@ -4761,9 +4774,47 @@ const OCX_C = {
   spot: "#e5eaf2", grid: "rgba(255,255,255,0.055)", axis: "#7d8ba3"
 };
 let ocxTicker = "soxx";
+let OCX_LIVE = null;
 
 function ocxRoot() {
-  try { return (typeof OPT_CHART !== "undefined") ? OPT_CHART : null; } catch (e) { return null; }
+  try {
+    if (OCX_LIVE && OCX_LIVE.tickers) return OCX_LIVE;
+    return (typeof OPT_CHART !== "undefined") ? OPT_CHART : null;
+  } catch (e) { return null; }
+}
+
+function fetchLiveOptions(manual) {
+  const btn = document.getElementById("ocxRefreshBtn");
+  if (manual && btn) { btn.textContent = "조회 중…"; btn.disabled = true; }
+  fetch("./live-options.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) {
+      if (!d || !d.tickers) return;
+      const cur = ocxRoot();
+      const curGen = (cur && cur.generated) || "";
+      const newGen = d.generated || "";
+      const changed = newGen && newGen !== curGen;
+      if (!cur || !cur.generated || newGen >= curGen) {
+        OCX_LIVE = d;
+        renderOcx();
+      }
+      const b2 = document.getElementById("ocxRefreshBtn");
+      if (manual && b2) {
+        b2.textContent = changed ? "최신 반영 ✓" : "최신 상태 ✓";
+        b2.disabled = false;
+        setTimeout(function () {
+          const b3 = document.getElementById("ocxRefreshBtn");
+          if (b3) b3.textContent = "🔄 새로고침";
+        }, 2000);
+      }
+    })
+    .catch(function () {
+      const b2 = document.getElementById("ocxRefreshBtn");
+      if (manual && b2) {
+        b2.textContent = "재시도";
+        b2.disabled = false;
+      }
+    });
 }
 function ocxT() {
   const root = ocxRoot();
@@ -4842,7 +4893,21 @@ function renderOcx() {
   const exps = o.exps || [];
   const html = [];
 
-  html.push('<div class="ocx-base">기준 ' + (o.asof || t.spotDate || "-") + ' (+ = 풋이 더 비쌈)</div>');
+  const root = ocxRoot();
+  const gen = (root && root.generated) ? root.generated : "";
+  const asof = o.asof || t.spotDate || "-";
+  const nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+  const kstHm = nowKst.getUTCHours() * 100 + nowKst.getUTCMinutes();
+  const estDate = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+  const preOpenMsg = (asof < estDate && kstHm >= 600 && kstHm < 2335)
+    ? " · 오늘(" + estDate.slice(5) + ") 본장 23:30 개장 후 당일 갱신"
+    : "";
+
+  html.push('<div class="ocx-head"><div class="ocx-base">기준 ' + asof + ' (+ = 풋이 더 비쌈)</div>' +
+    '<button type="button" class="ocx-refresh" id="ocxRefreshBtn" onclick="fetchLiveOptions(true)">🔄 새로고침</button></div>');
+  if (gen || preOpenMsg) {
+    html.push('<div class="ocx-sub-note">갱신 ' + (gen || "-") + preOpenMsg + '</div>');
+  }
   const sc = (o.score === null || o.score === undefined) ? 0 : o.score;
   const scls = sc <= -1 ? "short" : (sc >= 1 ? "long" : "flat");
   html.push('<span class="ocx-score ' + scls + '">' + (o.scoreLabel || "중립 (0)") + '</span>');
@@ -5113,6 +5178,7 @@ function ocxDraw() {
 
 function initOptChart() {
   renderOcx();
+  setTimeout(function () { fetchLiveOptions(false); }, 150);
   const wrap = document.getElementById("ocxChartWrap");
   if (wrap && window.ResizeObserver) {
     let lastW = 0;
