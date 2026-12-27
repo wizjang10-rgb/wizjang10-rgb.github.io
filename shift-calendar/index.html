@@ -833,7 +833,7 @@
       <span class="legend-item"><span style="width:6px;height:6px;border-radius:50%;background:var(--mod-dot);display:inline-block;"></span> 수정됨</span>
     </div>
     <div class="hol-list" id="holList"></div>
-    <p class="note-text">옆으로 밀면 월이 바뀌어요. 날짜 칸을 누르면 그날 근무·메모·맞교대를 바로 수정할 수 있고 자동 저장됩니다.<br>기본 순환: 2026/12/1(화)~4(금) 상철 D·성호 A·태황 N 기준 매주 월요일 D→N→A→D.</p>
+    <p class="note-text" id="noteText">옆으로 밀면 월이 바뀌어요. 날짜 칸을 누르면 그날 근무·메모·맞교대를 바로 수정할 수 있고 자동 저장됩니다.<br>기본 순환: 2026/12/1(화)~4(금) 상철 D·성호 A·태황 N 기준 매주 월요일 D→N→A→D.</p>
   </div>
 </div>
 
@@ -901,6 +901,9 @@
 (function() {
   const DOW = ['일', '월', '화', '수', '목', '금', '토'];
   const DEFAULT_NAMES = ['상철', '성호', '태황'];
+  // 2027년 1월부터 2번째 근무자(성호 자리)는 '정훈'으로 표시한다.
+  // 설정에서 이름을 직접 바꾼 경우(sc27_names[1] !== '성호')에는 저장한 이름을 그대로 쓴다.
+  const RENAMED_PERSON = { idx: 1, base: '성호', alias: '정훈', fromYear: 2027 };
   const MONTHS = [{ y: 2026, m: 12, label: '26.12' }];
   for (let m = 1; m <= 12; m++) MONTHS.push({ y: 2027, m, label: m + '월' });
 
@@ -978,6 +981,19 @@
     } catch (e) {}
     return DEFAULT_NAMES.slice();
   }
+  // 연도별 표시 이름: 2번째 근무자는 y>=2027 이고 기본값('성호')을 그대로 쓸 때만 '정훈'
+  function personName(y, p, baseNames) {
+    const base = baseNames || getNames();
+    const cur = base[p];
+    if (p === RENAMED_PERSON.idx && cur === RENAMED_PERSON.base && y >= RENAMED_PERSON.fromYear) {
+      return RENAMED_PERSON.alias;
+    }
+    return cur;
+  }
+  function getNamesForYear(y) {
+    const base = getNames();
+    return base.map((nm, p) => personName(y, p, base));
+  }
   function saveNames(names) {
     localStorage.setItem('sc27_names', JSON.stringify(names));
   }
@@ -1039,6 +1055,7 @@
   const hoursTableEl = document.getElementById('hoursTable');
   const modCountEl = document.getElementById('modCount');
   const holListEl = document.getElementById('holList');
+  const noteTextEl = document.getElementById('noteText');
   const backdrop = document.getElementById('backdrop');
   const editSheet = document.getElementById('editSheet');
   const settingsSheet = document.getElementById('settingsSheet');
@@ -1063,9 +1080,19 @@
     });
   }
 
+  function cycleNoteHtml(y) {
+    const nm = getNamesForYear(y).map(escapeHtml);
+    const head = '옆으로 밀면 월이 바뀌어요. 날짜 칸을 누르면 그날 근무·메모·맞교대를 바로 수정할 수 있고 자동 저장됩니다.<br>';
+    if (y >= RENAMED_PERSON.fromYear) {
+      return head + '기본 순환: 매주 월요일 D→N→A→D 3주 순환 (' + nm.join('·') + ' 순).';
+    }
+    return head + '기본 순환: 2026/12/1(화)~4(금) ' + nm[0] + ' D·' + nm[1] + ' A·' + nm[2] + ' N 기준 매주 월요일 D→N→A→D.';
+  }
+
   function syncMonthUI() {
     const { y, m } = MONTHS[viewIdx];
     monthTitleEl.textContent = y + '년 ' + m + '월';
+    noteTextEl.innerHTML = cycleNoteHtml(y);
     prevBtn.disabled = viewIdx === 0;
     nextBtn.disabled = viewIdx === MONTHS.length - 1;
     const chips = monthStripEl.querySelectorAll('.m-chip');
@@ -1085,12 +1112,12 @@
   }
 
   function buildPager() {
-    const names = getNames();
     const now = new Date();
     const todayKey = dateKey(now.getFullYear(), now.getMonth() + 1, now.getDate());
     pagerEl.innerHTML = '';
 
     MONTHS.forEach(({ y, m }, mIdx) => {
+      const names = getNamesForYear(y);
       const slide = document.createElement('div');
       slide.className = 'month-slide';
       const card = document.createElement('div');
@@ -1584,7 +1611,7 @@
 
   function renderSummary() {
     const { y, m } = MONTHS[viewIdx];
-    const names = getNames();
+    const names = getNamesForYear(y);
     const totalDays = daysInMonth(y, m);
     const counts = names.map(() => ({ D: 0, A: 0, N: 0, H: 0, S: 0, work: 0, ot: 0 }));
     let modTotal = 0;
@@ -1728,7 +1755,7 @@
   }
 
   function openEdit(y, m, d, p) {
-    const names = getNames();
+    const names = getNamesForYear(y);
     const st = getCellState(y, m, d, p);
     const dk = dateKey(y, m, d);
     const dow = DOW[new Date(y, m - 1, d).getDay()];
@@ -1825,8 +1852,14 @@
   backdrop.addEventListener('click', closeSheets);
 
   // Settings
+  function settingsHintHtml() {
+    if (getNames()[RENAMED_PERSON.idx] === RENAMED_PERSON.base) {
+      return '2번째 근무자는 <b>2027년 1월부터 ‘' + RENAMED_PERSON.alias + '’</b>으로 표시돼요. 그대로 두고 저장하면 2026년 12월은 ‘' + RENAMED_PERSON.base + '’, 2027년은 ‘' + RENAMED_PERSON.alias + '’으로 나뉘어 보여요. 다른 이름으로 바꾸면 모든 달에 그 이름으로 쓰여요.';
+    }
+    return '이름을 다른 이름으로 바꾸면 모든 달에 그 이름으로 표시돼요.';
+  }
   document.getElementById('settingsBtn').addEventListener('click', () => {
-    const names = getNames();
+    const names = getNamesForYear(MONTHS[viewIdx].y);
     const box = document.getElementById('colleagueInputs');
     box.innerHTML = '';
     names.forEach((nm, i) => {
@@ -1836,6 +1869,11 @@
         '<input type="text" class="text-in" data-idx="' + i + '" maxlength="8" value="' + escapeHtml(nm) + '">';
       box.appendChild(row);
     });
+    const hint = document.createElement('p');
+    hint.className = 'note-text';
+    hint.id = 'nameHint';
+    hint.innerHTML = settingsHintHtml();
+    box.appendChild(hint);
     editSheet.classList.remove('open');
     backdrop.classList.add('open');
     settingsSheet.classList.add('open');
@@ -1844,7 +1882,12 @@
   document.getElementById('saveNamesBtn').addEventListener('click', () => {
     const inputs = document.querySelectorAll('#colleagueInputs input');
     const names = [];
-    inputs.forEach((inp, i) => names.push(inp.value.trim() || DEFAULT_NAMES[i]));
+    inputs.forEach((inp, i) => {
+      let v = inp.value.trim() || DEFAULT_NAMES[i];
+      // 2번째 근무자를 2027 별칭('정훈') 그대로 두면 기본 이름('성호')으로 저장해 연도별 표기를 유지
+      if (i === RENAMED_PERSON.idx && v === RENAMED_PERSON.alias) v = RENAMED_PERSON.base;
+      names.push(v);
+    });
     saveNames(names);
     closeSheets();
     renderAll(true);
@@ -1901,7 +1944,7 @@
   // CSV Export (current month)
   document.getElementById('csvBtn').addEventListener('click', () => {
     const { y, m } = MONTHS[viewIdx];
-    const names = getNames();
+    const names = getNamesForYear(y);
     const totalDays = daysInMonth(y, m);
     let csv = '\uFEFF날짜,요일,공휴일,' + names.map(nm => nm + ',' + nm + '_시간외(h)').join(',') + '\n';
     for (let d = 1; d <= totalDays; d++) {
