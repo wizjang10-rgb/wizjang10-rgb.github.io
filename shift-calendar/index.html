@@ -1178,7 +1178,7 @@
   // ── 내 예상 월급 (장상철 = p0) ─────────────────────────────
   // 산출식: 2026년 9·10·11월 (주)오르비텍 급여명세서 3장 기준
   const PAY = {
-    HOURLY: 23059.48,
+    HOURLY: 23059.5,
     FIXED: [
       ['기본급', 3176090],
       ['상여', 1000000],
@@ -1337,7 +1337,7 @@
     } catch (e) {}
   }
   function fmtWon(n) { return Math.round(n).toLocaleString('ko-KR'); }
-  function fmtHourly() { return PAY.HOURLY.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtHourly() { return PAY.HOURLY.toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function payAdjValues() {
     const { y, m } = monthStats;
     return {

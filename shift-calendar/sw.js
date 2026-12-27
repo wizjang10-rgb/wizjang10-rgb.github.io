@@ -4,7 +4,7 @@
    캐시 이름은 'shift-calendar-' 로 시작하며 /shift-calendar/ 범위만 처리해
    다른 페이지(/, /exam/, /social-exam/)의 캐시와 섞이지 않습니다. */
 const CACHE_PREFIX = 'shift-calendar-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const SCOPE_PATH = new URL('./', self.registration.scope).pathname; // '/shift-calendar/'
 const CORE = [
   './',
