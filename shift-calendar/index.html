@@ -1215,7 +1215,7 @@
   function computePay(nightH, otH, yasik, extra, annual, fixedTotal) {
     const fixed = (fixedTotal === undefined) ? PAY.FIXED_TOTAL : fixedTotal;
     const nightPay = Math.round(PAY.HOURLY * nightH * 0.5);
-    const otPay = Math.round(PAY.HOURLY * otH);
+    const otPay = Math.round(PAY.HOURLY * otH * 1.5);
     const gross = fixed + nightPay + otPay + yasik + extra + annual;
     const employment = Math.max(0, floor10((gross - PAY.NON_TAX_MEAL) * 0.009));
     const union = Math.max(0, Math.round(gross * 0.01));
@@ -1421,7 +1421,7 @@
     h += '<div class="pay-row sub"><span class="n">고정 지급 소계</span><span class="a">' + fmtWon(c.fixedTotal) + '원</span></div>';
     h += '<div class="pay-group-h">변동 지급 (이 달 근무 반영)</div>';
     h += '<div class="pay-row"><span class="n">야간연장수당<small>' + fmtH(monthStats.nightH) + ' × 0.5 × ' + H + '원</small></span><span class="a">' + fmtWon(c.nightPay) + '원</span></div>';
-    h += '<div class="pay-row"><span class="n">특근·시간외수당<small>' + fmtH(monthStats.ot) + ' × ' + H + '원</small></span><span class="a">' + fmtWon(c.otPay) + '원</span></div>';
+    h += '<div class="pay-row"><span class="n">특근·시간외수당<small>' + fmtH(monthStats.ot) + ' × ' + H + '원 × 1.5</small></span><span class="a">' + fmtWon(c.otPay) + '원</span></div>';
     h += '<div class="pay-row"><span class="n">야식대</span><span class="a">' + fmtWon(adj.yasik) + '원</span></div>';
     h += '<div class="pay-row"><span class="n">그외수당</span><span class="a">' + fmtWon(adj.extra) + '원</span></div>';
     h += '<div class="pay-row"><span class="n">연차수당·기타</span><span class="a">' + fmtWon(adj.annual) + '원</span></div>';
